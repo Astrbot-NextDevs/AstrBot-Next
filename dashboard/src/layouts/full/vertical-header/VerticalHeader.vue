@@ -2076,7 +2076,7 @@ onMounted(async () => {
 .account-dialog .v-btn {
   text-transform: none;
   font-weight: 500;
-  border-radius: 8px;
+  border-radius: var(--md-sys-shape-corner-full);
 }
 
 .account-dialog .v-avatar {
@@ -2132,7 +2132,7 @@ onMounted(async () => {
   margin-right: 10px;
   padding: 0 !important;
   color: rgb(var(--v-theme-on-surface));
-  border-radius: 8px !important;
+  border-radius: var(--md-sys-shape-corner-full) !important;
   background: transparent !important;
 }
 
@@ -2571,7 +2571,7 @@ html {
 .top-header,
 .top-header.chat-mode-header,
 .top-header.chat-mode-header.chat-mode-header--dark {
-  background: var(--astrbot-chrome-bg, #f2f2f7) !important;
+  background: var(--astrbot-chrome-bg, rgb(var(--v-theme-surface-container))) !important;
   border-bottom: 0 !important;
   box-shadow: none !important;
 }
@@ -2612,7 +2612,7 @@ html[data-astrbot-desktop-platform='macos'] .top-header.chat-mode-header.chat-mo
 .top-header .header-menu-btn {
   width: 36px;
   height: 36px;
-  border-radius: 8px !important;
+  border-radius: var(--md-sys-shape-corner-full) !important;
   color: rgba(var(--v-theme-on-surface), 0.58);
 }
 
@@ -2633,13 +2633,13 @@ html[data-astrbot-desktop-platform='macos'] .top-header.chat-mode-header.chat-mo
 .top-header .header-actions .v-btn {
   height: 34px;
   padding: 0 12px;
-  border-radius: 8px;
+  border-radius: var(--md-sys-shape-corner-full);
   background: transparent !important;
   box-shadow: none !important;
   color: rgba(var(--v-theme-on-surface), 0.58);
-  font-size: 0.8125rem;
+  font-size: var(--md-sys-typescale-label-large-size);
   font-weight: 500;
-  letter-spacing: normal;
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
   text-transform: none;
 }
 
@@ -2709,7 +2709,7 @@ html[data-astrbot-desktop-platform='macos'] .top-header.chat-mode-header.chat-mo
   min-width: 40px;
   height: 34px;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--md-sys-shape-corner-full);
   background: transparent !important;
   box-shadow: none !important;
   color: rgba(var(--v-theme-on-surface), 0.58);

@@ -27,17 +27,17 @@
         color="primary"
         class="mr-2"
       />
-      <small class="text-grey">{{ tm("personaQuickPreview.loading") }}</small>
+      <small class="text-on-surface-variant">{{ tm("personaQuickPreview.loading") }}</small>
     </div>
 
     <div v-else-if="!modelValue" class="preview-empty">
-      <small class="text-grey">{{
+      <small class="text-on-surface-variant">{{
         tm("personaQuickPreview.noPersonaSelected")
       }}</small>
     </div>
 
     <div v-else-if="!personaData" class="preview-empty">
-      <small class="text-grey">{{
+      <small class="text-on-surface-variant">{{
         tm("personaQuickPreview.personaNotFound")
       }}</small>
     </div>

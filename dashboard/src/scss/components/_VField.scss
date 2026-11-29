@@ -1,9 +1,31 @@
+//
+// Material Design 3 text fields
+//
+// Filled and outlined fields use the extra small corner shape. The filled
+// variant paints the surface container role, the outlined variant keeps the
+// outline role and turns primary when focused.
+//
+
+.v-field--variant-filled {
+  background-color: rgb(var(--v-theme-surface-container-high));
+  border-radius: var(--md-sys-shape-corner-extra-small)
+    var(--md-sys-shape-corner-extra-small) 0 0;
+}
+
 .v-field--variant-outlined {
-  border-radius: var(--astrbot-radius-control);
+  border-radius: var(--md-sys-shape-corner-extra-small);
 }
 
 // Outline segments inherit this shape through Vuetify's logical corner rules.
 .v-field--variant-outlined.rounded-md,
 .v-field--variant-outlined.rounded-lg {
-  border-radius: var(--astrbot-radius-control) !important;
+  border-radius: var(--md-sys-shape-corner-extra-small) !important;
+}
+
+.v-field__outline {
+  color: rgb(var(--v-theme-outline));
+}
+
+.v-field--focused .v-field__outline {
+  color: rgb(var(--v-theme-primary));
 }

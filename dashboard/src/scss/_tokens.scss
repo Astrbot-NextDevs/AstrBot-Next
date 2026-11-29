@@ -1,0 +1,242 @@
+//
+// Material Design 3 design tokens.
+//
+// This file is the single source of truth for the non-color parts of the M3
+// design system: shape, elevation, state layers, motion and the type scale.
+// The values are exposed twice: as Sass variables (for the Vuetify SASS
+// configuration) and as CSS custom properties (for the component styles).
+//
+
+// ── M3 shape scale ──────────────────────────────────────────────────────────
+$md-shape-none: 0px !default;
+$md-shape-extra-small: 4px !default;
+$md-shape-small: 8px !default;
+$md-shape-medium: 12px !default;
+$md-shape-large: 16px !default;
+$md-shape-extra-large: 28px !default;
+$md-shape-full: 9999px !default;
+
+// ── M3 elevation levels ─────────────────────────────────────────────────────
+$md-elevation-0: none !default;
+$md-elevation-1: 0 1px 2px 0 rgb(0 0 0 / 30%), 0 1px 3px 1px rgb(0 0 0 / 15%) !default;
+$md-elevation-2: 0 1px 2px 0 rgb(0 0 0 / 30%), 0 2px 6px 2px rgb(0 0 0 / 15%) !default;
+$md-elevation-3: 0 1px 3px 0 rgb(0 0 0 / 30%), 0 4px 8px 3px rgb(0 0 0 / 15%) !default;
+$md-elevation-4: 0 2px 4px 0 rgb(0 0 0 / 30%), 0 6px 10px 4px rgb(0 0 0 / 15%) !default;
+$md-elevation-5: 0 4px 8px 3px rgb(0 0 0 / 30%), 0 8px 12px 6px rgb(0 0 0 / 15%) !default;
+
+// ── M3 state layer opacities ───────────────────────────────────────────────
+$md-state-hover-opacity: 0.08 !default;
+$md-state-focus-opacity: 0.1 !default;
+$md-state-pressed-opacity: 0.1 !default;
+$md-state-dragged-opacity: 0.16 !default;
+$md-state-selected-opacity: 0.12 !default;
+$md-state-activated-opacity: 0.12 !default;
+$md-state-disabled-opacity: 0.38 !default;
+$md-state-disabled-container-opacity: 0.12 !default;
+
+// ── M3 motion ───────────────────────────────────────────────────────────────
+$md-motion-duration-short2: 100ms !default;
+$md-motion-duration-short4: 200ms !default;
+$md-motion-duration-medium2: 300ms !default;
+$md-motion-duration-medium4: 400ms !default;
+$md-motion-duration-long2: 500ms !default;
+$md-motion-duration-long4: 600ms !default;
+$md-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1) !default;
+$md-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1) !default;
+$md-motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1) !default;
+$md-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1) !default;
+$md-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1) !default;
+$md-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15) !default;
+
+// ── M3 type scale ───────────────────────────────────────────────────────────
+$md-typescale-display-large-size: 57px !default;
+$md-typescale-display-large-line: 64px !default;
+$md-typescale-display-large-tracking: -0.25px !default;
+$md-typescale-display-large-weight: 400 !default;
+
+$md-typescale-display-medium-size: 45px !default;
+$md-typescale-display-medium-line: 52px !default;
+$md-typescale-display-medium-tracking: 0 !default;
+$md-typescale-display-medium-weight: 400 !default;
+
+$md-typescale-display-small-size: 36px !default;
+$md-typescale-display-small-line: 44px !default;
+$md-typescale-display-small-tracking: 0 !default;
+$md-typescale-display-small-weight: 400 !default;
+
+$md-typescale-headline-large-size: 32px !default;
+$md-typescale-headline-large-line: 40px !default;
+$md-typescale-headline-large-tracking: 0 !default;
+$md-typescale-headline-large-weight: 400 !default;
+
+$md-typescale-headline-medium-size: 28px !default;
+$md-typescale-headline-medium-line: 36px !default;
+$md-typescale-headline-medium-tracking: 0 !default;
+$md-typescale-headline-medium-weight: 400 !default;
+
+$md-typescale-headline-small-size: 24px !default;
+$md-typescale-headline-small-line: 32px !default;
+$md-typescale-headline-small-tracking: 0 !default;
+$md-typescale-headline-small-weight: 400 !default;
+
+$md-typescale-title-large-size: 22px !default;
+$md-typescale-title-large-line: 28px !default;
+$md-typescale-title-large-tracking: 0 !default;
+$md-typescale-title-large-weight: 400 !default;
+
+$md-typescale-title-medium-size: 16px !default;
+$md-typescale-title-medium-line: 24px !default;
+$md-typescale-title-medium-tracking: 0.15px !default;
+$md-typescale-title-medium-weight: 500 !default;
+
+$md-typescale-title-small-size: 14px !default;
+$md-typescale-title-small-line: 20px !default;
+$md-typescale-title-small-tracking: 0.1px !default;
+$md-typescale-title-small-weight: 500 !default;
+
+$md-typescale-body-large-size: 16px !default;
+$md-typescale-body-large-line: 24px !default;
+$md-typescale-body-large-tracking: 0.5px !default;
+$md-typescale-body-large-weight: 400 !default;
+
+$md-typescale-body-medium-size: 14px !default;
+$md-typescale-body-medium-line: 20px !default;
+$md-typescale-body-medium-tracking: 0.25px !default;
+$md-typescale-body-medium-weight: 400 !default;
+
+$md-typescale-body-small-size: 12px !default;
+$md-typescale-body-small-line: 16px !default;
+$md-typescale-body-small-tracking: 0.4px !default;
+$md-typescale-body-small-weight: 400 !default;
+
+$md-typescale-label-large-size: 14px !default;
+$md-typescale-label-large-line: 20px !default;
+$md-typescale-label-large-tracking: 0.1px !default;
+$md-typescale-label-large-weight: 500 !default;
+
+$md-typescale-label-medium-size: 12px !default;
+$md-typescale-label-medium-line: 16px !default;
+$md-typescale-label-medium-tracking: 0.5px !default;
+$md-typescale-label-medium-weight: 500 !default;
+
+$md-typescale-label-small-size: 11px !default;
+$md-typescale-label-small-line: 16px !default;
+$md-typescale-label-small-tracking: 0.5px !default;
+$md-typescale-label-small-weight: 500 !default;
+
+// ── M3 spacing ──────────────────────────────────────────────────────────────
+$md-spacing-1: 4px !default;
+$md-spacing-2: 8px !default;
+$md-spacing-3: 12px !default;
+$md-spacing-4: 16px !default;
+$md-spacing-5: 20px !default;
+$md-spacing-6: 24px !default;
+$md-spacing-8: 32px !default;
+
+:root {
+  // Shape scale
+  --md-sys-shape-corner-none: #{$md-shape-none};
+  --md-sys-shape-corner-extra-small: #{$md-shape-extra-small};
+  --md-sys-shape-corner-small: #{$md-shape-small};
+  --md-sys-shape-corner-medium: #{$md-shape-medium};
+  --md-sys-shape-corner-large: #{$md-shape-large};
+  --md-sys-shape-corner-extra-large: #{$md-shape-extra-large};
+  --md-sys-shape-corner-full: #{$md-shape-full};
+
+  // Elevation levels
+  --md-sys-elevation-0: #{$md-elevation-0};
+  --md-sys-elevation-1: #{$md-elevation-1};
+  --md-sys-elevation-2: #{$md-elevation-2};
+  --md-sys-elevation-3: #{$md-elevation-3};
+  --md-sys-elevation-4: #{$md-elevation-4};
+  --md-sys-elevation-5: #{$md-elevation-5};
+
+  // State layer opacities
+  --md-sys-state-hover-opacity: #{$md-state-hover-opacity};
+  --md-sys-state-focus-opacity: #{$md-state-focus-opacity};
+  --md-sys-state-pressed-opacity: #{$md-state-pressed-opacity};
+  --md-sys-state-dragged-opacity: #{$md-state-dragged-opacity};
+  --md-sys-state-selected-opacity: #{$md-state-selected-opacity};
+  --md-sys-state-activated-opacity: #{$md-state-activated-opacity};
+  --md-sys-state-disabled-opacity: #{$md-state-disabled-opacity};
+  --md-sys-state-disabled-container-opacity: #{$md-state-disabled-container-opacity};
+
+  // Motion
+  --md-sys-motion-duration-short2: #{$md-motion-duration-short2};
+  --md-sys-motion-duration-short4: #{$md-motion-duration-short4};
+  --md-sys-motion-duration-medium2: #{$md-motion-duration-medium2};
+  --md-sys-motion-duration-medium4: #{$md-motion-duration-medium4};
+  --md-sys-motion-duration-long2: #{$md-motion-duration-long2};
+  --md-sys-motion-duration-long4: #{$md-motion-duration-long4};
+  --md-sys-motion-easing-standard: #{$md-motion-easing-standard};
+  --md-sys-motion-easing-standard-decelerate: #{$md-motion-easing-standard-decelerate};
+  --md-sys-motion-easing-standard-accelerate: #{$md-motion-easing-standard-accelerate};
+  --md-sys-motion-easing-emphasized: #{$md-motion-easing-emphasized};
+  --md-sys-motion-easing-emphasized-decelerate: #{$md-motion-easing-emphasized-decelerate};
+  --md-sys-motion-easing-emphasized-accelerate: #{$md-motion-easing-emphasized-accelerate};
+
+  // Type scale
+  --md-sys-typescale-display-large-size: #{$md-typescale-display-large-size};
+  --md-sys-typescale-display-large-line: #{$md-typescale-display-large-line};
+  --md-sys-typescale-display-large-tracking: #{$md-typescale-display-large-tracking};
+  --md-sys-typescale-display-medium-size: #{$md-typescale-display-medium-size};
+  --md-sys-typescale-display-medium-line: #{$md-typescale-display-medium-line};
+  --md-sys-typescale-display-medium-tracking: #{$md-typescale-display-medium-tracking};
+  --md-sys-typescale-display-small-size: #{$md-typescale-display-small-size};
+  --md-sys-typescale-display-small-line: #{$md-typescale-display-small-line};
+  --md-sys-typescale-display-small-tracking: #{$md-typescale-display-small-tracking};
+  --md-sys-typescale-headline-large-size: #{$md-typescale-headline-large-size};
+  --md-sys-typescale-headline-large-line: #{$md-typescale-headline-large-line};
+  --md-sys-typescale-headline-large-tracking: #{$md-typescale-headline-large-tracking};
+  --md-sys-typescale-headline-medium-size: #{$md-typescale-headline-medium-size};
+  --md-sys-typescale-headline-medium-line: #{$md-typescale-headline-medium-line};
+  --md-sys-typescale-headline-medium-tracking: #{$md-typescale-headline-medium-tracking};
+  --md-sys-typescale-headline-small-size: #{$md-typescale-headline-small-size};
+  --md-sys-typescale-headline-small-line: #{$md-typescale-headline-small-line};
+  --md-sys-typescale-headline-small-tracking: #{$md-typescale-headline-small-tracking};
+  --md-sys-typescale-title-large-size: #{$md-typescale-title-large-size};
+  --md-sys-typescale-title-large-line: #{$md-typescale-title-large-line};
+  --md-sys-typescale-title-large-tracking: #{$md-typescale-title-large-tracking};
+  --md-sys-typescale-title-medium-size: #{$md-typescale-title-medium-size};
+  --md-sys-typescale-title-medium-line: #{$md-typescale-title-medium-line};
+  --md-sys-typescale-title-medium-tracking: #{$md-typescale-title-medium-tracking};
+  --md-sys-typescale-title-small-size: #{$md-typescale-title-small-size};
+  --md-sys-typescale-title-small-line: #{$md-typescale-title-small-line};
+  --md-sys-typescale-title-small-tracking: #{$md-typescale-title-small-tracking};
+  --md-sys-typescale-body-large-size: #{$md-typescale-body-large-size};
+  --md-sys-typescale-body-large-line: #{$md-typescale-body-large-line};
+  --md-sys-typescale-body-large-tracking: #{$md-typescale-body-large-tracking};
+  --md-sys-typescale-body-medium-size: #{$md-typescale-body-medium-size};
+  --md-sys-typescale-body-medium-line: #{$md-typescale-body-medium-line};
+  --md-sys-typescale-body-medium-tracking: #{$md-typescale-body-medium-tracking};
+  --md-sys-typescale-body-small-size: #{$md-typescale-body-small-size};
+  --md-sys-typescale-body-small-line: #{$md-typescale-body-small-line};
+  --md-sys-typescale-body-small-tracking: #{$md-typescale-body-small-tracking};
+  --md-sys-typescale-label-large-size: #{$md-typescale-label-large-size};
+  --md-sys-typescale-label-large-line: #{$md-typescale-label-large-line};
+  --md-sys-typescale-label-large-tracking: #{$md-typescale-label-large-tracking};
+  --md-sys-typescale-label-medium-size: #{$md-typescale-label-medium-size};
+  --md-sys-typescale-label-medium-line: #{$md-typescale-label-medium-line};
+  --md-sys-typescale-label-medium-tracking: #{$md-typescale-label-medium-tracking};
+  --md-sys-typescale-label-small-size: #{$md-typescale-label-small-size};
+  --md-sys-typescale-label-small-line: #{$md-typescale-label-small-line};
+  --md-sys-typescale-label-small-tracking: #{$md-typescale-label-small-tracking};
+
+  // Spacing
+  --md-sys-spacing-1: #{$md-spacing-1};
+  --md-sys-spacing-2: #{$md-spacing-2};
+  --md-sys-spacing-3: #{$md-spacing-3};
+  --md-sys-spacing-4: #{$md-spacing-4};
+  --md-sys-spacing-5: #{$md-spacing-5};
+  --md-sys-spacing-6: #{$md-spacing-6};
+  --md-sys-spacing-8: #{$md-spacing-8};
+
+  // Legacy radius aliases, now driven by the M3 shape scale so every existing
+  // consumer picks up the new corner shapes without touching its own styles.
+  --astrbot-radius-control: var(--md-sys-shape-corner-medium);
+  --astrbot-radius-navigation: var(--md-sys-shape-corner-full);
+  --astrbot-radius-menu: var(--md-sys-shape-corner-extra-small);
+  --astrbot-radius-card: var(--md-sys-shape-corner-medium);
+  --astrbot-radius-dialog: var(--md-sys-shape-corner-extra-large);
+  --astrbot-radius-pill: var(--md-sys-shape-corner-full);
+}

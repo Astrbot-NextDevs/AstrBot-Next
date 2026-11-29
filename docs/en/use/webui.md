@@ -2,6 +2,8 @@
 
 The AstrBot admin panel features plugin management, log viewing, visual configuration, statistics viewing, and more.
 
+The admin panel follows Material Design 3: its light and dark color schemes, shape scale, elevation levels, state layers, and typography all follow the Material Design 3 specification. You can switch between the light and dark themes under `System Settings → Appearance`.
+
 ## Navigation and Previous Entry Points
 
 These paths use the current default sidebar with a fixed menu order. Extension items still support collapsing, pinning, and grouping by plugin.
@@ -50,6 +52,22 @@ After starting AstrBot, you can access the admin panel by visiting `http://local
 ## Login
 
 For first-time login, AstrBot generates a random initial password and prints it in startup logs. Please read the startup log line containing the WebUI credential and use that password to log in (username is usually `astrbot`).
+
+## Third-Party Login (OAuth)
+
+The WebUI can sign you in through a third-party identity provider. GitHub, Google, Discord, and generic OpenID Connect (OIDC) are supported out of the box.
+
+1. Create an application in the identity provider's console and set the callback URL to `<WebUI address>/api/v1/auth/oauth/<provider ID>/callback`. For GitHub that is `http://localhost:6185/api/v1/auth/oauth/github/callback`.
+2. Open `System Settings → Security` at the bottom of the sidebar, find `WebUI Security`, and enable "Enable OAuth login".
+3. Expand the provider and fill in the Client ID and Client Secret. OIDC also needs the authorization, token, and user info endpoints.
+4. List the accounts that may sign in under "Allowed usernames" or "Allowed emails".
+
+Once configured, the login page shows a button for each enabled provider. Selecting it sends the browser to the identity provider, and the WebUI signs you in automatically once the authorization succeeds.
+
+> [!NOTE]
+> - When the account allowlist is empty, sign-in only works if "Allow any account to sign in via OAuth" is enabled. Use it with care.
+> - An account that signs in through OAuth has the same permissions as the WebUI administrator, so only enable it for accounts you trust.
+> - OAuth sign-in does not trigger the local TOTP code; the identity provider is responsible for second-factor checks.
 
 ## Two-Factor Authentication
 

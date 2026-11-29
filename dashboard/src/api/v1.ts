@@ -1913,6 +1913,33 @@ export const publicApi = {
   },
 };
 
+export interface OAuthProvider {
+  id: string;
+  label: string;
+  authorize_url: string;
+}
+
+export interface OAuthSession {
+  token: string;
+  username: string;
+  redirect: string;
+  provider: string;
+}
+
+export const oauthApi = {
+  providers() {
+    return httpClient.get<ApiEnvelope<{ providers: OAuthProvider[] }>>(
+      '/api/v1/auth/oauth/providers',
+    );
+  },
+  exchange(handoff: string) {
+    return httpClient.post<ApiEnvelope<OAuthSession>>(
+      '/api/v1/auth/oauth/exchange',
+      { handoff },
+    );
+  },
+};
+
 export const changelogApi = {
   listVersions() {
     return typed<{ versions?: string[] }>(openApiV1.listChangelogVersions());

@@ -32,18 +32,20 @@ withDefaults(defineProps<{
 </script>
 
 <style>
+/* Material Design 3 menu: the surface container role with the medium shape
+   and the elevation level 2 shadow. */
 .styled-menu-card {
-  --astrbot-menu-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  --astrbot-menu-shadow: var(--md-sys-elevation-2);
   min-width: 100px;
   width: fit-content;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.09) !important;
-  background: rgba(var(--v-theme-surface), 0.98) !important;
+  border: 0 !important;
+  background: rgb(var(--v-theme-surface-container)) !important;
   backdrop-filter: blur(10px);
   box-shadow: var(--astrbot-menu-shadow) !important;
 }
 
 .v-overlay.v-menu .v-overlay__content > .styled-menu-card:not(.styled-menu-card-borderless) {
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.09) !important;
+  border: 0 !important;
   box-shadow: var(--astrbot-menu-shadow) !important;
 }
 
@@ -61,13 +63,14 @@ withDefaults(defineProps<{
   --v-activated-opacity: 0;
   color: rgb(var(--v-theme-on-surface));
   margin: 2px 0;
-  transition: all 0.2s ease;
-  border-radius: 6px;
+  transition: background-color var(--md-sys-motion-duration-short4)
+    var(--md-sys-motion-easing-standard);
+  border-radius: var(--md-sys-shape-corner-small);
 }
 
 .styled-menu-item .v-list-item-title {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: 24px;
 }
 
 .styled-menu-item .v-list-item__prepend > .v-icon {
@@ -81,26 +84,28 @@ withDefaults(defineProps<{
   width: 14px;
 }
 
+/* Material 3 state layer: 8% on-surface for the hover state. */
 .styled-menu-item:hover,
 .styled-menu-item[aria-haspopup="menu"][aria-expanded="true"] {
-  background: rgba(var(--v-theme-on-surface), 0.05) !important;
+  background: rgba(var(--v-theme-on-surface), 0.08) !important;
 }
 
 .styled-menu-item-active,
 .styled-menu-item.v-list-item--active {
-  background: rgba(var(--v-theme-on-surface), 0.06) !important;
+  background: rgb(var(--v-theme-secondary-container)) !important;
+  color: rgb(var(--v-theme-on-secondary-container)) !important;
   font-weight: 500;
 }
 
 .styled-menu-item-active:hover,
 .styled-menu-item.v-list-item--active:hover {
-  background: rgba(var(--v-theme-on-surface), 0.09) !important;
+  background: rgb(var(--v-theme-secondary-container)) !important;
 }
 
 /* 深色模式下的下拉框样式 - 需要全局样式才能检测主题 */
 .v-theme--PurpleThemeDark .styled-menu-card {
-  background: rgba(var(--v-theme-surface), 0.98) !important;
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.09) !important;
+  background: rgb(var(--v-theme-surface-container)) !important;
+  border: 0 !important;
 }
 
 .v-theme--PurpleThemeDark .styled-menu-card-borderless {

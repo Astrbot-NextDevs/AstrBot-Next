@@ -8,7 +8,7 @@
         <v-chip v-for="key in displayKeys" :key="key" size="x-small" label color="primary">
           {{ key.length > 20 ? key.slice(0, 20) + '...' : key }}
         </v-chip>
-        <v-chip v-if="Object.keys(modelValue).length > maxDisplayItems" size="x-small" label color="grey-lighten-1">
+        <v-chip v-if="Object.keys(modelValue).length > maxDisplayItems" size="x-small" label color="on-surface-variant">
           +{{ Object.keys(modelValue).length - maxDisplayItems }}
         </v-chip>
       </div>
@@ -119,13 +119,13 @@
         <!-- Template schema fields -->
         <div v-if="hasTemplateSchema" class="mt-4">
           <v-divider class="mb-3"></v-divider>
-          <div class="text-caption text-grey mb-2">{{ t('core.common.objectEditor.presets') }}</div>
+          <div class="text-caption text-on-surface-variant mb-2">{{ t('core.common.objectEditor.presets') }}</div>
           <div v-for="(template, templateKey) in templateSchema" :key="templateKey" class="template-field" :class="{ 'template-field-inactive': !isTemplateKeyAdded(templateKey) }">
             <v-row no-gutters align="center" class="mb-2">
               <v-col cols="4">
                 <div class="d-flex flex-column">
                   <span class="text-caption font-weight-medium">{{ getTemplateTitle(template, templateKey) }}</span>
-                  <span v-if="template.hint" class="text-caption text-grey" style="font-size: 0.7rem;">{{ resolveTemplateText(templateKey, 'hint', template.hint) }}</span>
+                  <span v-if="template.hint" class="text-caption text-on-surface-variant" style="font-size: 0.7rem;">{{ resolveTemplateText(templateKey, 'hint', template.hint) }}</span>
                 </div>
               </v-col>
               <v-col cols="7" class="pl-2 d-flex align-center justify-end">
@@ -209,8 +209,8 @@
         </div>
 
         <div v-if="localKeyValuePairs.length === 0 && !hasTemplateSchema" class="text-center py-8">
-          <v-icon size="64" color="grey-lighten-1">mdi-code-json</v-icon>
-          <p class="text-grey mt-4">{{ t('core.common.objectEditor.noParams') }}</p>
+          <v-icon size="64" color="on-surface-variant">mdi-code-json</v-icon>
+          <p class="text-on-surface-variant mt-4">{{ t('core.common.objectEditor.noParams') }}</p>
         </div>
       </v-card-text>
 

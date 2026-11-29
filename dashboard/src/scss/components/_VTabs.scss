@@ -1,14 +1,29 @@
+//
+// Material Design 3 tabs
+//
+// Tabs use the label type scale, the full corner shape and the primary role
+// for the active indicator.
+//
+
 .v-tabs .v-tab {
-  border-radius: var(--astrbot-radius-control);
+  border-radius: var(--md-sys-shape-corner-full);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  text-transform: none;
+}
+
+.v-tabs .v-slide-group__indicator {
+  background-color: rgb(var(--v-theme-primary));
 }
 
 .theme-tab {
   &.v-tabs {
     .v-tab {
-      border-radius: var(--astrbot-radius-control) !important;
+      border-radius: var(--md-sys-shape-corner-full) !important;
       min-width: auto !important;
+
       &.v-slide-group-item--active {
-        background: rgb(var(--v-theme-primary));
+        background: rgb(var(--v-theme-primary-container));
+        color: rgb(var(--v-theme-on-primary-container));
       }
     }
   }

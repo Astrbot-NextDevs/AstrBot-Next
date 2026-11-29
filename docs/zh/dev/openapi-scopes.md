@@ -6,7 +6,7 @@ outline: deep
 
 # API Scope 与接口对照
 
-本页由 `openspec/openapi-v1.yaml` 自动生成。每个接口的基础权限来自 `x-astrbot-scope`；敏感操作还会列出需要显式授予的子权限。
+本页由 `openspec/openapi-v1.yaml` 自动生成。每个接口所属的功能范围来自 `x-astrbot-scope`，敏感操作还会标注对应的敏感子权限。API Key 已不再按 scope 限制访问范围，这里仅用于说明各接口的功能范围。
 
 ## `bot`
 
@@ -102,7 +102,7 @@ outline: deep
 
 - **包含权限:** `bot`、`provider`
 
-- **敏感子权限 `config:edit_admin`:** 允许具有 `config` 权限的 Key 修改 `admins_id`。该子权限必须显式授予。
+- **敏感子权限 `config:edit_admin`:** 允许具有 `config` 权限的 Key 修改 `admins_id`。该子权限仅作文档说明，所有有效的 API Key 均已具备该权限。
 
 | 方法 | 接口 | 条件性敏感子权限 |
 | --- | --- | --- |
@@ -141,7 +141,7 @@ outline: deep
 
 调用对话能力，并管理 ChatUI 会话和项目。
 
-- **敏感子权限 `chat:admin`:** 允许 `username` 使用 AstrBot 中已配置的管理员 ID。该子权限必须显式授予。
+- **敏感子权限 `chat:admin`:** 允许 `username` 使用 AstrBot 中已配置的管理员 ID。该子权限仅作文档说明，所有有效的 API Key 均已具备该权限。
 
 | 方法 | 接口 | 条件性敏感子权限 |
 | --- | --- | --- |

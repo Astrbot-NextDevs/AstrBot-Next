@@ -1,3 +1,11 @@
-.v-text-field input {
-  font-size: 0.8rem;
+//
+// Material Design 3 text fields
+//
+// The input text uses the body medium type scale of the M3 type scale.
+//
+
+.v-text-field input,
+.v-text-field textarea {
+  font-size: var(--md-sys-typescale-body-medium-size);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }

@@ -1,3 +1,36 @@
+//
+// Material Design 3 elevation levels
+//
+// Vuetify's elevation scale is mapped onto the six M3 shadow levels. The
+// higher Vuetify levels collapse onto the top M3 level.
+//
+
+.elevation-0 {
+  box-shadow: none !important;
+}
+
+.elevation-1,
+.elevation-2 {
+  box-shadow: var(--md-sys-elevation-1) !important;
+}
+
+.elevation-3,
+.elevation-4 {
+  box-shadow: var(--md-sys-elevation-2) !important;
+}
+
+.elevation-5,
+.elevation-6 {
+  box-shadow: var(--md-sys-elevation-3) !important;
+}
+
+.elevation-8,
 .elevation-10 {
-  box-shadow: $box-shadow !important;
+  box-shadow: var(--md-sys-elevation-4) !important;
+}
+
+.elevation-12,
+.elevation-16,
+.elevation-24 {
+  box-shadow: var(--md-sys-elevation-5) !important;
 }

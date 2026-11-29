@@ -3,7 +3,7 @@
   "info": {
     "title": "AstrBot OpenAPI v1",
     "version": "0.1.0",
-    "description": "Target REST contract for migrating AstrBot HTTP APIs to /api/v1. Dynamic AstrBot configuration payloads are intentionally modeled as open JSON objects because their schemas are provided at runtime by template endpoints. Developer API keys currently support these scopes only: bot, provider, persona, im, config, chat, data, file, plugin, mcp, skill, plus the sensitive config:edit_admin and chat:admin sub-scopes. The config scope also grants bot and provider access, but no parent scope grants a sensitive sub-scope.\n"
+    "description": "Target REST contract for migrating AstrBot HTTP APIs to /api/v1. Dynamic AstrBot configuration payloads are intentionally modeled as open JSON objects because their schemas are provided at runtime by template endpoints. Developer API keys are no longer restricted by scope: every active key grants full access to every endpoint, including the sensitive config:edit_admin and chat:admin capabilities. The scope annotations below are retained as documentation of what each endpoint touches and are no longer enforced at runtime.\n"
   },
   "x-astrbot-scope-definitions": {
     "bot": {
@@ -31,8 +31,8 @@
       ]
     },
     "config:edit_admin": {
-      "description": "Allow a `config`-scoped key to change `admins_id`. This sub-scope must be granted explicitly.",
-      "description_zh": "允许具有 `config` 权限的 Key 修改 `admins_id`。该子权限必须显式授予。",
+      "description": "Allow a `config`-scoped key to change `admins_id`. This sub-scope is documented for reference and is granted to every active API key.",
+      "description_zh": "允许具有 `config` 权限的 Key 修改 `admins_id`。该子权限仅作文档说明，所有有效的 API Key 均已具备该权限。",
       "parent": "config",
       "sensitive": true
     },
@@ -41,8 +41,8 @@
       "description_zh": "调用对话能力，并管理 ChatUI 会话和项目。"
     },
     "chat:admin": {
-      "description": "Allow `username` to use a configured AstrBot administrator ID. This sub-scope must be granted explicitly.",
-      "description_zh": "允许 `username` 使用 AstrBot 中已配置的管理员 ID。该子权限必须显式授予。",
+      "description": "Allow `username` to use a configured AstrBot administrator ID. This sub-scope is documented for reference and is granted to every active API key.",
+      "description_zh": "允许 `username` 使用 AstrBot 中已配置的管理员 ID。该子权限仅作文档说明，所有有效的 API Key 均已具备该权限。",
       "parent": "chat",
       "sensitive": true
     },
@@ -154,7 +154,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/system-config": {
@@ -170,7 +170,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "put": {
         "tags": [
@@ -197,7 +197,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`\n\n**Conditional sensitive scope:** `config:edit_admin`"
+        "description": "**Scope:** `config`\n\n**Sensitive scope:** `config:edit_admin`"
       }
     },
     "/api/v1/system-config/runtime": {
@@ -213,7 +213,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/config-profiles/schema": {
@@ -229,7 +229,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/config-profiles": {
@@ -245,7 +245,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "post": {
         "tags": [
@@ -272,7 +272,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`\n\n**Conditional sensitive scope:** `config:edit_admin`"
+        "description": "**Scope:** `config`\n\n**Sensitive scope:** `config:edit_admin`"
       }
     },
     "/api/v1/config-profiles/{config_id}": {
@@ -293,7 +293,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "put": {
         "tags": [
@@ -325,7 +325,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`\n\n**Conditional sensitive scope:** `config:edit_admin`"
+        "description": "**Scope:** `config`\n\n**Sensitive scope:** `config:edit_admin`"
       },
       "patch": {
         "tags": [
@@ -354,7 +354,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "delete": {
         "tags": [
@@ -373,7 +373,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/config-routes": {
@@ -389,7 +389,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "put": {
         "tags": [
@@ -413,7 +413,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/config-routes/{umo}": {
@@ -444,7 +444,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "delete": {
         "tags": [
@@ -463,7 +463,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/bot-types": {
@@ -479,7 +479,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       }
     },
     "/api/v1/bot-types/{bot_type}/registration": {
@@ -515,7 +515,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/bots": {
@@ -547,7 +547,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       },
       "post": {
         "tags": [
@@ -571,7 +571,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       }
     },
     "/api/v1/bots/stats": {
@@ -587,7 +587,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       }
     },
     "/api/v1/bots/by-id": {
@@ -613,7 +613,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       },
       "put": {
         "tags": [
@@ -650,7 +650,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       },
       "delete": {
         "tags": [
@@ -677,7 +677,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       }
     },
     "/api/v1/bots/enabled": {
@@ -716,7 +716,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       }
     },
     "/api/v1/bots/test": {
@@ -751,7 +751,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       }
     },
     "/api/v1/bots/{bot_id}": {
@@ -772,7 +772,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       },
       "put": {
         "tags": [
@@ -801,7 +801,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       },
       "delete": {
         "tags": [
@@ -823,7 +823,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       }
     },
     "/api/v1/bots/{bot_id}/enabled": {
@@ -854,7 +854,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       }
     },
     "/api/v1/bots/{bot_id}/test": {
@@ -875,7 +875,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `bot`"
+        "description": "**Scope:** `bot`"
       }
     },
     "/api/v1/providers/schema": {
@@ -891,7 +891,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/provider-sources": {
@@ -907,7 +907,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "post": {
         "tags": [
@@ -931,7 +931,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/provider-sources/by-id": {
@@ -957,7 +957,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "put": {
         "tags": [
@@ -994,7 +994,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "delete": {
         "tags": [
@@ -1018,7 +1018,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/provider-sources/models": {
@@ -1051,7 +1051,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/provider-sources/providers": {
@@ -1084,7 +1084,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "post": {
         "tags": [
@@ -1121,7 +1121,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/provider-sources/{source_id}": {
@@ -1142,7 +1142,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "put": {
         "tags": [
@@ -1171,7 +1171,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "delete": {
         "tags": [
@@ -1190,7 +1190,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/provider-sources/{source_id}/models": {
@@ -1218,7 +1218,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/provider-sources/{source_id}/providers": {
@@ -1246,7 +1246,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "post": {
         "tags": [
@@ -1275,7 +1275,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/providers": {
@@ -1314,7 +1314,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "post": {
         "tags": [
@@ -1338,7 +1338,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/providers/by-id": {
@@ -1372,7 +1372,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "put": {
         "tags": [
@@ -1409,7 +1409,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "delete": {
         "tags": [
@@ -1433,7 +1433,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/providers/enabled": {
@@ -1472,7 +1472,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/providers/test": {
@@ -1507,7 +1507,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/providers/embedding-dimension": {
@@ -1545,7 +1545,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/providers/{provider_id}": {
@@ -1574,7 +1574,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "put": {
         "tags": [
@@ -1603,7 +1603,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       },
       "delete": {
         "tags": [
@@ -1632,7 +1632,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/providers/{provider_id}/enabled": {
@@ -1663,7 +1663,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/providers/{provider_id}/test": {
@@ -1684,7 +1684,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/providers/{provider_id}/embedding-dimension": {
@@ -1715,7 +1715,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `provider`"
+        "description": "**Scope:** `provider`"
       }
     },
     "/api/v1/chat": {
@@ -1744,7 +1744,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`\n\n**Conditional sensitive scope:** `chat:admin`"
+        "description": "**Scope:** `chat`\n\n**Sensitive scope:** `chat:admin`"
       }
     },
     "/api/v1/chat/ws": {
@@ -1780,7 +1780,7 @@
             "description": "WebSocket upgrade accepted"
           }
         },
-        "description": "**Required scope:** `chat`\n\n**Conditional sensitive scope:** `chat:admin`"
+        "description": "**Scope:** `chat`\n\n**Sensitive scope:** `chat:admin`"
       }
     },
     "/api/v1/chat/sessions": {
@@ -1790,7 +1790,7 @@
         ],
         "summary": "List webchat sessions",
         "operationId": "listChatSessions",
-        "description": "API-key requests return a paginated object and require username. Dashboard requests with page or page_size return the same paginated object (sessions, page, page_size, total), scoped to the authenticated user. Dashboard requests without pagination parameters retain the legacy array response, limited to 100 sessions. Paginated requests default to page 1 and page_size 20, with page_size clamped to 1–100.\n\n**Required scope:** `chat`",
+        "description": "API-key requests return a paginated object and require username. Dashboard requests with page or page_size return the same paginated object (sessions, page, page_size, total), scoped to the authenticated user. Dashboard requests without pagination parameters retain the legacy array response, limited to 100 sessions. Paginated requests default to page 1 and page_size 20, with page_size clamped to 1–100.\n\n**Scope:** `chat`",
         "x-astrbot-scope": "chat",
         "parameters": [
           {
@@ -1837,7 +1837,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/sessions/batch-delete": {
@@ -1863,7 +1863,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/sessions/{session_id}": {
@@ -1872,7 +1872,7 @@
           "Chat"
         ],
         "summary": "Get a webchat session and its messages",
-        "description": "Includes session metadata independently of the paginated session list.\n\n**Required scope:** `chat`",
+        "description": "Includes session metadata independently of the paginated session list.\n\n**Scope:** `chat`",
         "operationId": "getChatSession",
         "x-astrbot-scope": "chat",
         "parameters": [
@@ -1932,7 +1932,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       },
       "delete": {
         "tags": [
@@ -1951,7 +1951,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/sessions/{session_id}/stop": {
@@ -1972,7 +1972,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/runs/{run_id}/stream": {
@@ -1998,7 +1998,7 @@
             "description": "Resumed server-sent chat stream or an error envelope"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/sessions/{session_id}/messages/{message_id}": {
@@ -2037,7 +2037,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/sessions/{session_id}/messages/{message_id}/regenerate": {
@@ -2076,7 +2076,7 @@
             "description": "Server-sent chat stream or an error envelope"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/configs": {
@@ -2092,7 +2092,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/threads": {
@@ -2118,7 +2118,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/threads/{thread_id}": {
@@ -2144,7 +2144,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       },
       "delete": {
         "tags": [
@@ -2168,7 +2168,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/threads/{thread_id}/messages": {
@@ -2204,7 +2204,7 @@
             "description": "Server-sent chat stream or an error envelope"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/projects": {
@@ -2220,7 +2220,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       },
       "post": {
         "tags": [
@@ -2244,7 +2244,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/projects/{project_id}": {
@@ -2270,7 +2270,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       },
       "patch": {
         "tags": [
@@ -2304,7 +2304,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       },
       "delete": {
         "tags": [
@@ -2328,7 +2328,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/projects/{project_id}/sessions": {
@@ -2354,7 +2354,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/projects/{project_id}/workspace/files": {
@@ -2398,7 +2398,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/projects/{project_id}/workspace/file": {
@@ -2441,7 +2441,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/projects/{project_id}/workspace/file/download": {
@@ -2492,7 +2492,7 @@
             }
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/projects/{project_id}/sessions/{session_id}": {
@@ -2521,7 +2521,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/projects/sessions/{session_id}": {
@@ -2542,7 +2542,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/im/messages": {
@@ -2568,7 +2568,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `im`"
+        "description": "**Scope:** `im`"
       }
     },
     "/api/v1/im/bots": {
@@ -2584,7 +2584,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `im`"
+        "description": "**Scope:** `im`"
       }
     },
     "/api/v1/files": {
@@ -2610,7 +2610,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       }
     },
     "/api/v1/files/upload/init": {
@@ -2636,7 +2636,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       }
     },
     "/api/v1/files/upload/chunk": {
@@ -2662,7 +2662,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       }
     },
     "/api/v1/files/upload/complete": {
@@ -2688,7 +2688,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       }
     },
     "/api/v1/files/upload/abort": {
@@ -2714,7 +2714,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       }
     },
     "/api/v1/files/upload/status": {
@@ -2740,7 +2740,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       }
     },
     "/api/v1/file": {
@@ -2766,7 +2766,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       },
       "get": {
         "tags": [
@@ -2793,7 +2793,7 @@
             }
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       }
     },
     "/api/v1/files/content": {
@@ -2827,7 +2827,7 @@
             }
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       }
     },
     "/api/v1/files/{attachment_id}": {
@@ -2848,7 +2848,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       },
       "delete": {
         "tags": [
@@ -2867,7 +2867,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       }
     },
     "/api/v1/files/{attachment_id}/content": {
@@ -2896,7 +2896,7 @@
             }
           }
         },
-        "description": "**Required scope:** `file`"
+        "description": "**Scope:** `file`"
       }
     },
     "/api/v1/plugins": {
@@ -2929,7 +2929,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/by-id": {
@@ -2955,7 +2955,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "delete": {
         "tags": [
@@ -2998,7 +2998,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/config": {
@@ -3024,7 +3024,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "put": {
         "tags": [
@@ -3061,7 +3061,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/config/schema": {
@@ -3087,7 +3087,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/config-files": {
@@ -3121,7 +3121,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "post": {
         "tags": [
@@ -3164,7 +3164,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "delete": {
         "tags": [
@@ -3198,7 +3198,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/readme": {
@@ -3224,7 +3224,7 @@
             "$ref": "#/components/responses/Text"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/changelog": {
@@ -3250,7 +3250,7 @@
             "$ref": "#/components/responses/Text"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/reload": {
@@ -3285,7 +3285,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/enabled": {
@@ -3324,7 +3324,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}": {
@@ -3364,7 +3364,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "delete": {
         "tags": [
@@ -3402,7 +3402,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/config": {
@@ -3423,7 +3423,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "put": {
         "tags": [
@@ -3452,7 +3452,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/log-level": {
@@ -3461,7 +3461,7 @@
           "Plugins"
         ],
         "summary": "Set plugin log level",
-        "description": "Set the log level of a plugin. Pass null to follow the global log level.\n\n**Required scope:** `plugin`",
+        "description": "Set the log level of a plugin. Pass null to follow the global log level.\n\n**Scope:** `plugin`",
         "operationId": "updatePluginLogLevel",
         "x-astrbot-scope": "plugin",
         "parameters": [
@@ -3520,7 +3520,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/config-files/{config_key}": {
@@ -3550,7 +3550,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "post": {
         "tags": [
@@ -3589,7 +3589,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/config-files": {
@@ -3620,7 +3620,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/readme": {
@@ -3641,7 +3641,7 @@
             "$ref": "#/components/responses/Text"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/changelog": {
@@ -3662,7 +3662,7 @@
             "$ref": "#/components/responses/Text"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/reload": {
@@ -3683,7 +3683,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/source": {
@@ -3714,7 +3714,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/enabled": {
@@ -3745,7 +3745,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/update": {
@@ -3776,7 +3776,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/update": {
@@ -3802,7 +3802,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/version-support/check": {
@@ -3828,7 +3828,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/validate/repo": {
@@ -3854,7 +3854,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/failed": {
@@ -3870,7 +3870,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/failed/{plugin_id}": {
@@ -3910,7 +3910,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/failed/{plugin_id}/reload": {
@@ -3931,7 +3931,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/install/github": {
@@ -3957,7 +3957,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/install/git": {
@@ -3983,7 +3983,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/install/url": {
@@ -4009,7 +4009,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/install/upload": {
@@ -4035,7 +4035,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/market": {
@@ -4100,7 +4100,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/market/categories": {
@@ -4116,7 +4116,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugin-sources": {
@@ -4132,7 +4132,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "post": {
         "tags": [
@@ -4156,7 +4156,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "put": {
         "tags": [
@@ -4191,7 +4191,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugin-sources/{source_id}": {
@@ -4212,7 +4212,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugin-sources/by-id": {
@@ -4238,7 +4238,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/views": {
@@ -4264,7 +4264,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/pages": {
@@ -4273,7 +4273,7 @@
           "Plugin Views"
         ],
         "summary": "List plugin views by query ID (alias of /plugins/views)",
-        "description": "Deprecated compatibility alias kept for a transition period. New clients should use /plugins/views.\n\n**Required scope:** `plugin`",
+        "description": "Deprecated compatibility alias kept for a transition period. New clients should use /plugins/views.\n\n**Scope:** `plugin`",
         "operationId": "listPluginPagesById",
         "deprecated": true,
         "x-astrbot-scope": "plugin",
@@ -4325,7 +4325,7 @@
             "$ref": "#/components/responses/Html"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/page": {
@@ -4334,7 +4334,7 @@
           "Plugin Views"
         ],
         "summary": "Get plugin view entry HTML by query ID (alias of /plugins/view)",
-        "description": "Deprecated compatibility alias kept for a transition period. New clients should use /plugins/view.\n\n**Required scope:** `plugin`",
+        "description": "Deprecated compatibility alias kept for a transition period. New clients should use /plugins/view.\n\n**Scope:** `plugin`",
         "operationId": "getPluginPageById",
         "deprecated": true,
         "x-astrbot-scope": "plugin",
@@ -4381,7 +4381,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/pages": {
@@ -4390,7 +4390,7 @@
           "Plugin Views"
         ],
         "summary": "List plugin views (alias of /plugins/{plugin_id}/views)",
-        "description": "Deprecated compatibility alias kept for a transition period. New clients should use /plugins/{plugin_id}/views.\n\n**Required scope:** `plugin`",
+        "description": "Deprecated compatibility alias kept for a transition period. New clients should use /plugins/{plugin_id}/views.\n\n**Scope:** `plugin`",
         "operationId": "listPluginPages",
         "deprecated": true,
         "x-astrbot-scope": "plugin",
@@ -4432,7 +4432,7 @@
             "$ref": "#/components/responses/Html"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/{plugin_id}/pages/{view_name}": {
@@ -4441,7 +4441,7 @@
           "Plugin Views"
         ],
         "summary": "Get plugin view entry HTML (alias of /plugins/{plugin_id}/views/{view_name})",
-        "description": "Deprecated compatibility alias kept for a transition period. New clients should use /plugins/{plugin_id}/views/{view_name}.\n\n**Required scope:** `plugin`",
+        "description": "Deprecated compatibility alias kept for a transition period. New clients should use /plugins/{plugin_id}/views/{view_name}.\n\n**Scope:** `plugin`",
         "operationId": "getPluginPage",
         "deprecated": true,
         "x-astrbot-scope": "plugin",
@@ -4485,7 +4485,7 @@
             }
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/plugins/extensions/{plugin_path}": {
@@ -4512,7 +4512,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "post": {
         "tags": [
@@ -4553,7 +4553,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "put": {
         "tags": [
@@ -4587,7 +4587,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "patch": {
         "tags": [
@@ -4621,7 +4621,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       },
       "delete": {
         "tags": [
@@ -4645,7 +4645,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `plugin`"
+        "description": "**Scope:** `plugin`"
       }
     },
     "/api/v1/mcp/servers": {
@@ -4661,7 +4661,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `mcp`"
+        "description": "**Scope:** `mcp`"
       },
       "post": {
         "tags": [
@@ -4685,7 +4685,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `mcp`"
+        "description": "**Scope:** `mcp`"
       }
     },
     "/api/v1/mcp/servers/by-name": {
@@ -4726,7 +4726,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `mcp`"
+        "description": "**Scope:** `mcp`"
       },
       "delete": {
         "tags": [
@@ -4750,7 +4750,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `mcp`"
+        "description": "**Scope:** `mcp`"
       }
     },
     "/api/v1/mcp/servers/enabled": {
@@ -4789,7 +4789,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `mcp`"
+        "description": "**Scope:** `mcp`"
       }
     },
     "/api/v1/mcp/servers/test": {
@@ -4830,7 +4830,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `mcp`"
+        "description": "**Scope:** `mcp`"
       }
     },
     "/api/v1/mcp/servers/{server_name}": {
@@ -4861,7 +4861,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `mcp`"
+        "description": "**Scope:** `mcp`"
       },
       "delete": {
         "tags": [
@@ -4880,7 +4880,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `mcp`"
+        "description": "**Scope:** `mcp`"
       }
     },
     "/api/v1/mcp/servers/{server_name}/enabled": {
@@ -4911,7 +4911,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `mcp`"
+        "description": "**Scope:** `mcp`"
       }
     },
     "/api/v1/mcp/servers/{server_name}/test": {
@@ -4949,7 +4949,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `mcp`"
+        "description": "**Scope:** `mcp`"
       }
     },
     "/api/v1/mcp/providers/modelscope/sync": {
@@ -4975,7 +4975,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `mcp`"
+        "description": "**Scope:** `mcp`"
       }
     },
     "/api/v1/skills": {
@@ -5007,7 +5007,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       },
       "post": {
         "tags": [
@@ -5031,7 +5031,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/batch": {
@@ -5069,7 +5069,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/by-name": {
@@ -5110,7 +5110,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       },
       "delete": {
         "tags": [
@@ -5134,7 +5134,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/archive": {
@@ -5168,7 +5168,7 @@
             }
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/files": {
@@ -5201,7 +5201,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/file": {
@@ -5235,7 +5235,7 @@
             "$ref": "#/components/responses/Text"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       },
       "put": {
         "tags": [
@@ -5276,7 +5276,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/{skill_name}": {
@@ -5307,7 +5307,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       },
       "delete": {
         "tags": [
@@ -5326,7 +5326,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/{skill_name}/archive": {
@@ -5355,7 +5355,7 @@
             }
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/{skill_name}/files": {
@@ -5383,7 +5383,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/{skill_name}/files/{file_path}": {
@@ -5407,7 +5407,7 @@
             "$ref": "#/components/responses/Text"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       },
       "put": {
         "tags": [
@@ -5439,7 +5439,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/neo/candidates": {
@@ -5471,7 +5471,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/neo/releases": {
@@ -5503,7 +5503,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/neo/payload": {
@@ -5529,7 +5529,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/neo/evaluate": {
@@ -5555,7 +5555,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/neo/promote": {
@@ -5581,7 +5581,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/neo/rollback": {
@@ -5607,7 +5607,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/neo/sync": {
@@ -5633,7 +5633,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/neo/candidates/delete": {
@@ -5659,7 +5659,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/skills/neo/releases/delete": {
@@ -5685,7 +5685,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `skill`"
+        "description": "**Scope:** `skill`"
       }
     },
     "/api/v1/personas/tree": {
@@ -5701,7 +5701,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       }
     },
     "/api/v1/personas": {
@@ -5726,7 +5726,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       },
       "post": {
         "tags": [
@@ -5750,7 +5750,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       }
     },
     "/api/v1/personas/by-id": {
@@ -5776,7 +5776,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       },
       "put": {
         "tags": [
@@ -5809,7 +5809,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       },
       "delete": {
         "tags": [
@@ -5833,7 +5833,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       }
     },
     "/api/v1/personas/{persona_id}": {
@@ -5854,7 +5854,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       },
       "put": {
         "tags": [
@@ -5883,7 +5883,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       },
       "delete": {
         "tags": [
@@ -5902,7 +5902,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       }
     },
     "/api/v1/persona-folders": {
@@ -5927,7 +5927,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       },
       "post": {
         "tags": [
@@ -5951,7 +5951,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       }
     },
     "/api/v1/persona-folders/{folder_id}": {
@@ -5982,7 +5982,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       },
       "delete": {
         "tags": [
@@ -6001,7 +6001,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       }
     },
     "/api/v1/personas/move": {
@@ -6027,7 +6027,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       }
     },
     "/api/v1/personas/reorder": {
@@ -6053,7 +6053,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `persona`"
+        "description": "**Scope:** `persona`"
       }
     },
     "/api/v1/sessions/active-umos": {
@@ -6079,7 +6079,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/sessions/senders": {
@@ -6088,7 +6088,7 @@
           "Sessions"
         ],
         "summary": "Search known senders with source session names",
-        "description": "Search recorded senders, deduplicate by platform instance and sender ID, then paginate in descending update order. Returns senders, page and has_more in the data object. Historical messages are not backfilled.\n\n**Required scope:** `data`",
+        "description": "Search recorded senders, deduplicate by platform instance and sender ID, then paginate in descending update order. Returns senders, page and has_more in the data object. Historical messages are not backfilled.\n\n**Scope:** `data`",
         "operationId": "listSessionSenders",
         "x-astrbot-scope": "data",
         "parameters": [
@@ -6167,7 +6167,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/sessions/rules": {
@@ -6198,7 +6198,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       },
       "post": {
         "tags": [
@@ -6222,7 +6222,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/sessions/rules/delete": {
@@ -6248,7 +6248,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/session-groups": {
@@ -6264,7 +6264,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       },
       "post": {
         "tags": [
@@ -6288,7 +6288,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/session-groups/{group_id}": {
@@ -6319,7 +6319,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       },
       "delete": {
         "tags": [
@@ -6338,7 +6338,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/conversations": {
@@ -6482,7 +6482,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/conversations/filter-options": {
@@ -6498,7 +6498,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/conversations/batch-delete": {
@@ -6524,7 +6524,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/conversations/{conversation_id}": {
@@ -6553,7 +6553,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       },
       "patch": {
         "tags": [
@@ -6590,7 +6590,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       },
       "delete": {
         "tags": [
@@ -6617,7 +6617,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/conversations/{conversation_id}/messages": {
@@ -6656,7 +6656,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/conversations/export": {
@@ -6682,7 +6682,7 @@
             "description": "Exported conversation data"
           }
         },
-        "description": "**Required scope:** `data`"
+        "description": "**Scope:** `data`"
       }
     },
     "/api/v1/t2i/templates": {
@@ -6698,7 +6698,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "post": {
         "tags": [
@@ -6722,7 +6722,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/t2i/templates/active": {
@@ -6738,7 +6738,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "put": {
         "tags": [
@@ -6762,7 +6762,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/t2i/templates/default/reset": {
@@ -6778,7 +6778,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/t2i/templates/{name}": {
@@ -6799,7 +6799,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "put": {
         "tags": [
@@ -6828,7 +6828,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "delete": {
         "tags": [
@@ -6847,7 +6847,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/agent-configs": {
@@ -6863,7 +6863,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "post": {
         "tags": [
@@ -6887,7 +6887,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/agent-configs/{config_id}": {
@@ -6903,7 +6903,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "put": {
         "tags": [
@@ -6927,7 +6927,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       },
       "delete": {
         "tags": [
@@ -6941,7 +6941,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/agent-runtimes": {
@@ -6957,7 +6957,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `config`"
+        "description": "**Scope:** `config`"
       }
     },
     "/api/v1/chat/workbench/views": {
@@ -6973,7 +6973,7 @@
             "$ref": "#/components/responses/Ok"
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/workbench/views/{plugin_name}/{view_name}": {
@@ -7010,7 +7010,7 @@
             "description": "The view is unavailable or not registered for the launcher."
           }
         },
-        "description": "**Required scope:** `chat`"
+        "description": "**Scope:** `chat`"
       }
     },
     "/api/v1/chat/views/{view_id}": {
@@ -7019,7 +7019,7 @@
           "Chat"
         ],
         "summary": "Get Chat View",
-        "description": "Return an authorized card snapshot and scoped frontend resources.\n\n**Required scope:** `chat`",
+        "description": "Return an authorized card snapshot and scoped frontend resources.\n\n**Required scope:** `chat`\n\n**Scope:** `chat`",
         "operationId": "get_chat_view_api_v1_chat_views__view_id__get",
         "parameters": [
           {
@@ -7061,7 +7061,7 @@
           "Chat"
         ],
         "summary": "Run Chat View Action",
-        "description": "Submit a view action to the authenticated message event pipeline.\n\n**Required scope:** `chat`",
+        "description": "Submit a view action to the authenticated message event pipeline.\n\n**Required scope:** `chat`\n\n**Scope:** `chat`",
         "operationId": "run_chat_view_action_api_v1_chat_views__view_id__actions_post",
         "parameters": [
           {
@@ -7113,7 +7113,7 @@
           "Chat"
         ],
         "summary": "Get Chat View Action",
-        "description": "Read an accepted action without executing plugin code again.\n\n**Required scope:** `chat`",
+        "description": "Read an accepted action without executing plugin code again.\n\n**Required scope:** `chat`\n\n**Scope:** `chat`",
         "operationId": "get_chat_view_action_api_v1_chat_views__view_id__actions__interaction_id__get",
         "parameters": [
           {

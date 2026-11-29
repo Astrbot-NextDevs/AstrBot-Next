@@ -224,7 +224,7 @@ onMounted(async () => {
           </div>
         </div>
         <div class="ml-2" style="font-size: 26px;">{{ logoTitle }}</div>
-        <div v-if="authLoginRef?.stage !== 'totp' && authLoginRef?.stage !== 'recovery'" class="mt-2 ml-2" style="font-size: 14px; color: grey;">{{ t('logo.subtitle') }}</div>
+        <div v-if="authLoginRef?.stage !== 'totp' && authLoginRef?.stage !== 'recovery'" class="mt-2 ml-2 login-subtitle">{{ t('logo.subtitle') }}</div>
       </v-card-title>
       <v-card-text>
         <AuthLogin ref="authLoginRef" />
@@ -303,6 +303,11 @@ onMounted(async () => {
   padding: 8px;
 }
 
+.login-subtitle {
+  color: rgba(var(--v-theme-on-surface), 0.6);
+  font-size: 14px;
+}
+
 .login-version-info {
   align-items: center;
   color: rgba(var(--v-theme-on-surface), 0.56);
@@ -333,7 +338,7 @@ onMounted(async () => {
 }
 
 .version-dialog-card {
-  border-radius: 8px !important;
+  border-radius: var(--md-sys-shape-corner-extra-large) !important;
 }
 
 .version-dialog-title {

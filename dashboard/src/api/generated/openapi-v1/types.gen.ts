@@ -271,7 +271,11 @@ export type ConversationRef = {
 
 export type CreateApiKeyRequest = {
     name: string;
-    scopes?: Array<('bot' | 'provider' | 'persona' | 'im' | 'config' | 'config:edit_admin' | 'chat' | 'chat:admin' | 'data' | 'file' | 'plugin' | 'mcp' | 'skill')>;
+    /**
+     * Deprecated. API key scopes are no longer enforced; every active key grants full access to every endpoint. The value is ignored.
+     *
+     */
+    scopes?: Array<(string)>;
     expires_at?: string;
     expires_in_days?: number;
 };
@@ -430,6 +434,24 @@ export type NeoReleaseActionRequest = {
     release_id: string;
     [key: string]: unknown | string;
 };
+
+export type OAuthHandoffRequest = {
+    /**
+     * One-time identifier issued by the OAuth callback redirect.
+     */
+    handoff: string;
+};
+
+export type OAuthProvider = {
+    id?: 'github' | 'google' | 'discord' | 'oidc';
+    label?: string;
+    /**
+     * Relative dashboard endpoint that starts the authorization flow.
+     */
+    authorize_url?: string;
+};
+
+export type id = 'github' | 'google' | 'discord' | 'oidc';
 
 export type ParameterAttachmentId = string;
 
@@ -865,6 +887,44 @@ export type UpdateAuthAccountData = {
 export type UpdateAuthAccountResponse = (SuccessEnvelope);
 
 export type UpdateAuthAccountError = unknown;
+
+export type ListOAuthProvidersResponse = (SuccessEnvelope);
+
+export type ListOAuthProvidersError = unknown;
+
+export type AuthorizeOAuthProviderData = {
+    path: {
+        provider_id: 'github' | 'google' | 'discord' | 'oidc';
+    };
+    query?: {
+        /**
+         * Relative dashboard path to return to after the login completes.
+         */
+        redirect?: string;
+    };
+};
+
+export type CompleteOAuthLoginData = {
+    path: {
+        provider_id: 'github' | 'google' | 'discord' | 'oidc';
+    };
+    query?: {
+        code?: string;
+        state?: string;
+    };
+};
+
+export type CompleteOAuthLoginResponse = (string);
+
+export type CompleteOAuthLoginError = (ErrorEnvelope);
+
+export type ExchangeOAuthHandoffData = {
+    body: OAuthHandoffRequest;
+};
+
+export type ExchangeOAuthHandoffResponse = (SuccessEnvelope);
+
+export type ExchangeOAuthHandoffError = (ErrorEnvelope);
 
 export type ListApiKeysResponse = (SuccessEnvelope);
 

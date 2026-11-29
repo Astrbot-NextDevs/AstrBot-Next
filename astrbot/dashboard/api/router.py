@@ -19,6 +19,7 @@ from .files import router as files_router
 from .knowledge_bases import router as knowledge_bases_router
 from .live_chat import router as live_chat_router
 from .logs import router as logs_router
+from .oauth import router as oauth_router
 from .open_api import router as open_api_router
 from .personas import router as personas_router
 from .platform import router as platform_router
@@ -38,6 +39,7 @@ def build_api_router() -> APIRouter:
     router = APIRouter(prefix=API_V1_PREFIX)
     child_routers = (
         auth_router,
+        oauth_router,
         backups_router,
         config_profiles_router,
         api_keys_router,

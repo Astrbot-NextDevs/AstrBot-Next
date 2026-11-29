@@ -157,7 +157,7 @@
           {{ tm("buttons.delete") }}
         </v-btn>
         <v-spacer />
-        <v-btn color="grey" variant="text" @click="closeDialog">
+        <v-btn color="on-surface-variant" variant="text" @click="closeDialog">
           {{ tm("buttons.cancel") }}
         </v-btn>
         <v-btn

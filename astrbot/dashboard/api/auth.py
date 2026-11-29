@@ -16,11 +16,8 @@ from astrbot.dashboard.schemas import (
 )
 from astrbot.dashboard.services.api_key_service import ApiKeyService
 from astrbot.dashboard.services.auth_service import (
-    ALL_OPEN_API_SCOPES,
     DASHBOARD_JWT_COOKIE_MAX_AGE,
     DASHBOARD_JWT_COOKIE_NAME,
-    DEFAULT_OPEN_API_SCOPES,
-    OPEN_API_SCOPE_INCLUDES,
     TOTP_TRUSTED_DEVICE_COOKIE_NAME,
     TOTP_TRUSTED_DEVICE_MAX_AGE,
     AuthService,
@@ -134,31 +131,31 @@ async def _require_api_key_scope(
     raw_key: str,
     scope: str,
 ) -> AuthContext:
-    if scope not in ALL_OPEN_API_SCOPES:
-        raise ApiError("Insufficient API key scope", status_code=403)
+    """Authenticate an API key and grant full access to the Open API.
 
+    API key scopes are no longer enforced: every active key is authorized for
+    every endpoint, so the scope declared by the endpoint is accepted without
+    a check.
+
+    Args:
+        request: Current FastAPI request.
+        raw_key: The raw API key supplied by the caller.
+        scope: The scope declared by the endpoint. Accepted for compatibility.
+
+    Returns:
+        Authentication context for the authorized caller.
+
+    Raises:
+        ApiError: When the API key is unknown, revoked or expired.
+    """
     key_hash = ApiKeyService.hash_key(raw_key)
     api_key = await request.app.state.db.get_active_api_key_by_hash(key_hash)
     if not api_key:
         raise ApiError("Invalid API key", status_code=401)
-    scopes = (
-        [str(scope) for scope in api_key.scopes]
-        if isinstance(api_key.scopes, list)
-        else [str(scope) for scope in DEFAULT_OPEN_API_SCOPES]
-    )
-    if (
-        "*" not in scopes
-        and scope not in scopes
-        and not any(
-            scope in OPEN_API_SCOPE_INCLUDES.get(api_key_scope, ())
-            for api_key_scope in scopes
-        )
-    ):
-        raise ApiError("Insufficient API key scope", status_code=403)
     await request.app.state.db.touch_api_key(api_key.key_id)
     return AuthContext(
         username=f"{API_KEY_USERNAME_PREFIX}{api_key.key_id}",
-        scopes=scopes,
+        scopes=["*"],
         api_key_id=api_key.key_id,
         via="api_key",
     )

@@ -1,24 +1,33 @@
+//
+// Material Design 3 cards
+//
+// Cards use the medium corner shape and the outline role for their border.
+//
+
+.v-card {
+  width: 100%;
+  overflow: visible;
+
+  &.withbg {
+    background-color: rgb(var(--v-theme-background));
+  }
+
+  &.overflow-hidden {
+    overflow: hidden;
+  }
+}
+
 // Outline Card
 .v-card--variant-outlined {
-  border-color: rgba(var(--v-theme-borderLight), 0.36);
+  border-color: rgb(var(--v-theme-outline-variant));
+
   .v-divider {
-    border-color: rgba(var(--v-theme-borderLight), 0.36);
+    border-color: rgb(var(--v-theme-outline-variant));
   }
 }
 
 .v-card-text {
   padding: $card-text-spacer;
-}
-
-.v-card {
-  width: 100%;
-  overflow: visible;
-  &.withbg {
-    background-color: rgb(var(--v-theme-background));
-  }
-  &.overflow-hidden {
-    overflow: hidden;
-  }
 }
 
 .v-card-item {

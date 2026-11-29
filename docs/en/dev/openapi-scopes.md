@@ -6,7 +6,7 @@ outline: deep
 
 # API Scope–Endpoint Reference
 
-This page is generated from `openspec/openapi-v1.yaml`. Each endpoint's base permission comes from `x-astrbot-scope`; sensitive operations also list the sub-scope that must be granted explicitly.
+This page is generated from `openspec/openapi-v1.yaml`. Each endpoint's functional area comes from `x-astrbot-scope`; sensitive operations also list the matching sensitive sub-scope. API keys are no longer restricted by scope, so this reference only describes what each endpoint does.
 
 ## `bot`
 
@@ -102,7 +102,7 @@ Manage configuration profiles, system configuration, and shared configuration, e
 
 - **Includes:** `bot`, `provider`
 
-- **Sensitive sub-scope `config:edit_admin`:** Allow a `config`-scoped key to change `admins_id`. This sub-scope must be granted explicitly.
+- **Sensitive sub-scope `config:edit_admin`:** Allow a `config`-scoped key to change `admins_id`. This sub-scope is documented for reference and is granted to every active API key.
 
 | Method | Endpoint | Conditional sensitive sub-scope |
 | --- | --- | --- |
@@ -141,7 +141,7 @@ Manage configuration profiles, system configuration, and shared configuration, e
 
 Use chat capabilities and manage ChatUI sessions and projects.
 
-- **Sensitive sub-scope `chat:admin`:** Allow `username` to use a configured AstrBot administrator ID. This sub-scope must be granted explicitly.
+- **Sensitive sub-scope `chat:admin`:** Allow `username` to use a configured AstrBot administrator ID. This sub-scope is documented for reference and is granted to every active API key.
 
 | Method | Endpoint | Conditional sensitive sub-scope |
 | --- | --- | --- |

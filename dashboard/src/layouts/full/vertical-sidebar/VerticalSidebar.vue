@@ -237,7 +237,7 @@ function toggleSidebar() {
   >
     <div class="sidebar-container">
       <div class="dashboard-sidebar-brand" :class="{ collapsed: isRailSidebar }" data-tauri-drag-region>
-        <div class="dashboard-sidebar-brand-title Outfit">
+        <div class="dashboard-sidebar-brand-title Roboto">
           <button
             class="dashboard-sidebar-logo-button"
             type="button"
@@ -394,12 +394,12 @@ function toggleSidebar() {
   align-items: center;
   justify-content: space-between;
   padding: 16px 10px 8px;
-  color: rgba(var(--v-theme-on-surface), 0.45);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  color: rgba(var(--v-theme-on-surface), 0.55);
+  font-size: var(--md-sys-typescale-label-small-size);
+  font-weight: 500;
+  letter-spacing: var(--md-sys-typescale-label-small-tracking);
   line-height: 16px;
-  text-transform: uppercase;
+  text-transform: none;
   user-select: none;
 }
 
@@ -572,13 +572,14 @@ function toggleSidebar() {
 }
 
 .leftSidebar :deep(.dashboard-nav-item:hover) {
-  background: rgba(var(--v-theme-on-surface), 0.05) !important;
+  background: rgba(var(--v-theme-on-surface), 0.08) !important;
   color: rgb(var(--v-theme-on-surface)) !important;
 }
 
+/* Material 3 marks the active navigation item with the secondary container. */
 .leftSidebar :deep(.dashboard-nav-item.v-list-item--active) {
-  background: rgba(var(--v-theme-primary), 0.08) !important;
-  color: rgb(var(--v-theme-primary)) !important;
+  background: rgb(var(--v-theme-secondary-container)) !important;
+  color: rgb(var(--v-theme-on-secondary-container)) !important;
 }
 
 /* Expandable group headers stay un-highlighted even while the group is open. */
@@ -637,10 +638,10 @@ function toggleSidebar() {
   color: rgb(var(--v-theme-on-surface));
 }
 
-/* Match the navigation items with a primary-colored active background and label. */
+/* Match the navigation items with a secondary container background and label. */
 .sidebar-footer-btn.v-btn--active {
-  background: rgba(var(--v-theme-primary), 0.09) !important;
-  color: rgb(var(--v-theme-primary)) !important;
+  background: rgb(var(--v-theme-secondary-container)) !important;
+  color: rgb(var(--v-theme-on-secondary-container)) !important;
 }
 
 /* Icon-to-label spacing matches the nav items above (10px); the v-btn grid

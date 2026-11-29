@@ -59,7 +59,7 @@
               <v-icon v-if="isSelected(kb)" color="primary">
                 mdi-checkbox-marked
               </v-icon>
-              <v-icon v-else color="grey-lighten-1">
+              <v-icon v-else color="on-surface-variant">
                 mdi-checkbox-blank-outline
               </v-icon>
             </template>
@@ -67,8 +67,8 @@
           
           <!-- 当没有知识库时显示创建提示 -->
           <div v-if="knowledgeBaseList.length === 0" class="text-center py-8">
-            <v-icon size="64" color="grey-lighten-1">mdi-database-off</v-icon>
-            <p class="text-grey mt-4 mb-4">{{ tm('knowledgeBaseSelector.noKnowledgeBases') }}</p>
+            <v-icon size="64" color="on-surface-variant">mdi-database-off</v-icon>
+            <p class="text-on-surface-variant mt-4 mb-4">{{ tm('knowledgeBaseSelector.noKnowledgeBases') }}</p>
             <v-btn color="primary" variant="tonal" @click="goToKnowledgeBasePage">
               {{ tm('knowledgeBaseSelector.createKnowledgeBase') }}
             </v-btn>
@@ -77,7 +77,7 @@
       </v-card-text>
       
       <v-card-actions class="pa-4">
-        <div v-if="selectedKnowledgeBases.length > 0" class="text-caption text-grey">
+        <div v-if="selectedKnowledgeBases.length > 0" class="text-caption text-on-surface-variant">
           {{ tm('knowledgeBaseSelector.selectedCount', { count: selectedKnowledgeBases.length }) }}
         </div>
         <v-spacer></v-spacer>

@@ -143,11 +143,15 @@ export default {
 </script>
 
 <style scoped>
+/* Material Design 3 card: the medium corner shape and the surface role. */
 .item-card {
   background: rgb(var(--v-theme-surface));
   position: relative;
-  border-radius: 18px;
-  transition: background-color 0.16s ease, transform 0.3s ease;
+  border-radius: var(--md-sys-shape-corner-medium);
+  transition: background-color var(--md-sys-motion-duration-short4)
+      var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-medium2)
+      var(--md-sys-motion-easing-emphasized);
   overflow: hidden;
   min-height: 220px;
   height: 100%;
@@ -156,8 +160,9 @@ export default {
   justify-content: space-between;
 }
 
+/* Material 3 state layer: 8% on-surface on hover. */
 .hover-elevation:hover {
-  background: rgba(var(--v-theme-on-surface), 0.04);
+  background: rgba(var(--v-theme-on-surface), 0.08);
   transform: translateY(-2px);
 }
 
@@ -168,12 +173,11 @@ export default {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #ccc;
+  background-color: rgb(var(--v-theme-outline));
   z-index: 10;
 }
 
 .item-status-indicator.active {
-  background-color: #4caf50;
+  background-color: rgb(var(--v-theme-success));
 }
-
 </style>

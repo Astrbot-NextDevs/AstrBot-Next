@@ -106,13 +106,14 @@ async function validate(values: any, { setErrors }: any) {
 
   .setup-btn {
     height: 48px;
-    transition: all 0.3s ease;
+    transition: box-shadow var(--md-sys-motion-duration-short4)
+      var(--md-sys-motion-easing-standard);
     letter-spacing: 0.5px;
-    border-radius: 8px !important;
+    border-radius: var(--md-sys-shape-corner-full) !important;
+    box-shadow: var(--md-sys-elevation-0);
 
     &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(94, 53, 177, 0.2) !important;
+      box-shadow: var(--md-sys-elevation-1) !important;
     }
 
     .setup-btn-text {

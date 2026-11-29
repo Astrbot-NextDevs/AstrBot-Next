@@ -2,8 +2,8 @@
   <div>
     <v-row v-if="items.length === 0">
       <v-col cols="12" class="text-center pa-8">
-        <v-icon size="64" color="grey-lighten-1">{{ emptyIcon }}</v-icon>
-        <p class="text-grey mt-4">{{ displayEmptyText }}</p>
+        <v-icon size="64" color="on-surface-variant">{{ emptyIcon }}</v-icon>
+        <p class="text-on-surface-variant mt-4">{{ displayEmptyText }}</p>
       </v-col>
     </v-row>
 

@@ -107,18 +107,21 @@ const platformDetails = computed(() => {
 </template>
 
 <style scoped>
+/* Material Design 3 assist chip: the small corner shape and the info
+   container role for the platform badge. */
 .plugin-platform-chip {
   padding-left: 6px !important;
   padding-right: 4px !important;
-  transition: all 0.2s ease;
+  transition: background-color var(--md-sys-motion-duration-short4)
+    var(--md-sys-motion-easing-standard);
 }
 
 .platform-mini-icon {
-  border: 1px solid rgba(var(--v-theme-info), 0.3);
-  background: rgba(var(--v-theme-surface));
+  border: 1px solid rgb(var(--v-theme-outline-variant));
+  background: rgb(var(--v-theme-surface));
 }
 
 .plugin-platform-chip:hover {
-  background: rgba(var(--v-theme-info), 0.08);
+  background: rgb(var(--v-theme-info-container));
 }
 </style>

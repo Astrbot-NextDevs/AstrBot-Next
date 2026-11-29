@@ -55,30 +55,6 @@ from astrbot.dashboard.password_state import (
 CHAT_ADMIN_SCOPE = "chat:admin"
 CONFIG_EDIT_ADMIN_SCOPE = "config:edit_admin"
 
-DEFAULT_OPEN_API_SCOPES = (
-    "bot",
-    "provider",
-    "persona",
-    "im",
-    "config",
-    "chat",
-    "data",
-    "file",
-    "plugin",
-    "mcp",
-    "skill",
-)
-
-ALL_OPEN_API_SCOPES = (
-    *DEFAULT_OPEN_API_SCOPES,
-    CHAT_ADMIN_SCOPE,
-    CONFIG_EDIT_ADMIN_SCOPE,
-)
-
-OPEN_API_SCOPE_INCLUDES = {
-    "config": ("bot", "provider"),
-}
-
 DASHBOARD_JWT_COOKIE_NAME = "astrbot_dashboard_jwt"
 DASHBOARD_JWT_COOKIE_MAX_AGE = 7 * 24 * 60 * 60
 SKIP_DEFAULT_PASSWORD_AUTH_ENV = "ASTRBOT_DASHBOARD_SKIP_DEFAULT_PASSWORD_AUTH"

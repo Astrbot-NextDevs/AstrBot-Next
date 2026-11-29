@@ -28,19 +28,13 @@ X-API-Key: abk_xxx
 
 The local OpenAPI schema is available at `http://localhost:6185/api/v1/openapi.json`, and the interactive docs are available at `http://localhost:6185/api/v1/docs`.
 
-## Scope Permissions
+## Access Permissions
 
-API Keys can be configured with `scopes`. See the [API Scope–Endpoint Reference](./openapi-scopes.md) for each scope's purpose, inheritance rules, and complete endpoint list.
+API keys are no longer restricted by scope. Every active key reaches every OpenAPI endpoint, including the ones that involve administrator capabilities (changing `admins_id`, using a configured administrator ID, and so on). Creating an API key no longer involves picking scopes.
 
-If the API Key does not include the required scope for the target endpoint, the request will return `403 Insufficient API key scope`.
+The scope-to-endpoint mapping is kept as documentation so you can tell what each endpoint does. See the [API Scope–Endpoint Reference](./openapi-scopes.md). The `Required scope: ...` labels in the interactive reference are documentation only and are not enforced.
 
-- `config` is not selected by default in the WebUI and automatically includes `bot` and `provider`.
-- `config:edit_admin` and `chat:admin` must be granted explicitly and are never inherited from their parent scopes.
-- Deselecting `bot` or `provider` in the WebUI also removes the dependent `config` scope.
-
-Developer API keys currently support 11 top-level scopes and two sensitive sub-scopes. `tool`, `skills`, `kb`, and `system` are not valid developer API key scopes. Use the singular `skill` scope for `/api/v1/skills/*` endpoints.
-
-Every operation in the interactive reference also displays `Required scope: ...`; operations involving administrator capabilities additionally display `Conditional sensitive scope: ...`.
+> An API key is still the only credential. A revoked or expired key cannot reach any endpoint, so store keys securely and revoke them as soon as they are no longer needed.
 
 ## Common Endpoints
 
@@ -121,7 +115,7 @@ Notes:
 
 `POST /api/v1/chat` additionally requires `username`, with optional `session_id` (a UUID is auto-generated if omitted).
 
-`username` is a caller-declared WebChat identity used as the message sender and session owner. A key with only `chat` is rejected when the value matches any configured administrator ID and is prevented from receiving an administrator role inside the message pipeline. The sensitive `chat:admin` sub-scope explicitly permits configured administrator IDs; it does not make arbitrary usernames administrators. Integrations should still map external users to stable, application-controlled usernames.
+`username` is a caller-declared WebChat identity used as the message sender and session owner. An API key may use any configured administrator ID, and the message pipeline grants it the administrator role. Integrations should still map external users to stable, application-controlled usernames.
 
 ```json
 {

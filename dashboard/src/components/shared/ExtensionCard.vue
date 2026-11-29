@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref, computed, watch, useAttrs } from "vue";
-import { useCustomizerStore } from "@/stores/customizer";
 import { useModuleI18n } from "@/i18n/composables";
 import UninstallConfirmDialog from "./UninstallConfirmDialog.vue";
 import PluginPlatformChip from "./PluginPlatformChip.vue";
@@ -194,18 +193,14 @@ const openView = () => {
     variant="outlined"
     :style="{
       position: 'relative',
-      backgroundColor:
-        useCustomizerStore().uiTheme === 'PurpleTheme'
-          ? marketMode
-            ? '#f8f0dd'
-            : '#ffffff'
-          : marketMode
-          ? '#3a3425'
-          : '#282833',
-      color:
-        useCustomizerStore().uiTheme === 'PurpleTheme'
-          ? '#000000dd'
-          : '#ffffffdd',
+      // Material Design 3 roles: the market variant uses the tertiary
+      // container, the regular card the surface role.
+      backgroundColor: marketMode
+        ? 'rgb(var(--v-theme-tertiary-container))'
+        : 'rgb(var(--v-theme-surface))',
+      color: marketMode
+        ? 'rgb(var(--v-theme-on-tertiary-container))'
+        : 'rgb(var(--v-theme-on-surface))',
     }"
   >
     <v-card-text class="extension-card-text">
@@ -555,7 +550,7 @@ const openView = () => {
 .extension-logo {
   width: 64px;
   height: 64px;
-  border-radius: 10px;
+  border-radius: var(--md-sys-shape-corner-medium);
   object-fit: cover;
 }
 

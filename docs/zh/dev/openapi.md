@@ -28,19 +28,13 @@ X-API-Key: abk_xxx
 
 本地 OpenAPI 描述文件地址为 `http://localhost:6185/api/v1/openapi.json`，交互式文档地址为 `http://localhost:6185/api/v1/docs`。
 
-## Scope 权限说明
+## 权限说明
 
-创建 API Key 时可配置 `scopes`。每个 scope 的作用、继承关系及完整接口清单见 [API Scope 与接口对照](./openapi-scopes.md)。
+API Key 不再按 scope 限制访问范围：每个有效的 API Key 都可以访问全部 OpenAPI 接口，包括涉及管理员能力的接口（修改 `admins_id`、使用已配置的管理员 ID 等）。创建 API Key 时不再需要选择 scope。
 
-如果 API Key 未包含目标接口所需 scope，请求会返回 `403 Insufficient API key scope`。
+接口与 scope 的对应关系仍作为文档保留，便于了解各接口的功能范围，见 [API Scope 与接口对照](./openapi-scopes.md)。交互式文档中的 `Required scope: ...` 标签同样仅作文档说明，不再参与鉴权。
 
-- `config` 在 WebUI 中默认不选中，并自动包含 `bot` 和 `provider`。
-- `config:edit_admin` 和 `chat:admin` 必须显式授予，不会随父 scope 隐式获得。
-- WebUI 中取消 `bot` 或 `provider` 时，会同步取消依赖它们的 `config`。
-
-当前开发者 API Key 开放 11 个顶级 scope 和 2 个敏感子权限。`tool`、`skills`、`kb`、`system` 暂不支持作为开发者 API Key scope。`/api/v1/skills/*` 接口使用单数 `skill` scope，不使用复数 `skills`。
-
-交互式文档中的每个接口也会显示英文标签 `Required scope: ...`；涉及管理员能力时，还会显示 `Conditional sensitive scope: ...`。
+> API Key 仍然是唯一的鉴权凭据。已吊销或已过期的 Key 无法访问任何接口；请妥善保管，并在不再使用时及时吊销。
 
 ## 常用接口
 
@@ -122,7 +116,7 @@ X-API-Key: abk_xxx
 
 `POST /api/v1/chat` 额外需要 `username`，可选 `session_id`（不传会自动创建 UUID）。
 
-`username` 是调用方声明的 WebChat 用户标识，会作为本次消息的 sender 和会话 owner。只有 `chat` 的 Key 如果使用任一已配置管理员 ID，会被拒绝，并且消息管道也不会为其授予管理员角色。敏感子权限 `chat:admin` 会显式允许使用已配置的管理员 ID，但不会把任意用户名变成管理员。集成方仍应将外部用户映射为稳定、由应用控制的用户名。
+`username` 是调用方声明的 WebChat 用户标识，会作为本次消息的 sender 和会话 owner。API Key 可以使用任意已配置的管理员 ID，消息管道也会为其授予管理员角色。集成方仍应将外部用户映射为稳定、由应用控制的用户名。
 
 ```json
 {

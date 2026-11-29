@@ -431,7 +431,7 @@ class AstrBotDashboard:
             and path in _RATE_LIMITED_ENDPOINTS
         ):
             rl_config = self.config.get("dashboard", {}).get("auth_rate_limit", {})
-            rl_enabled = rl_config.get("enable", True)
+            rl_enabled = rl_config.get("enable", False)
             if rl_enabled:
                 average_interval = float(rl_config.get("average_interval", 1.0))
                 max_burst = int(rl_config.get("max_burst", 3))

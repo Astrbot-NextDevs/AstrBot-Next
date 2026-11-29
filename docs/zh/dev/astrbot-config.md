@@ -525,6 +525,22 @@ AstrBot WebUI 配置。
 - `jwt_secret`: JWT 的密钥。AstrBot 会在初始化时随机生成。请勿修改，除非您知道自己在做什么。
 - `host`: AstrBot WebUI 监听的地址。默认为 `0.0.0.0`。
 - `port`: AstrBot WebUI 监听的端口。默认为 `6185`。
+- `auth_rate_limit`: 登录验证端点的速率限制。默认为 `{"enable": false}`，即不限制；开启后可配置 `average_interval`（两次验证请求之间的最小平均间隔秒数）和 `max_burst`（允许的瞬时最大突发请求数）。
+- `oauth`: 第三方账号（OAuth）登录配置。默认为 `{"enable": false}`。详细说明见下文。
+
+#### `dashboard.oauth`
+
+使用第三方身份提供方登录 WebUI 的配置。内置 `github`、`google`、`discord` 和 `oidc` 四种提供方。
+
+- `enable`: 是否启用 OAuth 登录。默认为 `false`。
+- `allow_any_account`: 当某个提供方未配置账号白名单时，是否允许该提供方的任意账号登录。默认为 `false`。
+- `providers.<provider>`: 各提供方的配置。
+  - `enable`: 是否启用该提供方。默认为 `false`。
+  - `client_id` / `client_secret`: 身份提供方控制台中创建的凭据。
+  - `redirect_uri`: 回调地址。留空时使用 `<WebUI 地址>/api/v1/auth/oauth/<提供方 ID>/callback`。
+  - `scopes`: 授权时申请的权限范围。留空时使用该提供方的默认值。
+  - `allowed_users` / `allowed_emails`: 允许登录的账号名单。两者都为空时，需要开启 `allow_any_account` 才能登录。
+  - `oidc` 额外支持 `authorize_url`、`token_url`、`profile_url` 三个端点地址。
 
 ### `platform`
 

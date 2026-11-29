@@ -170,7 +170,7 @@
       <v-card-actions class="px-6 py-4">
         <v-row no-gutters class="align-center">
           <v-col>
-            <div class="text-caption text-grey">
+            <div class="text-caption text-on-surface-variant">
               <v-icon size="16" class="mr-1">mdi-information</v-icon>
               {{ tm('t2iTemplateEditor.syntaxHint') }}
             </div>
