@@ -56,7 +56,7 @@
       },
       "webuiSecurity": {
         "title": "WebUI セキュリティ",
-        "subtitle": "HTTPS、信頼済みプロキシヘッダー、ログイン回数制限、TOTP。"
+        "subtitle": "HTTPS、信頼済みプロキシヘッダー、ログイン回数制限、TOTP、OAuth ログイン。"
       },
       "logs": {
         "title": "ログ",

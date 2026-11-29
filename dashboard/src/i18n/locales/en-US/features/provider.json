@@ -136,6 +136,8 @@
     "saveAndFetchModels": "Save and Fetch Models",
     "fetchModels": "Fetch Model List",
     "getApiKey": "Get API Key",
+    "templateNotFound": "The matching provider template was not found",
+    "providerDisabled": "This provider is not enabled by the user",
     "saveSuccess": "Provider source saved successfully",
     "saveError": "Failed to save provider source",
     "deleteConfirm": "Are you sure you want to delete provider source {id}? This will also delete all associated model configurations.",

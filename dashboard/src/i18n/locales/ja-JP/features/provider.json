@@ -136,6 +136,8 @@
     "saveAndFetchModels": "保存してモデルを取得",
     "fetchModels": "モデル一覧を取得",
     "getApiKey": "API Key を取得",
+    "templateNotFound": "該当するプロバイダーのテンプレートが見つかりません",
+    "providerDisabled": "このプロバイダーはユーザーによって有効化されていません",
     "saveSuccess": "プロバイダーソースを保存しました",
     "saveError": "プロバイダーソースの保存に失敗しました",
     "deleteConfirm": "プロバイダーソース {id} を削除してもよろしいですか？関連するすべてのモデル設定も削除されます。",

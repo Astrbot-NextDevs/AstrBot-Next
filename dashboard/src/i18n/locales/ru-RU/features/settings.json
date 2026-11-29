@@ -56,7 +56,7 @@
             },
             "webuiSecurity": {
                 "title": "Безопасность WebUI",
-                "subtitle": "HTTPS, proxy-заголовки, ограничения входа и TOTP."
+                "subtitle": "HTTPS, proxy-заголовки, ограничения входа, TOTP и вход через OAuth."
             },
             "logs": {
                 "title": "Логи",

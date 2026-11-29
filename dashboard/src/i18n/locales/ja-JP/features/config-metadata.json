@@ -1204,6 +1204,15 @@
             "hint": "追加のブロック対象キーワード一覧です。正規表現に対応しています。"
           }
         }
+      },
+      "also_use_in_response": { "hint": "有効にすると、大言語モデルの応答もコンテンツ安全性チェックの対象になります。" },
+      "baidu_aip": {
+        "api_key": { "description": "API キー" },
+        "app_id": { "description": "APP ID" },
+        "enable": { "hint": "この機能を有効にする前に、デバイスに baidu-aip ライブラリをインストールしてください。通常は `pip3 install baidu-aip` でインストールします。" }
+      },
+      "internal_keywords": {
+        "extra_keywords": { "hint": "追加でブロックするキーワードの一覧です。正規表現に対応しています。" }
       }
     },
     "others": {
@@ -1254,7 +1263,22 @@
           }
         }
       }
-    }
+    },
+  "platform_settings": {
+    "empty_mention_waiting": { "hint": "有効にすると、Bot へのメンションだけのメッセージが待機を開始し、60 秒以内そのユーザーからのどのメッセージでも Bot が起動します。メンションと音声・画像メッセージを同時に送信できないプラットフォームで特に便利です。" },
+    "empty_mention_waiting_need_reply": { "hint": "上で有効にした待機トリガーと組み合わせることで、Bot が LLM を使って返信を生成します。無効の場合は返信せず、待機だけを行います。" },
+    "forward_threshold": { "hint": "メッセージが指定した文字数を超えると、チャットが溢れないように QQ グループの「転送メッセージ」として折りたたみます。現在のところ QQ プラットフォームのアダプターのみ対応しています。" },
+    "friend_message_needs_wake_prefix": { "hint": "有効にすると、プライベートメッセージはグループメッセージと同様に、呼びかけプレフィックスがある場合のみ処理されます。" },
+    "id_whitelist": { "hint": "一覧に載った ID からのメッセージイベントのみ処理されます。空の場合はフィルタが無効です。プラットフォーム上のセッション ID は /sid コマンドで確認できます（例: abc:GroupMessage:123）。管理者は WebUI の「設定 -> アクセス制御 -> ホワイトリスト」で管理します。" },
+    "id_whitelist_log": { "hint": "有効にすると、ホワイトリストを通過しなかったメッセージが INFO レベルでログ出力されます。" },
+    "ignore_at_all": { "hint": "有効にすると、@everyone を含むメッセージイベントを無視します。" },
+    "ignore_bot_self_message": { "hint": "一部のプラットフォームでは、別のアプリからボットアカウントで送信したメッセージもメッセージイベントとして配信されるため、自分にメッセージを送るとボットが起動してしまいます。" },
+    "no_permission_reply": { "hint": "有効にすると、ユーザーが操作を実行する権限を持たない場合に Bot が返信します。" },
+    "path_mapping": { "hint": "ファイルシステムの差でパスが存在しない問題を解消します。形式は <元のパス>:<マップ先パス> で、例えば `/app/.config/QQ:/var/lib/docker/volumes/xxxx/_data` のように指定します。プラットフォームから配信されたイベントの画像や音声のパスが `/app/.config/QQ` で始まっている場合、その先頭が `/var/lib/docker/volumes/xxxx/_data` に置き換えられます。AstrBot-Next やプラットフォームのプロトコル側を Docker で動かす場合に特に便利です。" },
+    "reply_prefix": { "hint": "Bot の返信の先頭に付けられる接頭辞です。" },
+    "reply_with_mention": { "hint": "有効にすると、返信時に送信者を @メンションします。実際の挙動はプラットフォームのアダプターによります。" },
+    "reply_with_quote": { "hint": "有効にすると、返信時に元のメッセージを引用します。実際の挙動はプラットフォームのアダプターによります。" }
+  }
   },
   "access_group": {
     "blacklist": {
@@ -1305,6 +1329,10 @@
       "plugin_set": {
         "description": "利用可能なプラグイン",
         "hint": "無効化されていないすべてのプラグインがデフォルトで有効になります。プラグインページで無効化されている場合、ここでの選択は反映されません。"
+      },
+      "disabled_plugins": {
+        "description": "無効なプラグイン",
+        "hint": "これらのプラグインを利用可能プラグインから除外します。空のリストの場合は追加で無効化されるプラグインはありません。"
       }
     }
   },
@@ -1571,6 +1599,118 @@
           "configSaveConfirm": "続行",
           "configSaveCancel": "キャンセル",
           "configSaveError": "認証に失敗しました。もう一度お試しください。"
+        },
+        "oauth": {
+          "allow_any_account": {
+            "description": "任意のアカウントで OAuth ログインを許可する",
+            "hint": "デフォルトでは無効です。アカウントの許可リストを設定していない場合、この項目を有効にしないとログインできません。"
+          },
+          "enable": {
+            "description": "OAuth ログインを有効にする",
+            "hint": "有効にすると、WebUI のログインページに外部アカウントのログインボタンが表示されます。"
+          },
+          "providers": {
+            "discord": {
+              "allowed_emails": {
+                "description": "ログインを許可する Discord のメールアドレス",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "allowed_users": {
+                "description": "ログインを許可する Discord のユーザー名",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "client_id": {
+                "description": "Discord OAuth クライアント ID",
+                "hint": "コールバック URL には <WebUI のアドレス>/api/v1/auth/oauth/discord/callback を設定します。"
+              },
+              "client_secret": {
+                "description": "Discord OAuth クライアントシークレット",
+                "hint": "Discord OAuth のクライアントシークレット。"
+              },
+              "enable": {
+                "description": "Discord ログインを有効にする",
+                "hint": "有効にすると Discord アカウントで WebUI にログインできます。"
+              }
+            },
+            "github": {
+              "allowed_emails": {
+                "description": "ログインを許可する GitHub のメールアドレス",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "allowed_users": {
+                "description": "ログインを許可する GitHub のユーザー名",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "client_id": {
+                "description": "GitHub OAuth クライアント ID",
+                "hint": "コールバック URL には <WebUI のアドレス>/api/v1/auth/oauth/github/callback を設定します。"
+              },
+              "client_secret": {
+                "description": "GitHub OAuth クライアントシークレット",
+                "hint": "GitHub OAuth のクライアントシークレット。"
+              },
+              "enable": {
+                "description": "GitHub ログインを有効にする",
+                "hint": "有効にすると GitHub アカウントで WebUI にログインできます。"
+              }
+            },
+            "google": {
+              "allowed_emails": {
+                "description": "ログインを許可する Google のメールアドレス",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "allowed_users": {
+                "description": "ログインを許可する Google のユーザー名",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "client_id": {
+                "description": "Google OAuth クライアント ID",
+                "hint": "コールバック URL には <WebUI のアドレス>/api/v1/auth/oauth/google/callback を設定します。"
+              },
+              "client_secret": {
+                "description": "Google OAuth クライアントシークレット",
+                "hint": "Google OAuth のクライアントシークレット。"
+              },
+              "enable": {
+                "description": "Google ログインを有効にする",
+                "hint": "有効にすると Google アカウントで WebUI にログインできます。"
+              }
+            },
+            "oidc": {
+              "allowed_emails": {
+                "description": "ログインを許可する OIDC のメールアドレス",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "allowed_users": {
+                "description": "ログインを許可する OIDC のユーザー名",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "authorize_url": {
+                "description": "OIDC 認可エンドポイント",
+                "hint": "例えば https://id.example.com/authorize。"
+              },
+              "client_id": {
+                "description": "OIDC OAuth クライアント ID",
+                "hint": "コールバック URL には <WebUI のアドレス>/api/v1/auth/oauth/oidc/callback を設定します。"
+              },
+              "client_secret": {
+                "description": "OIDC OAuth クライアントシークレット",
+                "hint": "OIDC OAuth のクライアントシークレット。"
+              },
+              "enable": {
+                "description": "OIDC ログインを有効にする",
+                "hint": "有効にすると OIDC アカウントで WebUI にログインできます。"
+              },
+              "profile_url": {
+                "description": "OIDC ユーザー情報エンドポイント",
+                "hint": "例えば https://id.example.com/userinfo。"
+              },
+              "token_url": {
+                "description": "OIDC トークンエンドポイント",
+                "hint": "例えば https://id.example.com/token。"
+              }
+            }
+          }
         }
       },
       "timezone": {

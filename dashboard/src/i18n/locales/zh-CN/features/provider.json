@@ -136,6 +136,8 @@
     "saveAndFetchModels": "保存并获取模型",
     "fetchModels": "获取模型列表",
     "getApiKey": "获取 API Key",
+    "templateNotFound": "未找到对应的模板配置",
+    "providerDisabled": "该提供商未被用户启用",
     "saveSuccess": "提供商源保存成功",
     "saveError": "提供商源保存失败",
     "deleteConfirm": "确定要删除提供商源 {id} 吗？这将同时删除关联的所有模型配置。",

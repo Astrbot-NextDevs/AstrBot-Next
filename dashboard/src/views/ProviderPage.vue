@@ -745,7 +745,7 @@ function isProviderTesting(providerId) {
 async function testSingleProvider(provider) {
   if (isProviderTesting(provider.id)) return
   if (provider.enable === false) {
-    showMessage('该提供商未被用户启用', 'error')
+    showMessage(tm('providerSources.providerDisabled'), 'error')
     return
   }
   await testProvider(provider)

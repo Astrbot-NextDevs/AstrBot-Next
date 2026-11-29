@@ -1120,6 +1120,15 @@
             "hint": "额外的屏蔽关键词列表,支持正则表达式。"
           }
         }
+      },
+      "also_use_in_response": { "hint": "启用后，大模型的响应也会通过内容安全审核。" },
+      "baidu_aip": {
+        "api_key": { "description": "API Key" },
+        "app_id": { "description": "APP ID" },
+        "enable": { "hint": "启用此功能前，您需要手动在设备中安装 baidu-aip 库。一般来说，安装指令如下: `pip3 install baidu-aip`" }
+      },
+      "internal_keywords": {
+        "extra_keywords": { "hint": "额外的屏蔽关键词列表，支持正则表达式。" }
       }
     },
     "others": {
@@ -1170,7 +1179,22 @@
           }
         }
       }
-    }
+    },
+  "platform_settings": {
+    "empty_mention_waiting": { "hint": "启用后，当消息内容只有 @ 机器人时，会触发等待，在 60 秒内的该用户的任意一条消息均会唤醒机器人。这在某些平台不支持 @ 和语音/图片等消息同时发送时特别有用。" },
+    "empty_mention_waiting_need_reply": { "hint": "在上面一个配置项中，如果启用了触发等待，启用此项后，机器人会使用 LLM 生成一条回复。否则，将不回复而只是等待。" },
+    "forward_threshold": { "hint": "超过一定字数后，机器人会将消息折叠成 QQ 群聊的 “转发消息”，以防止刷屏。目前仅 QQ 平台适配器适用。" },
+    "friend_message_needs_wake_prefix": { "hint": "启用后，私聊消息需要唤醒前缀才会被处理，同群聊一样。" },
+    "id_whitelist": { "hint": "只处理填写的 ID 发来的消息事件，为空时不启用。可使用 /sid 指令获取在平台上的会话 ID(类似 abc:GroupMessage:123)。管理员可在 WebUI 的配置文件 -> 访问控制 -> 白名单中管理白名单。" },
+    "id_whitelist_log": { "hint": "启用后，当一条消息没通过白名单时，会输出 INFO 级别的日志。" },
+    "ignore_at_all": { "hint": "启用后，机器人会忽略 @ 全体成员 的消息事件。" },
+    "ignore_bot_self_message": { "hint": "某些平台会将自身账号在其他 APP 端发送的消息也当做消息事件下发导致给自己发消息时唤醒机器人" },
+    "no_permission_reply": { "hint": "启用后，当用户没有权限执行某个操作时，机器人会回复一条消息。" },
+    "path_mapping": { "hint": "此功能解决由于文件系统不一致导致路径不存在的问题。格式为 <原路径>:<映射路径>。如 `/app/.config/QQ:/var/lib/docker/volumes/xxxx/_data`。这样，当消息平台下发的事件中图片和语音路径以 `/app/.config/QQ` 开头时，开头被替换为 `/var/lib/docker/volumes/xxxx/_data`。这在 AstrBot-Next 或者平台协议端使用 Docker 部署时特别有用。" },
+    "reply_prefix": { "hint": "机器人回复消息时带有的前缀。" },
+    "reply_with_mention": { "hint": "启用后，机器人回复消息时会 @ 发送者。实际效果以具体的平台适配器为准。" },
+    "reply_with_quote": { "hint": "启用后，机器人回复消息时会引用原消息。实际效果以具体的平台适配器为准。" }
+  }
   },
   "access_group": {
     "blacklist": {
@@ -1221,6 +1245,10 @@
       "plugin_set": {
         "description": "可用插件",
         "hint": "默认启用全部未被禁用的插件。若插件在插件管理页被禁用,则此处的选择不会生效。"
+      },
+      "disabled_plugins": {
+        "description": "禁用的插件",
+        "hint": "从可用插件中排除这些插件。空列表表示不额外禁用插件。"
       }
     }
   },
@@ -1487,6 +1515,118 @@
           "configSaveConfirm": "继续",
           "configSaveCancel": "取消",
           "configSaveError": "验证失败，请重试。"
+        },
+        "oauth": {
+          "allow_any_account": {
+            "description": "允许任意账号通过 OAuth 登录",
+            "hint": "默认关闭。未配置账号白名单时，只有开启此项才能登录。"
+          },
+          "enable": {
+            "description": "启用 OAuth 登录",
+            "hint": "开启后 WebUI 登录页会显示第三方账号登录按钮。"
+          },
+          "providers": {
+            "discord": {
+              "allowed_emails": {
+                "description": "允许登录的 Discord 邮箱",
+                "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。"
+              },
+              "allowed_users": {
+                "description": "允许登录的 Discord 用户名",
+                "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。"
+              },
+              "client_id": {
+                "description": "Discord OAuth Client ID",
+                "hint": "回调地址填写 <WebUI 地址>/api/v1/auth/oauth/discord/callback。"
+              },
+              "client_secret": {
+                "description": "Discord OAuth Client Secret",
+                "hint": "Discord OAuth 客户端密钥。"
+              },
+              "enable": {
+                "description": "启用 Discord 登录",
+                "hint": "开启后可用 Discord 账号登录 WebUI。"
+              }
+            },
+            "github": {
+              "allowed_emails": {
+                "description": "允许登录的 GitHub 邮箱",
+                "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。"
+              },
+              "allowed_users": {
+                "description": "允许登录的 GitHub 用户名",
+                "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。"
+              },
+              "client_id": {
+                "description": "GitHub OAuth App Client ID",
+                "hint": "回调地址填写 <WebUI 地址>/api/v1/auth/oauth/github/callback。"
+              },
+              "client_secret": {
+                "description": "GitHub OAuth App Client Secret",
+                "hint": "GitHub OAuth App 的客户端密钥。"
+              },
+              "enable": {
+                "description": "启用 GitHub 登录",
+                "hint": "开启后可用 GitHub 账号登录 WebUI。"
+              }
+            },
+            "google": {
+              "allowed_emails": {
+                "description": "允许登录的 Google 邮箱别名",
+                "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。"
+              },
+              "allowed_users": {
+                "description": "允许登录的 Google 邮箱",
+                "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。"
+              },
+              "client_id": {
+                "description": "Google OAuth Client ID",
+                "hint": "回调地址填写 <WebUI 地址>/api/v1/auth/oauth/google/callback。"
+              },
+              "client_secret": {
+                "description": "Google OAuth Client Secret",
+                "hint": "Google OAuth 客户端密钥。"
+              },
+              "enable": {
+                "description": "启用 Google 登录",
+                "hint": "开启后可用 Google 账号登录 WebUI。"
+              }
+            },
+            "oidc": {
+              "allowed_emails": {
+                "description": "允许登录的 OIDC 邮箱",
+                "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。"
+              },
+              "allowed_users": {
+                "description": "允许登录的 OIDC 用户名",
+                "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。"
+              },
+              "authorize_url": {
+                "description": "OIDC 授权端点",
+                "hint": "例如 https://id.example.com/authorize。"
+              },
+              "client_id": {
+                "description": "OIDC Client ID",
+                "hint": "回调地址填写 <WebUI 地址>/api/v1/auth/oauth/oidc/callback。"
+              },
+              "client_secret": {
+                "description": "OIDC Client Secret",
+                "hint": "OIDC 客户端密钥。"
+              },
+              "enable": {
+                "description": "启用 OpenID Connect 登录",
+                "hint": "开启后可用任意支持 OIDC 的身份提供方登录 WebUI。"
+              },
+              "profile_url": {
+                "description": "OIDC 用户信息端点",
+                "hint": "例如 https://id.example.com/userinfo。"
+              },
+              "token_url": {
+                "description": "OIDC 令牌端点",
+                "hint": "例如 https://id.example.com/token。"
+              }
+            }
+          }
         }
       },
       "timezone": {

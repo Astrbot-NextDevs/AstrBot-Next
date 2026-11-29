@@ -56,7 +56,7 @@
       },
       "webuiSecurity": {
         "title": "WebUI 安全",
-        "subtitle": "HTTPS、代理头、登录限速与 TOTP。"
+        "subtitle": "HTTPS、代理头、登录限速、TOTP 与 OAuth 登录。"
       },
       "logs": {
         "title": "日志",

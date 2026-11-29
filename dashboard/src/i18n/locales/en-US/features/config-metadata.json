@@ -1099,6 +1099,15 @@
             "hint": "Additional keyword blocklist, supports regular expressions."
           }
         }
+      },
+      "also_use_in_response": { "hint": "When enabled, the LLM responses are checked by the content safety filter as well." },
+      "baidu_aip": {
+        "api_key": { "description": "API Key" },
+        "app_id": { "description": "APP ID" },
+        "enable": { "hint": "Before enabling this feature, install the baidu-aip library on the device. The usual command is: `pip3 install baidu-aip`" }
+      },
+      "internal_keywords": {
+        "extra_keywords": { "hint": "An extra list of blocked keywords. Regular expressions are supported." }
       }
     },
     "others": {
@@ -1149,7 +1158,22 @@
           }
         }
       }
-    }
+    },
+  "platform_settings": {
+    "empty_mention_waiting": { "hint": "When enabled, a message that only mentions the bot starts a waiting period, and any message from that user within 60 seconds wakes the bot. This is useful on platforms that cannot send an @ mention together with a voice or image message." },
+    "empty_mention_waiting_need_reply": { "hint": "When the waiting trigger above is enabled, this option makes the bot generate a reply with the LLM. Otherwise it only waits and does not reply." },
+    "forward_threshold": { "hint": "Once a message exceeds the given number of characters, the bot folds it into a QQ group “forwarded message” to avoid flooding the chat. Currently only the QQ platform adapter supports this." },
+    "friend_message_needs_wake_prefix": { "hint": "When enabled, private messages are only processed when they carry the wake prefix, just like group messages." },
+    "id_whitelist": { "hint": "Only message events from the listed IDs are processed. Leave empty to disable the filter. Use the /sid command to read the session ID on a platform (for example abc:GroupMessage:123). Administrators manage the list in the WebUI under Configuration -> Access Control -> Whitelist." },
+    "id_whitelist_log": { "hint": "When enabled, a message that fails the whitelist check is logged at INFO level." },
+    "ignore_at_all": { "hint": "When enabled, the bot ignores message events that mention everyone." },
+    "ignore_bot_self_message": { "hint": "Some platforms also deliver messages sent by the bot account on another app as message events, which wakes the bot when you send a message to yourself." },
+    "no_permission_reply": { "hint": "When enabled, the bot replies when a user lacks permission for an action." },
+    "path_mapping": { "hint": "This fixes paths that do not exist because the file systems differ. The format is <original path>:<mapped path>, for example `/app/.config/QQ:/var/lib/docker/volumes/xxxx/_data`. When an event from the platform contains an image or audio path starting with `/app/.config/QQ`, that prefix is replaced with `/var/lib/docker/volumes/xxxx/_data`. This is especially useful when AstrBot-Next or the platform protocol side runs in Docker." },
+    "reply_prefix": { "hint": "The prefix added in front of the bot replies." },
+    "reply_with_mention": { "hint": "When enabled, the bot mentions the sender when it replies. The exact behaviour depends on the platform adapter." },
+    "reply_with_quote": { "hint": "When enabled, the bot quotes the original message when it replies. The exact behaviour depends on the platform adapter." }
+  }
   },
   "access_group": {
     "blacklist": {
@@ -1200,6 +1224,10 @@
       "plugin_set": {
         "description": "Available Plugins",
         "hint": "All non-disabled plugins are enabled by default. If a plugin is disabled on the plugins page, selections here will not take effect."
+      },
+      "disabled_plugins": {
+        "description": "Disabled plugins",
+        "hint": "Excludes these plugins from the available plugins. An empty list disables nothing extra."
       }
     }
   },
@@ -1466,6 +1494,118 @@
           "configSaveConfirm": "Continue",
           "configSaveCancel": "Cancel",
           "configSaveError": "Verification failed. Please try again."
+        },
+        "oauth": {
+          "allow_any_account": {
+            "description": "Allow any account to sign in with OAuth",
+            "hint": "Disabled by default. Without an account allowlist, sign-in is only possible when this option is enabled."
+          },
+          "enable": {
+            "description": "Enable OAuth login",
+            "hint": "When enabled, the WebUI sign-in page shows third-party account buttons."
+          },
+          "providers": {
+            "discord": {
+              "allowed_emails": {
+                "description": "Discord email addresses allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "allowed_users": {
+                "description": "Discord usernames allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "client_id": {
+                "description": "Discord OAuth Client ID",
+                "hint": "Set the callback URL to <WebUI address>/api/v1/auth/oauth/discord/callback."
+              },
+              "client_secret": {
+                "description": "Discord OAuth Client Secret",
+                "hint": "The Discord OAuth client secret."
+              },
+              "enable": {
+                "description": "Enable Discord sign-in",
+                "hint": "When enabled, Discord accounts can be used to sign in to the WebUI."
+              }
+            },
+            "github": {
+              "allowed_emails": {
+                "description": "GitHub email addresses allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "allowed_users": {
+                "description": "GitHub usernames allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "client_id": {
+                "description": "GitHub OAuth Client ID",
+                "hint": "Set the callback URL to <WebUI address>/api/v1/auth/oauth/github/callback."
+              },
+              "client_secret": {
+                "description": "GitHub OAuth Client Secret",
+                "hint": "The GitHub OAuth client secret."
+              },
+              "enable": {
+                "description": "Enable GitHub sign-in",
+                "hint": "When enabled, GitHub accounts can be used to sign in to the WebUI."
+              }
+            },
+            "google": {
+              "allowed_emails": {
+                "description": "Google email addresses allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "allowed_users": {
+                "description": "Google usernames allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "client_id": {
+                "description": "Google OAuth Client ID",
+                "hint": "Set the callback URL to <WebUI address>/api/v1/auth/oauth/google/callback."
+              },
+              "client_secret": {
+                "description": "Google OAuth Client Secret",
+                "hint": "The Google OAuth client secret."
+              },
+              "enable": {
+                "description": "Enable Google sign-in",
+                "hint": "When enabled, Google accounts can be used to sign in to the WebUI."
+              }
+            },
+            "oidc": {
+              "allowed_emails": {
+                "description": "OIDC email addresses allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "allowed_users": {
+                "description": "OIDC usernames allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "authorize_url": {
+                "description": "OIDC authorization endpoint",
+                "hint": "For example, https://id.example.com/authorize."
+              },
+              "client_id": {
+                "description": "OIDC OAuth Client ID",
+                "hint": "Set the callback URL to <WebUI address>/api/v1/auth/oauth/oidc/callback."
+              },
+              "client_secret": {
+                "description": "OIDC OAuth Client Secret",
+                "hint": "The OIDC OAuth client secret."
+              },
+              "enable": {
+                "description": "Enable OIDC sign-in",
+                "hint": "When enabled, OIDC accounts can be used to sign in to the WebUI."
+              },
+              "profile_url": {
+                "description": "OIDC user info endpoint",
+                "hint": "For example, https://id.example.com/userinfo."
+              },
+              "token_url": {
+                "description": "OIDC token endpoint",
+                "hint": "For example, https://id.example.com/token."
+              }
+            }
+          }
         }
       },
       "timezone": {
