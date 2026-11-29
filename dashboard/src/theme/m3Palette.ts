@@ -1,5 +1,5 @@
 /**
- * Material Design 3 baseline palette for the AstrBot dashboard.
+ * Material Design 3 baseline palette for the AstrBot-Next dashboard.
  *
  * This module is the single source of truth for every dashboard color. The
  * light and dark schemes are the official Material Design 3 baseline (purple)

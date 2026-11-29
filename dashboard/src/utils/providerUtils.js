@@ -1,4 +1,5 @@
 import mirarouterIcon from '@/assets/images/provider_logos/mirarouter.svg?no-inline';
+import kourichatIcon from '@/assets/images/provider_logos/kourichat.png';
 
 /**
  * 提供商相关的工具函数
@@ -12,6 +13,7 @@ import mirarouterIcon from '@/assets/images/provider_logos/mirarouter.svg?no-inl
 export function getProviderIcon(type) {
   const icons = {
     'mirarouter': mirarouterIcon,
+    'kourichat': kourichatIcon,
     'openai': 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/openai.svg',
     'azure': 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/azure.svg',
     'xai': 'https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/xai.svg',
@@ -103,18 +105,22 @@ export function isMonochromeProviderIcon(type) {
 
 /**
  * 获取提供商简介
- * @param {Object} template - 模板对象
- * @param {string} name - 提供商名称
+ * @param {Object} source - 提供商配置或模板
  * @param {Function} tm - 翻译函数
  * @returns {string} 提供商描述
  */
-export function getProviderDescription(template, name, tm) {
-  if (name === 'OpenAI') {
-    return tm('providers.description.openai', { type: template.type });
-  } else if (template.provider === 'kimi-code') {
+export function getProviderDescription(source, tm) {
+  const provider = source?.provider || '';
+  const id = source?.id || '';
+  const type = source?.type || '';
+  if (provider === 'kourichat') {
+    return tm('providers.description.kourichat');
+  } else if (provider === 'kimi-code') {
     return tm('providers.description.kimi_code');
-  } else if (name === 'vLLM Rerank') {
-    return tm('providers.description.vllm_rerank', { type: template.type });
+  } else if (provider === 'vllm') {
+    return tm('providers.description.vllm_rerank', { type });
+  } else if (id === 'openai' || id === 'openai-responses') {
+    return tm('providers.description.openai', { type });
   }
-  return tm('providers.description.default', { type: template.type });
+  return tm('providers.description.default', { type });
 }

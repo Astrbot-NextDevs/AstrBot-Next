@@ -349,7 +349,7 @@ const openView = () => {
               label
               size="small"
             >
-              AstrBot: {{ astrbotVersionRequirement }}
+              AstrBot-Next: {{ astrbotVersionRequirement }}
             </v-chip>
           </div>
 

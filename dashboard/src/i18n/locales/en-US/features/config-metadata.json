@@ -8,10 +8,10 @@
           "subagents": {
             "enabled": {
               "description": "Enable Subagents",
-              "hint": "Allow AstrBot to create generic or specialized subagents when appropriate to complete tasks."
+              "hint": "Allow AstrBot-Next to create generic or specialized subagents when appropriate to complete tasks."
             },
             "config_ids": {
-              "hint": "Configure specialized subagents with their own personas, toolsets, and other settings. Even without configuring any, AstrBot dynamically creates generic subagents when needed to complete tasks.",
+              "hint": "Configure specialized subagents with their own personas, toolsets, and other settings. Even without configuring any, AstrBot-Next dynamically creates generic subagents when needed to complete tasks.",
               "description": "Specialized Agent Configurations"
             },
             "max_concurrent_agents": {
@@ -174,7 +174,7 @@
     },
     "knowledgebase": {
       "description": "Knowledge Base",
-      "hint": "AstrBot's \"external brain\".",
+      "hint": "AstrBot-Next's \"external brain\".",
       "kb_names": {
         "description": "Knowledge Base List",
         "hint": "Supports multiple selections"
@@ -194,7 +194,7 @@
     },
     "websearch": {
       "description": "Web Search",
-      "hint": "Enables AstrBot to access the internet and stay up to date.",
+      "hint": "Enables AstrBot-Next to access the internet and stay up to date.",
       "provider_settings": {
         "web_search": {
           "description": "Enable Web Search"
@@ -283,7 +283,7 @@
     },
     "agent_computer_use": {
       "description": "Agent Computer Use",
-      "hint": "Allows the AstrBot to access and use your computer or an sandbox environment to perform more complex tasks. See: [Agent Sandbox Environment](https://docs.astrbot.app/en/use/astrbot-agent-sandbox.html).",
+      "hint": "Allows the AstrBot-Next to access and use your computer or an sandbox environment to perform more complex tasks. See: [Agent Sandbox Environment](https://docs.astrbot.app/en/use/astrbot-agent-sandbox.html).",
       "provider_settings": {
         "computer_use_runtime": {
           "description": "Computer Use Runtime",
@@ -295,7 +295,7 @@
         },
         "computer_use_require_admin": {
           "description": "Require Admin Permission for Sandbox",
-          "hint": "When enabled, AstrBot admin permission is required to use remote sandbox capabilities. Add admins under Config -> Access Control -> Administrators -> Administrator IDs. Send /sid to the bot to get the ID."
+          "hint": "When enabled, AstrBot-Next admin permission is required to use remote sandbox capabilities. Add admins under Config -> Access Control -> Administrators -> Administrator IDs. Send /sid to the bot to get the ID."
         },
         "sandbox": {
           "booter": {
@@ -327,7 +327,7 @@
           },
           "cua_idle_timeout": {
             "description": "CUA Idle Timeout",
-            "hint": "Idle timeout for CUA sandbox sessions in seconds. When greater than 0, AstrBot proactively shuts down an idle CUA sandbox after that amount of inactivity; 0 disables it."
+            "hint": "Idle timeout for CUA sandbox sessions in seconds. When greater than 0, AstrBot-Next proactively shuts down an idle CUA sandbox after that amount of inactivity; 0 disables it."
           },
           "cua_telemetry_enabled": {
             "description": "CUA Telemetry",
@@ -372,10 +372,10 @@
           "none": "No file access allowed",
           "workspace": "Restricted workspace, temporary directories, and skill files.",
           "workspaceUnsupported": "Restricted workspace file access is unavailable on this platform.",
-          "host": "All files in the environment where AstrBot runs."
+          "host": "All files in the environment where AstrBot-Next runs."
         },
         "scopeDetails": {
-          "account": "1. Access is limited to files permitted by the account running AstrBot.",
+          "account": "1. Access is limited to files permitted by the account running AstrBot-Next.",
           "docker": "2. If deployed through Docker, only files inside the container and mounted files are accessible, not all files on the Docker host."
         },
         "roles": {
@@ -397,11 +397,11 @@
           "arch": "Architecture",
           "sandbox": "Local isolation",
           "windowsUnavailable": "{backend} · Not ready",
-          "windowsSetupHint": "Save the configuration and restart AstrBot. If prompted for administrator approval, allow it to initialize the sandbox.",
+          "windowsSetupHint": "Save the configuration and restart AstrBot-Next. If prompted for administrator approval, allow it to initialize the sandbox.",
           "errorDetails": "View diagnostic details",
-          "unavailableHint": "Sandbox startup failed, affecting restricted Shell/Python execution and workspace file search. Use the error below to check system security policies (such as Linux AppArmor and user namespace restrictions) or container restrictions, then restart AstrBot to check again.",
+          "unavailableHint": "Sandbox startup failed, affecting restricted Shell/Python execution and workspace file search. Use the error below to check system security policies (such as Linux AppArmor and user namespace restrictions) or container restrictions, then restart AstrBot-Next to check again.",
           "dialog": {
-            "intro": "Using Seatbelt on macOS or bubblewrap (bwrap) on Linux, AstrBot provides security isolation for Agent execution, restricting file access scope and network permissions for different users of AstrBot Agent to improve security.",
+            "intro": "Using Seatbelt on macOS or bubblewrap (bwrap) on Linux, AstrBot-Next provides security isolation for Agent execution, restricting file access scope and network permissions for different users of AstrBot-Next Agent to improve security.",
             "startupError": "View startup error",
             "documentation": "View detailed setup documentation"
           },
@@ -432,12 +432,12 @@
     },
     "proactive_capability": {
       "description": "Proactive Agent",
-      "hint": "AstrBot will wake up, run your tasks, and deliver the results to you. See [Proactive Agent](https://docs.astrbot.app/en/use/proactive-agent.html)",
+      "hint": "AstrBot-Next will wake up, run your tasks, and deliver the results to you. See [Proactive Agent](https://docs.astrbot.app/en/use/proactive-agent.html)",
       "provider_settings": {
         "proactive_capability": {
           "add_cron_tools": {
             "description": "Enable",
-            "hint": "When enabled, related tools will be passed to the Agent to implement proactive Agent capabilities. You can tell AstrBot what to do at a future time, and it will be triggered on schedule to execute the task, and report the result back to you."
+            "hint": "When enabled, related tools will be passed to the Agent to implement proactive Agent capabilities. You can tell AstrBot-Next what to do at a future time, and it will be triggered on schedule to execute the task, and report the result back to you."
           }
         }
       }
@@ -681,11 +681,11 @@
       },
       "discord_allow_bot_messages": {
         "description": "Allow Bot Messages",
-        "hint": "When enabled, AstrBot will receive messages from other Discord bots. Useful for bot-to-bot communication scenarios (e.g., message forwarding). Disabled by default."
+        "hint": "When enabled, AstrBot-Next will receive messages from other Discord bots. Useful for bot-to-bot communication scenarios (e.g., message forwarding). Disabled by default."
       },
       "discord_command_register": {
         "description": "Register Discord slash commands",
-        "hint": "When enabled, AstrBot will automatically register plugin commands as Discord slash commands"
+        "hint": "When enabled, AstrBot-Next will automatically register plugin commands as Discord slash commands"
       },
       "discord_proxy": {
         "description": "Discord Proxy URL",
@@ -831,11 +831,11 @@
       },
       "telegram_command_auto_refresh": {
         "description": "Command Auto Refresh",
-        "hint": "When enabled, AstrBot automatically refreshes Telegram commands at runtime. (Setting this alone has no effect)"
+        "hint": "When enabled, AstrBot-Next automatically refreshes Telegram commands at runtime. (Setting this alone has no effect)"
       },
       "telegram_command_register": {
         "description": "Command Registration",
-        "hint": "When enabled, AstrBot automatically registers Telegram commands."
+        "hint": "When enabled, AstrBot-Next automatically registers Telegram commands."
       },
       "telegram_command_register_interval": {
         "description": "Command Auto Refresh Interval",
@@ -866,7 +866,7 @@
       },
       "unified_webhook_mode": {
         "description": "Unified Webhook Mode",
-        "hint": "When enabled, use AstrBot unified webhook entry without opening a separate port. Callback URL is /api/v1/webhooks/platforms/{webhook_uuid}."
+        "hint": "When enabled, use AstrBot-Next unified webhook entry without opening a separate port. Callback URL is /api/v1/webhooks/platforms/{webhook_uuid}."
       },
       "webhook_uuid": {
         "description": "Webhook UUID",
@@ -914,7 +914,7 @@
       },
       "wpp_active_message_poll": {
         "description": "Enable Proactive Message Polling",
-        "hint": "Only enable if WeChat messages are not syncing to AstrBot on time. Disabled by default."
+        "hint": "Only enable if WeChat messages are not syncing to AstrBot-Next on time. Disabled by default."
       },
       "wpp_active_message_poll_interval": {
         "description": "Proactive Message Poll Interval",
@@ -922,7 +922,7 @@
       },
       "ws_reverse_host": {
         "description": "Reverse WebSocket Host",
-        "hint": "AstrBot acts as the server."
+        "hint": "AstrBot-Next acts as the server."
       },
       "ws_reverse_port": {
         "description": "Reverse WebSocket Port"
@@ -1050,7 +1050,7 @@
       },
       "disable_builtin_commands": {
         "description": "Disable Built-in Commands",
-        "hint": "Disable all built-in AstrBot commands such as help, sid, new, etc."
+        "hint": "Disable all built-in AstrBot-Next commands such as help, sid, new, etc."
       }
     },
     "rate_limit": {
@@ -1099,6 +1099,15 @@
             "hint": "Additional keyword blocklist, supports regular expressions."
           }
         }
+      },
+      "also_use_in_response": { "hint": "When enabled, the LLM responses are checked by the content safety filter as well." },
+      "baidu_aip": {
+        "api_key": { "description": "API Key" },
+        "app_id": { "description": "APP ID" },
+        "enable": { "hint": "Before enabling this feature, install the baidu-aip library on the device. The usual command is: `pip3 install baidu-aip`" }
+      },
+      "internal_keywords": {
+        "extra_keywords": { "hint": "An extra list of blocked keywords. Regular expressions are supported." }
       }
     },
     "others": {
@@ -1149,7 +1158,22 @@
           }
         }
       }
-    }
+    },
+  "platform_settings": {
+    "empty_mention_waiting": { "hint": "When enabled, a message that only mentions the bot starts a waiting period, and any message from that user within 60 seconds wakes the bot. This is useful on platforms that cannot send an @ mention together with a voice or image message." },
+    "empty_mention_waiting_need_reply": { "hint": "When the waiting trigger above is enabled, this option makes the bot generate a reply with the LLM. Otherwise it only waits and does not reply." },
+    "forward_threshold": { "hint": "Once a message exceeds the given number of characters, the bot folds it into a QQ group “forwarded message” to avoid flooding the chat. Currently only the QQ platform adapter supports this." },
+    "friend_message_needs_wake_prefix": { "hint": "When enabled, private messages are only processed when they carry the wake prefix, just like group messages." },
+    "id_whitelist": { "hint": "Only message events from the listed IDs are processed. Leave empty to disable the filter. Use the /sid command to read the session ID on a platform (for example abc:GroupMessage:123). Administrators manage the list in the WebUI under Configuration -> Access Control -> Whitelist." },
+    "id_whitelist_log": { "hint": "When enabled, a message that fails the whitelist check is logged at INFO level." },
+    "ignore_at_all": { "hint": "When enabled, the bot ignores message events that mention everyone." },
+    "ignore_bot_self_message": { "hint": "Some platforms also deliver messages sent by the bot account on another app as message events, which wakes the bot when you send a message to yourself." },
+    "no_permission_reply": { "hint": "When enabled, the bot replies when a user lacks permission for an action." },
+    "path_mapping": { "hint": "This fixes paths that do not exist because the file systems differ. The format is <original path>:<mapped path>, for example `/app/.config/QQ:/var/lib/docker/volumes/xxxx/_data`. When an event from the platform contains an image or audio path starting with `/app/.config/QQ`, that prefix is replaced with `/var/lib/docker/volumes/xxxx/_data`. This is especially useful when AstrBot-Next or the platform protocol side runs in Docker." },
+    "reply_prefix": { "hint": "The prefix added in front of the bot replies." },
+    "reply_with_mention": { "hint": "When enabled, the bot mentions the sender when it replies. The exact behaviour depends on the platform adapter." },
+    "reply_with_quote": { "hint": "When enabled, the bot quotes the original message when it replies. The exact behaviour depends on the platform adapter." }
+  }
   },
   "access_group": {
     "blacklist": {
@@ -1200,6 +1224,10 @@
       "plugin_set": {
         "description": "Available Plugins",
         "hint": "All non-disabled plugins are enabled by default. If a plugin is disabled on the plugins page, selections here will not take effect."
+      },
+      "disabled_plugins": {
+        "description": "Disabled plugins",
+        "hint": "Excludes these plugins from the available plugins. An empty list disables nothing extra."
       }
     }
   },
@@ -1316,7 +1344,7 @@
       },
       "t2i_endpoint": {
         "description": "Text-to-Image Service API Endpoint",
-        "hint": "Uses AstrBot API service when empty"
+        "hint": "Uses AstrBot-Next API service when empty"
       },
       "t2i_template": {
         "description": "Text-to-Image Custom Template",
@@ -1378,11 +1406,11 @@
       },
       "callback_api_base": {
         "description": "Externally Accessible Callback API Address",
-        "hint": "External services may access AstrBot's backend through callback links generated by AstrBot (such as file download links). Since AstrBot cannot automatically determine the externally accessible host address in the deployment environment, this configuration item is needed to explicitly specify how external services should access AstrBot's address. Examples: [http://localhost:6185](http://localhost:6185), [https://example.com](https://example.com), etc."
+        "hint": "External services may access AstrBot-Next's backend through callback links generated by AstrBot-Next (such as file download links). Since AstrBot-Next cannot automatically determine the externally accessible host address in the deployment environment, this configuration item is needed to explicitly specify how external services should access AstrBot-Next's address. Examples: [http://localhost:6185](http://localhost:6185), [https://example.com](https://example.com), etc."
       },
       "disable_metrics": {
         "description": "Disable Anonymous Usage Statistics",
-        "hint": "When disabled, AstrBot will not upload anonymous usage statistics."
+        "hint": "When disabled, AstrBot-Next will not upload anonymous usage statistics."
       },
       "dashboard": {
         "trust_proxy_headers": {
@@ -1466,6 +1494,118 @@
           "configSaveConfirm": "Continue",
           "configSaveCancel": "Cancel",
           "configSaveError": "Verification failed. Please try again."
+        },
+        "oauth": {
+          "allow_any_account": {
+            "description": "Allow any account to sign in with OAuth",
+            "hint": "Disabled by default. Without an account allowlist, sign-in is only possible when this option is enabled."
+          },
+          "enable": {
+            "description": "Enable OAuth login",
+            "hint": "When enabled, the WebUI sign-in page shows third-party account buttons."
+          },
+          "providers": {
+            "discord": {
+              "allowed_emails": {
+                "description": "Discord email addresses allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "allowed_users": {
+                "description": "Discord usernames allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "client_id": {
+                "description": "Discord OAuth Client ID",
+                "hint": "Set the callback URL to <WebUI address>/api/v1/auth/oauth/discord/callback."
+              },
+              "client_secret": {
+                "description": "Discord OAuth Client Secret",
+                "hint": "The Discord OAuth client secret."
+              },
+              "enable": {
+                "description": "Enable Discord sign-in",
+                "hint": "When enabled, Discord accounts can be used to sign in to the WebUI."
+              }
+            },
+            "github": {
+              "allowed_emails": {
+                "description": "GitHub email addresses allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "allowed_users": {
+                "description": "GitHub usernames allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "client_id": {
+                "description": "GitHub OAuth Client ID",
+                "hint": "Set the callback URL to <WebUI address>/api/v1/auth/oauth/github/callback."
+              },
+              "client_secret": {
+                "description": "GitHub OAuth Client Secret",
+                "hint": "The GitHub OAuth client secret."
+              },
+              "enable": {
+                "description": "Enable GitHub sign-in",
+                "hint": "When enabled, GitHub accounts can be used to sign in to the WebUI."
+              }
+            },
+            "google": {
+              "allowed_emails": {
+                "description": "Google email addresses allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "allowed_users": {
+                "description": "Google usernames allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "client_id": {
+                "description": "Google OAuth Client ID",
+                "hint": "Set the callback URL to <WebUI address>/api/v1/auth/oauth/google/callback."
+              },
+              "client_secret": {
+                "description": "Google OAuth Client Secret",
+                "hint": "The Google OAuth client secret."
+              },
+              "enable": {
+                "description": "Enable Google sign-in",
+                "hint": "When enabled, Google accounts can be used to sign in to the WebUI."
+              }
+            },
+            "oidc": {
+              "allowed_emails": {
+                "description": "OIDC email addresses allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "allowed_users": {
+                "description": "OIDC usernames allowed to sign in",
+                "hint": "Leave empty when no allowlist is set for this platform. Use it together with “Allow any account”."
+              },
+              "authorize_url": {
+                "description": "OIDC authorization endpoint",
+                "hint": "For example, https://id.example.com/authorize."
+              },
+              "client_id": {
+                "description": "OIDC OAuth Client ID",
+                "hint": "Set the callback URL to <WebUI address>/api/v1/auth/oauth/oidc/callback."
+              },
+              "client_secret": {
+                "description": "OIDC OAuth Client Secret",
+                "hint": "The OIDC OAuth client secret."
+              },
+              "enable": {
+                "description": "Enable OIDC sign-in",
+                "hint": "When enabled, OIDC accounts can be used to sign in to the WebUI."
+              },
+              "profile_url": {
+                "description": "OIDC user info endpoint",
+                "hint": "For example, https://id.example.com/userinfo."
+              },
+              "token_url": {
+                "description": "OIDC token endpoint",
+                "hint": "For example, https://id.example.com/token."
+              }
+            }
+          }
         }
       },
       "timezone": {
@@ -1577,7 +1717,7 @@
 
       "custom_headers": {
         "description": "Custom request headers",
-        "hint": "Key/value pairs added here are sent by AstrBot as custom HTTP headers to the provider. Values must be strings."
+        "hint": "Key/value pairs added here are sent by AstrBot-Next as custom HTTP headers to the provider. Values must be strings."
       },
       "ollama_disable_thinking": {
         "description": "Disable thinking mode",
@@ -2003,7 +2143,7 @@
       },
       "whisper_device": {
         "description": "Inference device",
-        "hint": "Whisper inference device. Apple Silicon can use mps; other environments should use cpu. If mps is selected but unavailable, AstrBot will fall back to cpu."
+        "hint": "Whisper inference device. Apple Silicon can use mps; other environments should use cpu. If mps is selected but unavailable, AstrBot-Next will fall back to cpu."
       },
       "id": {
         "description": "ID"
@@ -2116,7 +2256,7 @@
       },
       "auto_save_history": {
         "description": "Conversation history managed by Coze",
-        "hint": "When enabled, Coze manages conversation history. AstrBot's locally saved context will not take effect (read-only), and operations on AstrBot context will not apply. If disabled, AstrBot manages the context."
+        "hint": "When enabled, Coze manages conversation history. AstrBot-Next's locally saved context will not take effect (read-only), and operations on AstrBot-Next context will not apply. If disabled, AstrBot-Next manages the context."
       }
     }
   },

@@ -45,6 +45,9 @@
                   :sponsor="selectedSponsor"
                   :tm="tm"
                 />
+                <p v-if="providerDescription" class="provider-config-description">
+                  {{ providerDescription }}
+                </p>
               </div>
             </div>
 
@@ -220,6 +223,7 @@ import ProviderSourceSubtitle from '@/components/provider/ProviderSourceSubtitle
 import ProviderSourcesPanel from '@/components/provider/ProviderSourcesPanel.vue'
 import { useProviderModelConfigDialog } from '@/composables/useProviderModelConfigDialog'
 import { useProviderSources } from '@/composables/useProviderSources'
+import { getProviderDescription } from '@/utils/providerUtils'
 
 const props = defineProps({
   showBorder: {
@@ -282,6 +286,11 @@ const {
   defaultTab: 'chat_completion',
   tm,
   showMessage
+})
+
+const providerDescription = computed(() => {
+  if (!selectedProviderSource.value) return ''
+  return getProviderDescription(selectedProviderSource.value, tm)
 })
 
 const providerSourceFieldLinks = computed(() => (
@@ -449,6 +458,14 @@ async function confirmManualModel() {
   margin-top: 4px;
   color: rgba(var(--v-theme-on-surface), 0.55);
   font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.provider-config-description {
+  margin-top: 6px;
+  color: rgba(var(--v-theme-on-surface), 0.72);
+  font-size: 12px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }

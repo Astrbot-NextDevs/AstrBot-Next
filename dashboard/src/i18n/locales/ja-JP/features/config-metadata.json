@@ -8,10 +8,10 @@
           "subagents": {
             "enabled": {
               "description": "Enable Subagents",
-              "hint": "Allow AstrBot to create generic or specialized subagents when appropriate to complete tasks."
+              "hint": "Allow AstrBot-Next to create generic or specialized subagents when appropriate to complete tasks."
             },
             "config_ids": {
-              "hint": "Configure specialized subagents with their own personas, toolsets, and other settings. Even without configuring any, AstrBot dynamically creates generic subagents when needed to complete tasks.",
+              "hint": "Configure specialized subagents with their own personas, toolsets, and other settings. Even without configuring any, AstrBot-Next dynamically creates generic subagents when needed to complete tasks.",
               "description": "Specialized Agent Configurations"
             },
             "max_concurrent_agents": {
@@ -241,7 +241,7 @@
     },
     "persona": {
       "description": "ペルソナ",
-      "hint": "AstrBot にペルソナを設定します。",
+      "hint": "AstrBot-Next にペルソナを設定します。",
       "agent": {
         "config": {
           "persona": {
@@ -262,7 +262,7 @@
     },
     "knowledgebase": {
       "description": "ナレッジベース",
-      "hint": "AstrBot の「外部の頭脳」です。",
+      "hint": "AstrBot-Next の「外部の頭脳」です。",
       "kb_names": {
         "description": "ナレッジベース一覧",
         "hint": "複数選択できます。"
@@ -282,7 +282,7 @@
     },
     "websearch": {
       "description": "ウェブ検索",
-      "hint": "AstrBot がインターネットへアクセスし、最新情報を取得できるようにします。",
+      "hint": "AstrBot-Next がインターネットへアクセスし、最新情報を取得できるようにします。",
       "provider_settings": {
         "web_search": {
           "description": "ウェブ検索を有効化"
@@ -371,7 +371,7 @@
     },
     "agent_computer_use": {
       "description": "コンピューター操作機能",
-      "hint": "AstrBot がローカル環境または隔離されたサンドボックス環境へアクセスし、より複雑なタスクを実行できるようにします。詳細：[Agent サンドボックス環境](https://docs.astrbot.app/en/use/astrbot-agent-sandbox.html)。",
+      "hint": "AstrBot-Next がローカル環境または隔離されたサンドボックス環境へアクセスし、より複雑なタスクを実行できるようにします。詳細：[Agent サンドボックス環境](https://docs.astrbot.app/en/use/astrbot-agent-sandbox.html)。",
       "provider_settings": {
         "computer_use_runtime": {
           "description": "実行環境",
@@ -387,7 +387,7 @@
         },
         "computer_use_require_admin": {
           "description": "サンドボックスに管理者権限を必須にする",
-          "hint": "有効にすると、外部サンドボックスの利用に AstrBot 管理者権限が必要になります。「設定ファイル -> アクセス制御 -> 管理者 -> 管理者 ID」で管理者を追加できます。ボットに /sid コマンドを送信して ID を取得します。"
+          "hint": "有効にすると、外部サンドボックスの利用に AstrBot-Next 管理者権限が必要になります。「設定ファイル -> アクセス制御 -> 管理者 -> 管理者 ID」で管理者を追加できます。ボットに /sid コマンドを送信して ID を取得します。"
         },
         "sandbox": {
           "booter": {
@@ -419,7 +419,7 @@
           },
           "cua_idle_timeout": {
             "description": "CUA アイドルタイムアウト（秒）",
-            "hint": "CUA サンドボックスのアイドルタイムアウト（秒）です。0 より大きい場合、セッションのアイドル時間がこの値に達すると AstrBot が CUA サンドボックスを自動的に終了します。0 は無効を示します。"
+            "hint": "CUA サンドボックスのアイドルタイムアウト（秒）です。0 より大きい場合、セッションのアイドル時間がこの値に達すると AstrBot-Next が CUA サンドボックスを自動的に終了します。0 は無効を示します。"
           },
           "cua_telemetry_enabled": {
             "description": "CUA テレメトリ",
@@ -464,10 +464,10 @@
           "none": "すべてのファイルへのアクセスを禁止",
           "workspace": "制限されたワークスペース、一時ディレクトリ、スキルファイル。",
           "workspaceUnsupported": "このプラットフォームでは制限付きワークスペースのファイルアクセスを利用できません。",
-          "host": "AstrBot が動作する環境内のすべてのファイル。"
+          "host": "AstrBot-Next が動作する環境内のすべてのファイル。"
         },
         "scopeDetails": {
-          "account": "1. AstrBot の実行アカウントに権限があるファイルにアクセスできます。",
+          "account": "1. AstrBot-Next の実行アカウントに権限があるファイルにアクセスできます。",
           "docker": "2. Docker でデプロイした場合、コンテナ内およびマウントされたファイルのみが対象で、Docker ホストの全ファイルではありません。"
         },
         "roles": {
@@ -489,11 +489,11 @@
           "arch": "アーキテクチャ",
           "sandbox": "ローカル隔離",
           "windowsUnavailable": "{backend} · 準備未完了",
-          "windowsSetupHint": "設定を保存して AstrBot を再起動してください。管理者の承認を求められた場合は、サンドボックスの初期化を許可してください。",
+          "windowsSetupHint": "設定を保存して AstrBot-Next を再起動してください。管理者の承認を求められた場合は、サンドボックスの初期化を許可してください。",
           "errorDetails": "診断の詳細を表示",
-          "unavailableHint": "サンドボックスの起動に失敗したため、制限付きの Shell/Python 実行とワークスペース内のファイル検索に影響があります。以下のエラーを参考に、システムのセキュリティポリシー（Linux の AppArmor やユーザー名前空間の制限など）またはコンテナの制限を確認し、修正後に AstrBot を再起動して再検査してください。",
+          "unavailableHint": "サンドボックスの起動に失敗したため、制限付きの Shell/Python 実行とワークスペース内のファイル検索に影響があります。以下のエラーを参考に、システムのセキュリティポリシー（Linux の AppArmor やユーザー名前空間の制限など）またはコンテナの制限を確認し、修正後に AstrBot-Next を再起動して再検査してください。",
           "dialog": {
-            "intro": "macOS の Seatbelt または Linux の bubblewrap（bwrap）を利用して、AstrBot Agent の実行環境を安全に隔離し、AstrBot Agent を利用する各ユーザーのファイルアクセス範囲とネットワーク権限を制限することで、安全性を高めます。",
+            "intro": "macOS の Seatbelt または Linux の bubblewrap（bwrap）を利用して、AstrBot-Next Agent の実行環境を安全に隔離し、AstrBot-Next Agent を利用する各ユーザーのファイルアクセス範囲とネットワーク権限を制限することで、安全性を高めます。",
             "startupError": "起動エラーを確認",
             "documentation": "詳しい設定ドキュメントを見る"
           },
@@ -524,18 +524,18 @@
     },
     "proactive_capability": {
       "description": "プロアクティブ機能",
-      "hint": "AstrBot が指定時刻にタスクを自動実行し、結果を届けられるようにします。詳細：[プロアクティブエージェント](https://docs.astrbot.app/en/use/proactive-agent.html)。",
+      "hint": "AstrBot-Next が指定時刻にタスクを自動実行し、結果を届けられるようにします。詳細：[プロアクティブエージェント](https://docs.astrbot.app/en/use/proactive-agent.html)。",
       "provider_settings": {
         "proactive_capability": {
           "add_cron_tools": {
             "description": "有効化",
-            "hint": "有効にすると、プロアクティブエージェントに必要なツールがエージェントへ渡されます。将来の指定時刻に行うことを AstrBot に伝えると、予定どおりにタスクを実行して結果を送信します。"
+            "hint": "有効にすると、プロアクティブエージェントに必要なツールがエージェントへ渡されます。将来の指定時刻に行うことを AstrBot-Next に伝えると、予定どおりにタスクを実行して結果を送信します。"
           }
         }
       }
     },
     "truncate_and_compress": {
-      "hint": "AstrBot が作業メモリを管理する方法を設定します。詳細：[コンテキスト管理方式](https://docs.astrbot.app/en/use/context-compress.html)。",
+      "hint": "AstrBot-Next が作業メモリを管理する方法を設定します。詳細：[コンテキスト管理方式](https://docs.astrbot.app/en/use/context-compress.html)。",
       "description": "コンテキスト管理方式",
       "agent": {
         "config": {
@@ -786,7 +786,7 @@
       },
       "discord_allow_bot_messages": {
         "description": "Bot メッセージの受信を許可",
-        "hint": "有効にすると、AstrBot が他の Discord Bot からのメッセージを受信します。メッセージ転送など、ボット間通信に適しています。デフォルトは無効です。"
+        "hint": "有効にすると、AstrBot-Next が他の Discord Bot からのメッセージを受信します。メッセージ転送など、ボット間通信に適しています。デフォルトは無効です。"
       },
       "discord_command_register": {
         "description": "Discord コマンドを登録",
@@ -936,11 +936,11 @@
       },
       "telegram_command_auto_refresh": {
         "description": "コマンドの自動更新",
-        "hint": "有効にすると、AstrBot が実行中に Telegram コマンドを自動更新します。（この項目だけを設定しても機能しません）"
+        "hint": "有効にすると、AstrBot-Next が実行中に Telegram コマンドを自動更新します。（この項目だけを設定しても機能しません）"
       },
       "telegram_command_register": {
         "description": "コマンド登録",
-        "hint": "有効にすると、AstrBot が Telegram コマンドを自動登録します。"
+        "hint": "有効にすると、AstrBot-Next が Telegram コマンドを自動登録します。"
       },
       "telegram_command_register_interval": {
         "description": "コマンド自動更新間隔",
@@ -971,7 +971,7 @@
       },
       "unified_webhook_mode": {
         "description": "統合 Webhook モード",
-        "hint": "Webhook モードで AstrBot の統合 Webhook エントリーポイントを使用し、個別のポートを開く必要をなくします。コールバックアドレスは /api/v1/webhooks/platforms/{webhook_uuid} です。"
+        "hint": "Webhook モードで AstrBot-Next の統合 Webhook エントリーポイントを使用し、個別のポートを開く必要をなくします。コールバックアドレスは /api/v1/webhooks/platforms/{webhook_uuid} です。"
       },
       "webhook_uuid": {
         "description": "Webhook UUID",
@@ -1019,7 +1019,7 @@
       },
       "wpp_active_message_poll": {
         "description": "プロアクティブメッセージのポーリングを有効化",
-        "hint": "WeChat メッセージが AstrBot に適時同期されない場合にのみ有効にしてください。デフォルトは無効です。"
+        "hint": "WeChat メッセージが AstrBot-Next に適時同期されない場合にのみ有効にしてください。デフォルトは無効です。"
       },
       "wpp_active_message_poll_interval": {
         "description": "プロアクティブメッセージのポーリング間隔",
@@ -1027,7 +1027,7 @@
       },
       "ws_reverse_host": {
         "description": "リバース WebSocket ホスト",
-        "hint": "AstrBot がサーバーとして動作します。"
+        "hint": "AstrBot-Next がサーバーとして動作します。"
       },
       "ws_reverse_port": {
         "description": "リバース WebSocket ポート"
@@ -1155,7 +1155,7 @@
       },
       "disable_builtin_commands": {
         "description": "組み込みコマンドを無効化",
-        "hint": "help、sid、new など、AstrBot のすべての組み込みコマンドを無効にします。"
+        "hint": "help、sid、new など、AstrBot-Next のすべての組み込みコマンドを無効にします。"
       }
     },
     "rate_limit": {
@@ -1204,6 +1204,15 @@
             "hint": "追加のブロック対象キーワード一覧です。正規表現に対応しています。"
           }
         }
+      },
+      "also_use_in_response": { "hint": "有効にすると、大言語モデルの応答もコンテンツ安全性チェックの対象になります。" },
+      "baidu_aip": {
+        "api_key": { "description": "API キー" },
+        "app_id": { "description": "APP ID" },
+        "enable": { "hint": "この機能を有効にする前に、デバイスに baidu-aip ライブラリをインストールしてください。通常は `pip3 install baidu-aip` でインストールします。" }
+      },
+      "internal_keywords": {
+        "extra_keywords": { "hint": "追加でブロックするキーワードの一覧です。正規表現に対応しています。" }
       }
     },
     "others": {
@@ -1254,7 +1263,22 @@
           }
         }
       }
-    }
+    },
+  "platform_settings": {
+    "empty_mention_waiting": { "hint": "有効にすると、Bot へのメンションだけのメッセージが待機を開始し、60 秒以内そのユーザーからのどのメッセージでも Bot が起動します。メンションと音声・画像メッセージを同時に送信できないプラットフォームで特に便利です。" },
+    "empty_mention_waiting_need_reply": { "hint": "上で有効にした待機トリガーと組み合わせることで、Bot が LLM を使って返信を生成します。無効の場合は返信せず、待機だけを行います。" },
+    "forward_threshold": { "hint": "メッセージが指定した文字数を超えると、チャットが溢れないように QQ グループの「転送メッセージ」として折りたたみます。現在のところ QQ プラットフォームのアダプターのみ対応しています。" },
+    "friend_message_needs_wake_prefix": { "hint": "有効にすると、プライベートメッセージはグループメッセージと同様に、呼びかけプレフィックスがある場合のみ処理されます。" },
+    "id_whitelist": { "hint": "一覧に載った ID からのメッセージイベントのみ処理されます。空の場合はフィルタが無効です。プラットフォーム上のセッション ID は /sid コマンドで確認できます（例: abc:GroupMessage:123）。管理者は WebUI の「設定 -> アクセス制御 -> ホワイトリスト」で管理します。" },
+    "id_whitelist_log": { "hint": "有効にすると、ホワイトリストを通過しなかったメッセージが INFO レベルでログ出力されます。" },
+    "ignore_at_all": { "hint": "有効にすると、@everyone を含むメッセージイベントを無視します。" },
+    "ignore_bot_self_message": { "hint": "一部のプラットフォームでは、別のアプリからボットアカウントで送信したメッセージもメッセージイベントとして配信されるため、自分にメッセージを送るとボットが起動してしまいます。" },
+    "no_permission_reply": { "hint": "有効にすると、ユーザーが操作を実行する権限を持たない場合に Bot が返信します。" },
+    "path_mapping": { "hint": "ファイルシステムの差でパスが存在しない問題を解消します。形式は <元のパス>:<マップ先パス> で、例えば `/app/.config/QQ:/var/lib/docker/volumes/xxxx/_data` のように指定します。プラットフォームから配信されたイベントの画像や音声のパスが `/app/.config/QQ` で始まっている場合、その先頭が `/var/lib/docker/volumes/xxxx/_data` に置き換えられます。AstrBot-Next やプラットフォームのプロトコル側を Docker で動かす場合に特に便利です。" },
+    "reply_prefix": { "hint": "Bot の返信の先頭に付けられる接頭辞です。" },
+    "reply_with_mention": { "hint": "有効にすると、返信時に送信者を @メンションします。実際の挙動はプラットフォームのアダプターによります。" },
+    "reply_with_quote": { "hint": "有効にすると、返信時に元のメッセージを引用します。実際の挙動はプラットフォームのアダプターによります。" }
+  }
   },
   "access_group": {
     "blacklist": {
@@ -1305,6 +1329,10 @@
       "plugin_set": {
         "description": "利用可能なプラグイン",
         "hint": "無効化されていないすべてのプラグインがデフォルトで有効になります。プラグインページで無効化されている場合、ここでの選択は反映されません。"
+      },
+      "disabled_plugins": {
+        "description": "無効なプラグイン",
+        "hint": "これらのプラグインを利用可能プラグインから除外します。空のリストの場合は追加で無効化されるプラグインはありません。"
       }
     }
   },
@@ -1421,7 +1449,7 @@
       },
       "t2i_endpoint": {
         "description": "テキスト画像化サービスの API アドレス",
-        "hint": "空欄の場合は AstrBot API サービスを使用します。"
+        "hint": "空欄の場合は AstrBot-Next API サービスを使用します。"
       },
       "t2i_template": {
         "description": "テキスト画像化用カスタムテンプレート",
@@ -1483,11 +1511,11 @@
       },
       "callback_api_base": {
         "description": "外部からアクセス可能なコールバック API アドレス",
-        "hint": "外部サービスは、AstrBot が生成したコールバックリンク（ファイルダウンロードリンクなど）を通じて AstrBot バックエンドへアクセスする場合があります。AstrBot はデプロイ環境で外部から到達可能なホストアドレス（ホスト）を自動判定できないため、この設定で外部サービスから AstrBot へアクセスするアドレスを明示的に指定します。例: [http://localhost:6185](http://localhost:6185)、[https://example.com](https://example.com)。"
+        "hint": "外部サービスは、AstrBot-Next が生成したコールバックリンク（ファイルダウンロードリンクなど）を通じて AstrBot-Next バックエンドへアクセスする場合があります。AstrBot-Next はデプロイ環境で外部から到達可能なホストアドレス（ホスト）を自動判定できないため、この設定で外部サービスから AstrBot-Next へアクセスするアドレスを明示的に指定します。例: [http://localhost:6185](http://localhost:6185)、[https://example.com](https://example.com)。"
       },
       "disable_metrics": {
         "description": "匿名利用統計を無効化",
-        "hint": "この設定を有効にすると、AstrBot は匿名の利用統計データをアップロードしません。"
+        "hint": "この設定を有効にすると、AstrBot-Next は匿名の利用統計データをアップロードしません。"
       },
       "dashboard": {
         "trust_proxy_headers": {
@@ -1571,6 +1599,118 @@
           "configSaveConfirm": "続行",
           "configSaveCancel": "キャンセル",
           "configSaveError": "認証に失敗しました。もう一度お試しください。"
+        },
+        "oauth": {
+          "allow_any_account": {
+            "description": "任意のアカウントで OAuth ログインを許可する",
+            "hint": "デフォルトでは無効です。アカウントの許可リストを設定していない場合、この項目を有効にしないとログインできません。"
+          },
+          "enable": {
+            "description": "OAuth ログインを有効にする",
+            "hint": "有効にすると、WebUI のログインページに外部アカウントのログインボタンが表示されます。"
+          },
+          "providers": {
+            "discord": {
+              "allowed_emails": {
+                "description": "ログインを許可する Discord のメールアドレス",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "allowed_users": {
+                "description": "ログインを許可する Discord のユーザー名",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "client_id": {
+                "description": "Discord OAuth クライアント ID",
+                "hint": "コールバック URL には <WebUI のアドレス>/api/v1/auth/oauth/discord/callback を設定します。"
+              },
+              "client_secret": {
+                "description": "Discord OAuth クライアントシークレット",
+                "hint": "Discord OAuth のクライアントシークレット。"
+              },
+              "enable": {
+                "description": "Discord ログインを有効にする",
+                "hint": "有効にすると Discord アカウントで WebUI にログインできます。"
+              }
+            },
+            "github": {
+              "allowed_emails": {
+                "description": "ログインを許可する GitHub のメールアドレス",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "allowed_users": {
+                "description": "ログインを許可する GitHub のユーザー名",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "client_id": {
+                "description": "GitHub OAuth クライアント ID",
+                "hint": "コールバック URL には <WebUI のアドレス>/api/v1/auth/oauth/github/callback を設定します。"
+              },
+              "client_secret": {
+                "description": "GitHub OAuth クライアントシークレット",
+                "hint": "GitHub OAuth のクライアントシークレット。"
+              },
+              "enable": {
+                "description": "GitHub ログインを有効にする",
+                "hint": "有効にすると GitHub アカウントで WebUI にログインできます。"
+              }
+            },
+            "google": {
+              "allowed_emails": {
+                "description": "ログインを許可する Google のメールアドレス",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "allowed_users": {
+                "description": "ログインを許可する Google のユーザー名",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "client_id": {
+                "description": "Google OAuth クライアント ID",
+                "hint": "コールバック URL には <WebUI のアドレス>/api/v1/auth/oauth/google/callback を設定します。"
+              },
+              "client_secret": {
+                "description": "Google OAuth クライアントシークレット",
+                "hint": "Google OAuth のクライアントシークレット。"
+              },
+              "enable": {
+                "description": "Google ログインを有効にする",
+                "hint": "有効にすると Google アカウントで WebUI にログインできます。"
+              }
+            },
+            "oidc": {
+              "allowed_emails": {
+                "description": "ログインを許可する OIDC のメールアドレス",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "allowed_users": {
+                "description": "ログインを許可する OIDC のユーザー名",
+                "hint": "このプラットフォームに許可リストを設定しない場合は空のままにします。「任意のアカウントを許可」と併用してください。"
+              },
+              "authorize_url": {
+                "description": "OIDC 認可エンドポイント",
+                "hint": "例えば https://id.example.com/authorize。"
+              },
+              "client_id": {
+                "description": "OIDC OAuth クライアント ID",
+                "hint": "コールバック URL には <WebUI のアドレス>/api/v1/auth/oauth/oidc/callback を設定します。"
+              },
+              "client_secret": {
+                "description": "OIDC OAuth クライアントシークレット",
+                "hint": "OIDC OAuth のクライアントシークレット。"
+              },
+              "enable": {
+                "description": "OIDC ログインを有効にする",
+                "hint": "有効にすると OIDC アカウントで WebUI にログインできます。"
+              },
+              "profile_url": {
+                "description": "OIDC ユーザー情報エンドポイント",
+                "hint": "例えば https://id.example.com/userinfo。"
+              },
+              "token_url": {
+                "description": "OIDC トークンエンドポイント",
+                "hint": "例えば https://id.example.com/token。"
+              }
+            }
+          }
         }
       },
       "timezone": {
@@ -1681,7 +1821,7 @@
       },
       "custom_headers": {
         "description": "カスタムリクエストヘッダー",
-        "hint": "ここで追加したキーと値のペアは、AstrBot からプロバイダーへの HTTP リクエストにカスタムヘッダーとして付加されます。値は文字列である必要があります。"
+        "hint": "ここで追加したキーと値のペアは、AstrBot-Next からプロバイダーへの HTTP リクエストにカスタムヘッダーとして付加されます。値は文字列である必要があります。"
       },
       "ollama_disable_thinking": {
         "description": "思考モードを無効化",
@@ -2220,7 +2360,7 @@
       },
       "auto_save_history": {
         "description": "Coze が会話履歴を管理",
-        "hint": "有効にすると、Coze が会話履歴を管理します。この場合、AstrBot にローカル保存されたコンテキストは参照専用となり、AstrBot のコンテキストに対する操作も反映されません。無効の場合は AstrBot がコンテキストを管理します。"
+        "hint": "有効にすると、Coze が会話履歴を管理します。この場合、AstrBot-Next にローカル保存されたコンテキストは参照専用となり、AstrBot-Next のコンテキストに対する操作も反映されません。無効の場合は AstrBot-Next がコンテキストを管理します。"
       }
     }
   },

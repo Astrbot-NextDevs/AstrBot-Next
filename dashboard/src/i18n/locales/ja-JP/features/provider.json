@@ -25,12 +25,13 @@
       "openai": "OpenAI API と互換性のあるすべてのモデルプロバイダーにも対応しています。",
       "kimi_code": "Kimi Code の会話モデルを設定します。",
       "vllm_rerank": "Jina AI、Cohere、PPIO などのプロバイダーにも対応しています。",
+      "kourichat": "Kouri Ai は低コストで高性能な大規模言語モデル配信に特化したプラットフォームです。使用しているすべてのチャネルは公式のものです。",
       "default": ""
     },
     "decisionHints": {
       "apiBase": "System One のエンドポイントです。ベース URL には /systemone が自動追加されます。末尾を / にするとそのまま使用します。",
       "model": "System One のモデル ID（例: jev-latest、jev-preview、またはサービス指定のモデル名）。",
-      "customHeaders": "AstrBot の判定リクエストに追加する HTTP ヘッダーです。"
+      "customHeaders": "AstrBot-Next の判定リクエストに追加する HTTP ヘッダーです。"
     },
     "openaiDecisionHints": {
       "apiBase": "OpenAI API のベース URL（既定は https://api.openai.com/v1）。/decisions で終わらない場合は自動で追加されます。",
@@ -119,8 +120,8 @@
       "ssycloud": "SSYCloud",
       "title": "モデルプロバイダーを追加",
       "sponsors": "スポンサー",
-      "sponsorInfoTitle": "AstrBot のスポンサー",
-      "sponsorInfoBody": "AstrBot は無料のオープンソースプロジェクトで、スポンサーの支援によって運営を維持しています。スポンサーが提供するサービスを通じてモデルを利用すると、私たちが少額の収益を得る場合があります。これらのサービスの利用を通じて、私たちの活動を応援していただけると幸いです。",
+      "sponsorInfoTitle": "AstrBot-Next のスポンサー",
+      "sponsorInfoBody": "AstrBot-Next は無料のオープンソースプロジェクトで、スポンサーの支援によって運営を維持しています。スポンサーが提供するサービスを通じてモデルを利用すると、私たちが少額の収益を得る場合があります。これらのサービスの利用を通じて、私たちの活動を応援していただけると幸いです。",
       "providers": "プロバイダー",
       "search": "検索",
       "clearSearch": "検索をクリア",
@@ -136,6 +137,8 @@
     "saveAndFetchModels": "保存してモデルを取得",
     "fetchModels": "モデル一覧を取得",
     "getApiKey": "API Key を取得",
+    "templateNotFound": "該当するプロバイダーのテンプレートが見つかりません",
+    "providerDisabled": "このプロバイダーはユーザーによって有効化されていません",
     "saveSuccess": "プロバイダーソースを保存しました",
     "saveError": "プロバイダーソースの保存に失敗しました",
     "deleteConfirm": "プロバイダーソース {id} を削除してもよろしいですか？関連するすべてのモデル設定も削除されます。",

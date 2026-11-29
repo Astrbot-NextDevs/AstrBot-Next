@@ -157,6 +157,7 @@ AstrBot をよく使うチャットプラットフォームに接続できます
 | [優云智算](https://www.compshare.cn/?ytag=GPU_YY-gh_astrbot&referral_code=FV7DcGowN4hB5UuXKgpE74) | 大規模言語モデルサービス |
 | [302.AI](https://share.302.ai/rr1M3l) | 大規模言語モデルサービス |
 | [小馬算力](https://www.tokenpony.cn/3YPyf) | 大規模言語モデルサービス |
+| [KouriChat](https://api.kourichat.com/) | 大規模言語モデルサービス（APIゲートウェイ、全モデル対応） |
 | [硅基流動](https://docs.siliconflow.cn/cn/usercases/use-siliconcloud-in-astrbot) | 大規模言語モデルサービス |
 | [PPIO 派欧云](https://ppio.com/user/register?invited_by=AIOONE) | 大規模言語モデルサービス |
 | ModelScope | 大規模言語モデルサービス |

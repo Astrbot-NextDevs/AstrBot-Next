@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "AstrBot OpenAPI v1",
+    "title": "AstrBot-Next OpenAPI v1",
     "version": "0.1.0",
-    "description": "Target REST contract for migrating AstrBot HTTP APIs to /api/v1. Dynamic AstrBot configuration payloads are intentionally modeled as open JSON objects because their schemas are provided at runtime by template endpoints. Developer API keys are no longer restricted by scope: every active key grants full access to every endpoint, including the sensitive config:edit_admin and chat:admin capabilities. The scope annotations below are retained as documentation of what each endpoint touches and are no longer enforced at runtime.\n"
+    "description": "Target REST contract for migrating AstrBot-Next HTTP APIs to /api/v1. Dynamic AstrBot-Next configuration payloads are intentionally modeled as open JSON objects because their schemas are provided at runtime by template endpoints. Developer API keys are no longer restricted by scope: every active key grants full access to every endpoint, including the sensitive config:edit_admin and chat:admin capabilities. The scope annotations below are retained as documentation of what each endpoint touches and are no longer enforced at runtime.\n"
   },
   "x-astrbot-scope-definitions": {
     "bot": {
@@ -41,8 +41,8 @@
       "description_zh": "调用对话能力，并管理 ChatUI 会话和项目。"
     },
     "chat:admin": {
-      "description": "Allow `username` to use a configured AstrBot administrator ID. This sub-scope is documented for reference and is granted to every active API key.",
-      "description_zh": "允许 `username` 使用 AstrBot 中已配置的管理员 ID。该子权限仅作文档说明，所有有效的 API Key 均已具备该权限。",
+      "description": "Allow `username` to use a configured AstrBot-Next administrator ID. This sub-scope is documented for reference and is granted to every active API key.",
+      "description_zh": "允许 `username` 使用 AstrBot-Next 中已配置的管理员 ID。该子权限仅作文档说明，所有有效的 API Key 均已具备该权限。",
       "parent": "chat",
       "sensitive": true
     },
@@ -70,7 +70,7 @@
   "servers": [
     {
       "url": "http://localhost:6185",
-      "description": "Local AstrBot server"
+      "description": "Local AstrBot-Next server"
     }
   ],
   "security": [
@@ -7174,7 +7174,7 @@
     },
     "responses": {
       "Ok": {
-        "description": "Standard AstrBot success response",
+        "description": "Standard AstrBot-Next success response",
         "content": {
           "application/json": {
             "schema": {
@@ -7757,7 +7757,7 @@
           },
           "username": {
             "type": "string",
-            "description": "Caller-declared WebChat sender/session owner. Configured AstrBot administrator IDs require the chat:admin API key sub-scope."
+            "description": "Caller-declared WebChat sender/session owner. Configured AstrBot-Next administrator IDs require the chat:admin API key sub-scope."
           },
           "session_id": {
             "type": "string"

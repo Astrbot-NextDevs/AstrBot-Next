@@ -1,4 +1,4 @@
-﻿{
+{
     "title": "Провайдеры моделей",
     "subtitle": "Настройка AI моделей для диалогов. Также поддерживает Dify, Coze, а также внешние Agent-сервисы.",
     "providers": {
@@ -25,12 +25,13 @@
             "openai": "Поддерживаются все провайдеры, совместимые с OpenAI API.",
             "kimi_code": "Специальная интеграция Kimi CodingPlan / Kimi Code с отдельной совместимой адаптацией Anthropic API.",
             "vllm_rerank": "Также поддерживает Jina AI, Cohere, PPIO и другие.",
+            "kourichat": "Kouri Ai — платформа, специализирующаяся на дешёвой и высокопроизводительной дистрибуции больших языковых моделей. Все используемые каналы взяты с официальных источников.",
             "default": "Преобразование речи в текст"
         },
         "decisionHints": {
             "apiBase": "Адрес System One. К базовому URL автоматически добавляется /systemone; завершите URL символом /, чтобы использовать его без изменений.",
             "model": "ID модели System One, например jev-latest, jev-preview или имя модели, указанное провайдером.",
-            "customHeaders": "HTTP-заголовки, добавляемые AstrBot к запросам принятия решений."
+            "customHeaders": "HTTP-заголовки, добавляемые AstrBot-Next к запросам принятия решений."
         },
         "openaiDecisionHints": {
             "apiBase": "Базовый URL OpenAI API, по умолчанию https://api.openai.com/v1. Если URL не оканчивается на /decisions, этот путь добавляется автоматически.",
@@ -44,7 +45,7 @@
         },
         "stepfunTtsHints": {
             "model": "ID модели StepFun TTS. По умолчанию используется stepaudio-3-tts.",
-            "apiBase": "Для API в Китае используется https://api.stepfun.com/v1 (по умолчанию), за пределами Китая — https://api.stepfun.ai/v1. Для Step Plan используйте https://api.stepfun.com/step_plan/v1 в Китае или https://api.stepfun.ai/step_plan/v1 за его пределами. AstrBot автоматически добавляет /audio/speech."
+            "apiBase": "Для API в Китае используется https://api.stepfun.com/v1 (по умолчанию), за пределами Китая — https://api.stepfun.ai/v1. Для Step Plan используйте https://api.stepfun.com/step_plan/v1 в Китае или https://api.stepfun.ai/step_plan/v1 за его пределами. AstrBot-Next автоматически добавляет /audio/speech."
         }
     },
     "availability": {
@@ -119,8 +120,8 @@
           "ssycloud": "SSYCloud",
           "title": "Новый провайдер моделей",
           "sponsors": "Спонсоры",
-          "sponsorInfoTitle": "Спонсоры AstrBot",
-          "sponsorInfoBody": "AstrBot — бесплатный проект с открытым исходным кодом, работа которого поддерживается спонсорами. Когда вы подключаете модели через сервисы наших спонсоров, мы можем получать небольшой доход. Используя эти сервисы, вы можете поддержать нас.",
+          "sponsorInfoTitle": "Спонсоры AstrBot-Next",
+          "sponsorInfoBody": "AstrBot-Next — бесплатный проект с открытым исходным кодом, работа которого поддерживается спонсорами. Когда вы подключаете модели через сервисы наших спонсоров, мы можем получать небольшой доход. Используя эти сервисы, вы можете поддержать нас.",
           "providers": "Провайдеры",
           "search": "Поиск",
           "clearSearch": "Очистить поиск",
@@ -136,6 +137,8 @@
         "saveAndFetchModels": "Сохранить и загрузить модели",
         "fetchModels": "Загрузить список моделей",
         "getApiKey": "Получить API-ключ",
+        "templateNotFound": "Шаблон соответствующего провайдера не найден",
+        "providerDisabled": "Этот провайдер не включён пользователем",
         "saveSuccess": "Источник успешно сохранен",
         "saveError": "Ошибка сохранения источника",
         "deleteConfirm": "Вы уверены, что хотите удалить источник «{id}»? Все связанные конфигурации моделей будут удалены.",
