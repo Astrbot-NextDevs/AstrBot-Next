@@ -57,7 +57,7 @@ Drag `launcher_astrbot_en.bat` into the PowerShell window and press Enter.
 
 If Python is not detected, the script exits with a prompt.
 
-The script checks whether an `AstrBot` folder exists. If not, it downloads the latest AstrBot source from [GitHub](https://github.com/AstrBotDevs/AstrBot/releases/latest), installs dependencies, and runs it automatically.
+The script checks whether an `AstrBot` folder exists. If not, it downloads the latest AstrBot source from [GitHub](https://github.com/Astrbot-NextDevs/AstrBot-Next/releases/latest), installs dependencies, and runs it automatically.
 
 ## Done
 
@@ -69,7 +69,7 @@ Without errors, you should see a log like `🌈 Management panel started, access
 > First-time logins use the random password generated on startup and printed to logs. Use that password (and the username shown in the logs, usually `astrbot`) to log in, then change it immediately.
 >
 > If WebUI returns 404:
-> Download `dist.zip` from [release](https://github.com/AstrBotDevs/AstrBot/releases), extract it into `AstrBot/data`, then restart the computer if needed.
+> Download `dist.zip` from [release](https://github.com/Astrbot-NextDevs/AstrBot-Next/releases), extract it into `AstrBot/data`, then restart the computer if needed.
 
 Then deploy at least one messaging platform adapter to start using AstrBot in IM apps.
 

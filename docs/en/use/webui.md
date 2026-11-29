@@ -286,7 +286,9 @@ In the browser WebUI, open `⋮ → Update AstrBot` in the upper-right corner, e
 
 You can also use the `/dashboard_update` command to manually update the admin panel (admin command).
 
-Admin panel files are located in the data/dist directory. If you need to manually replace them, download `dist.zip` from https://github.com/AstrBotDevs/AstrBot/releases/ and extract it to the data directory.
+Admin panel files are located in the data/dist directory. If you need to manually replace them, download `dist.zip` from https://github.com/Astrbot-NextDevs/AstrBot-Next/releases/ and extract it to the data directory.
+
+The update source is the GitHub Releases of Astrbot-NextDevs/AstrBot-Next by default. To use a mirror, set the `ASTRBOT_RELEASE_API` environment variable to a custom Release API endpoint.
 
 ## Customizing WebUI Port
 

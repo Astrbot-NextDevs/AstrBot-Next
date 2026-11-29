@@ -32,6 +32,13 @@ from .zip_updater import ReleaseInfo, _RepoZipUpdater
 
 __all__ = ["AstrBotUpdater", "UpdateProgress", "UpdateProgressCallback"]
 
+# Release source used by the in-app updater. Both the release list and the
+# downloaded source archives come from this repository.
+UPDATE_REPOSITORY_URL = "https://github.com/Astrbot-NextDevs/AstrBot-Next"
+UPDATE_RELEASE_API = (
+    "https://api.github.com/repos/Astrbot-NextDevs/AstrBot-Next/releases"
+)
+
 
 @dataclass(frozen=True, slots=True)
 class UpdateProgress:
@@ -73,11 +80,15 @@ class AstrBotUpdater(_RepoZipUpdater):
         """
         super().__init__(verify=verify)
         self._main_path = get_astrbot_path()
-        self._release_api = "https://api.soulter.top/releases"
-        self._repository_url = "https://github.com/AstrBotDevs/AstrBot"
-        self._core_package_base_url = (
-            "https://astrbot-registry.soulter.top/download/astrbot-core"
-        )
+        self._release_api = os.environ.get(
+            "ASTRBOT_RELEASE_API",
+            UPDATE_RELEASE_API,
+        ).strip()
+        self._repository_url = UPDATE_REPOSITORY_URL
+        # The upstream registry hosts another project's packages, so the hosted
+        # core package shortcut stays disabled and every core update is fetched
+        # from the configured release source instead.
+        self._core_package_base_url = ""
 
     def _build_core_package_url(self, version: str | None) -> str | None:
         """Build the hosted core package URL for a release tag.
