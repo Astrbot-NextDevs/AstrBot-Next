@@ -237,7 +237,7 @@ onMounted(() => {
   padding: 0 !important;
   overflow: hidden;
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--md-sys-shape-corner-medium);
 }
 
 /* Let the content fill the available width on small screens. */
@@ -272,7 +272,7 @@ onMounted(() => {
 :global(html) {
   /* Shared chrome background for the top toolbar and the sidebars, so the
      header and sidebar always read as one surface in both themes. */
-  --astrbot-chrome-bg: #f2f2f7;
+  --astrbot-chrome-bg: rgb(var(--v-theme-surface-container));
 }
 
 :global(html .v-application.v-theme--PurpleThemeDark) {
@@ -281,11 +281,11 @@ onMounted(() => {
 
 :global(html[data-astrbot-desktop-platform='macos']) {
   /* Preserve the shell's gray tint while letting the native window material show through. */
-  --astrbot-vibrancy-tint: rgba(242, 242, 247, 0.6);
+  --astrbot-vibrancy-tint: rgba(var(--v-theme-surface-container), 0.6);
 }
 
 :global(html[data-astrbot-desktop-platform='macos'] .v-application.v-theme--PurpleThemeDark) {
-  --astrbot-vibrancy-tint: rgba(26, 26, 26, 0.92);
+  --astrbot-vibrancy-tint: rgba(var(--v-theme-surface), 0.92);
 }
 
 /* Extend the sidebar surface behind every corner and the right/bottom gaps. */

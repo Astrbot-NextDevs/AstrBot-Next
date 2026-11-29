@@ -1,7 +1,7 @@
 /*This is for the logo*/
 .leftSidebar {
   border: 0px;
-  border-right: 1px solid rgba(var(--v-theme-borderLight), 0.45);
+  border-right: 1px solid rgb(var(--v-theme-outline-variant));
   box-shadow: none !important;
 }
 .listitem {
@@ -28,27 +28,27 @@
     .v-list-group__items .v-list-item,
     .v-list-item {
       &:hover {
-        color: rgb(var(--v-theme-primary)) !important;
-        
+        color: rgb(var(--v-theme-on-surface)) !important;
+
         .v-list-item-title {
-          color: rgb(var(--v-theme-primary)) !important;
+          color: rgb(var(--v-theme-on-surface)) !important;
         }
-        
+
         .v-icon {
-          color: rgb(var(--v-theme-primary)) !important;
+          color: rgb(var(--v-theme-on-surface)) !important;
         }
       }
-      
+
       // 选中状态的样式
       &.v-list-item--active {
-        color: rgb(var(--v-theme-primary)) !important;
-        
+        color: rgb(var(--v-theme-on-secondary-container)) !important;
+
         .v-list-item-title {
-          color: rgb(var(--v-theme-primary)) !important;
+          color: rgb(var(--v-theme-on-secondary-container)) !important;
         }
-        
+
         .v-icon {
-          color: rgb(var(--v-theme-primary)) !important;
+          color: rgb(var(--v-theme-on-secondary-container)) !important;
         }
       }
     }
@@ -132,7 +132,7 @@
       min-width: 56px !important;
       max-width: 56px !important;
       height: 52px !important;
-      border-radius: 14px !important;
+      border-radius: var(--md-sys-shape-corner-full) !important;
       color: rgba(var(--v-theme-on-surface), 0.82);
       margin-bottom: 0 !important;
       padding: 0 !important;

@@ -74,7 +74,7 @@
 }
 
 .config-form :deep(.v-field) {
-  border-radius: var(--astrbot-radius-control);
+  border-radius: var(--md-sys-shape-corner-extra-small);
   background: transparent;
 }
 

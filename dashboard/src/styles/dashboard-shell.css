@@ -2,21 +2,14 @@
   --dashboard-bg: rgb(var(--v-theme-background));
   --dashboard-surface: rgb(var(--v-theme-surface));
   --dashboard-text: rgb(var(--v-theme-on-surface));
-  --dashboard-muted: rgba(var(--v-theme-on-surface), 0.68);
-  --dashboard-subtle: rgba(var(--v-theme-on-surface), 0.56);
-  --dashboard-border: rgba(var(--v-theme-on-surface), 0.1);
-  --dashboard-border-strong: rgba(var(--v-theme-on-surface), 0.14);
-  --dashboard-soft: rgba(var(--v-theme-primary), 0.08);
-  --dashboard-soft-strong: rgba(var(--v-theme-primary), 0.14);
+  --dashboard-muted: rgb(var(--v-theme-on-surface-variant));
+  --dashboard-subtle: rgba(var(--v-theme-on-surface-variant), 0.8);
+  --dashboard-border: rgb(var(--v-theme-outline-variant));
+  --dashboard-border-strong: rgb(var(--v-theme-outline));
+  --dashboard-soft: rgb(var(--v-theme-primary-container));
+  --dashboard-soft-strong: rgb(var(--v-theme-secondary-container));
   min-height: 100%;
   background: var(--dashboard-bg);
-}
-
-.dashboard-page.is-dark {
-  --dashboard-border: rgba(var(--v-theme-on-surface), 0.14);
-  --dashboard-border-strong: rgba(var(--v-theme-on-surface), 0.18);
-  --dashboard-soft: rgba(var(--v-theme-primary), 0.12);
-  --dashboard-soft-strong: rgba(var(--v-theme-primary), 0.18);
 }
 
 .dashboard-shell {
@@ -101,9 +94,9 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: 12px;
+  border-radius: var(--md-sys-shape-corner-medium);
   background: var(--dashboard-soft);
-  color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary-container));
 }
 
 .dashboard-card-label {

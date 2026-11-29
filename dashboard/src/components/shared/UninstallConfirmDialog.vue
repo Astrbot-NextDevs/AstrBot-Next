@@ -29,7 +29,7 @@
           <template v-slot:append>
             <v-tooltip location="top">
               <template v-slot:activator="{ props }">
-                <v-icon v-bind="props" size="small" color="grey">mdi-information-outline</v-icon>
+                <v-icon v-bind="props" size="small" color="on-surface-variant">mdi-information-outline</v-icon>
               </template>
               <span>{{ tm('dialogs.uninstall.configHint') }}</span>
             </v-tooltip>
@@ -45,7 +45,7 @@
           <template v-slot:append>
             <v-tooltip location="top">
               <template v-slot:activator="{ props }">
-                <v-icon v-bind="props" size="small" color="grey">mdi-information-outline</v-icon>
+                <v-icon v-bind="props" size="small" color="on-surface-variant">mdi-information-outline</v-icon>
               </template>
               <span>{{ tm('dialogs.uninstall.dataHint') }}</span>
             </v-tooltip>
@@ -69,7 +69,7 @@
       <v-card-actions>
         <v-spacer></v-spacer>
         <v-btn
-          color="grey"
+          color="on-surface-variant"
           variant="text"
           @click="handleCancel"
         >

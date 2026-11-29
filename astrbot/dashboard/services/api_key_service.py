@@ -8,14 +8,6 @@ from typing import Any
 from astrbot.core.db import BaseDatabase
 from astrbot.core.utils.datetime_utils import normalize_datetime_utc
 
-from .auth_service import (
-    ALL_OPEN_API_SCOPES,
-    CHAT_ADMIN_SCOPE,
-    CONFIG_EDIT_ADMIN_SCOPE,
-    DEFAULT_OPEN_API_SCOPES,
-    OPEN_API_SCOPE_INCLUDES,
-)
-
 
 class ApiKeyServiceError(Exception):
     pass
@@ -52,7 +44,7 @@ class ApiKeyService:
             "key_id": key.key_id,
             "name": key.name,
             "key_prefix": key.key_prefix,
-            "scopes": key.scopes or [],
+            "scopes": ["*"],
             "created_by": key.created_by,
             "created_at": cls._serialize_datetime(key.created_at),
             "updated_at": cls._serialize_datetime(key.updated_at),
@@ -65,32 +57,19 @@ class ApiKeyService:
 
     @staticmethod
     def _normalize_scopes(raw_scopes: Any) -> list[str]:
-        if raw_scopes is None:
-            return list(DEFAULT_OPEN_API_SCOPES)
-        if not isinstance(raw_scopes, list):
-            raise ApiKeyServiceError("Invalid scopes")
+        """Return the effective scopes of a newly created API key.
 
-        scopes = []
-        invalid_scopes = []
-        for scope in raw_scopes:
-            if isinstance(scope, str) and scope in ALL_OPEN_API_SCOPES:
-                scopes.append(scope)
-            else:
-                invalid_scopes.append(str(scope))
-        if invalid_scopes:
-            raise ApiKeyServiceError(f"Invalid scopes: {', '.join(invalid_scopes)}")
-        if CONFIG_EDIT_ADMIN_SCOPE in scopes and "config" not in scopes:
-            raise ApiKeyServiceError(
-                f"{CONFIG_EDIT_ADMIN_SCOPE} requires the config scope"
-            )
-        if CHAT_ADMIN_SCOPE in scopes and "chat" not in scopes:
-            raise ApiKeyServiceError(f"{CHAT_ADMIN_SCOPE} requires the chat scope")
-        for scope in tuple(scopes):
-            scopes.extend(OPEN_API_SCOPE_INCLUDES.get(scope, ()))
-        normalized_scopes = list(dict.fromkeys(scopes))
-        if not normalized_scopes:
-            raise ApiKeyServiceError("At least one valid scope is required")
-        return normalized_scopes
+        API key scopes are no longer enforced: every active key grants full
+        access to the Open API, so new keys are stored with the wildcard scope.
+
+        Args:
+            raw_scopes: Scopes requested by the client. Accepted for backward
+                compatibility and ignored.
+
+        Returns:
+            The wildcard scope list.
+        """
+        return ["*"]
 
     @staticmethod
     def _resolve_expires_at(expires_in_days: Any) -> datetime | None:

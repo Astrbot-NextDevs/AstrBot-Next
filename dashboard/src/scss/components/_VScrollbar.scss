@@ -2,9 +2,9 @@
 
 :root {
   --astrbot-scrollbar-track: transparent;
-  --astrbot-scrollbar-thumb: rgba(var(--v-theme-primary), 0.72);
-  --astrbot-scrollbar-thumb-hover: rgba(var(--v-theme-primary), 0.84);
-  --astrbot-scrollbar-thumb-active: rgba(var(--v-theme-primary), 0.94);
+  --astrbot-scrollbar-thumb: rgba(var(--v-theme-outline), 0.72);
+  --astrbot-scrollbar-thumb-hover: rgba(var(--v-theme-outline), 0.84);
+  --astrbot-scrollbar-thumb-active: rgba(var(--v-theme-outline), 0.94);
 }
 
 /* Keep fading local to each scroll container, including nested scroll areas. */
@@ -24,7 +24,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(var(--v-theme-primary), calc(0.72 * var(--astrbot-scrollbar-opacity)));
+  background: rgba(var(--v-theme-outline), calc(0.72 * var(--astrbot-scrollbar-opacity)));
   border-radius: 5px;
   border: none;
 }
@@ -86,7 +86,7 @@
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(var(--v-theme-primary), calc(0.72 * var(--astrbot-scrollbar-opacity))) transparent;
+    scrollbar-color: rgba(var(--v-theme-outline), calc(0.72 * var(--astrbot-scrollbar-opacity))) transparent;
   }
 }
 

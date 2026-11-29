@@ -29,7 +29,7 @@
                         <div v-if="exportStatus === 'idle'" class="text-center py-8">
                             <v-icon size="64" color="primary" class="mb-4">mdi-cloud-upload</v-icon>
                             <h3 class="mb-4">{{ t('features.settings.backup.export.title') }}</h3>
-                            <p class="mb-4 text-grey">{{ t('features.settings.backup.export.description') }}</p>
+                            <p class="mb-4 text-on-surface-variant">{{ t('features.settings.backup.export.description') }}</p>
                             <v-alert type="info" variant="tonal" class="mb-4 text-left">
                                 <template v-slot:prepend>
                                     <v-icon>mdi-information</v-icon>
@@ -45,7 +45,7 @@
                         <div v-else-if="exportStatus === 'processing'" class="text-center py-8">
                             <v-progress-circular indeterminate color="primary" size="64" class="mb-4"></v-progress-circular>
                             <h3 class="mb-4">{{ t('features.settings.backup.export.processing') }}</h3>
-                            <p class="text-grey">{{ exportProgress.message || t('features.settings.backup.export.wait') }}</p>
+                            <p class="text-on-surface-variant">{{ exportProgress.message || t('features.settings.backup.export.wait') }}</p>
                             <v-progress-linear :model-value="exportProgress.current" :max="exportProgress.total" class="mt-4" color="primary"></v-progress-linear>
                         </div>
 
@@ -57,7 +57,7 @@
                                 <v-icon class="mr-2">mdi-download</v-icon>
                                 {{ t('features.settings.backup.export.download') }}
                             </v-btn>
-                            <v-btn color="grey" variant="text" @click="resetExport">
+                            <v-btn color="on-surface-variant" variant="text" @click="resetExport">
                                 {{ t('features.settings.backup.export.another') }}
                             </v-btn>
                         </div>
@@ -113,10 +113,10 @@
                         <div v-else-if="importStatus === 'uploading'" class="text-center py-8">
                             <v-icon size="64" color="primary" class="mb-4">mdi-cloud-upload</v-icon>
                             <h3 class="mb-4">{{ t('features.settings.backup.import.uploading') }}</h3>
-                            <p class="text-grey mb-2">
+                            <p class="text-on-surface-variant mb-2">
                                 {{ uploadProgress.message || t('features.settings.backup.import.uploadWait') }}
                             </p>
-                            <p class="text-grey-darken-1 mb-4">
+                            <p class="text-on-surface-variant mb-4">
                                 {{ formatFileSize(uploadProgress.uploaded) }} / {{ formatFileSize(uploadProgress.total) }}
                                 ({{ uploadProgress.percent }}%)
                             </p>
@@ -184,7 +184,7 @@
 
                             <div class="d-flex justify-center align-center mt-4" style="gap: 16px;">
                                 <v-btn
-                                    color="grey-darken-1"
+                                    color="on-surface-variant"
                                     variant="text"
                                     size="large"
                                     @click="resetImport"
@@ -209,7 +209,7 @@
                         <div v-else-if="importStatus === 'processing'" class="text-center py-8">
                             <v-progress-circular indeterminate color="primary" size="64" class="mb-4"></v-progress-circular>
                             <h3 class="mb-4">{{ t('features.settings.backup.import.processing') }}</h3>
-                            <p class="text-grey">{{ importProgress.message || t('features.settings.backup.import.wait') }}</p>
+                            <p class="text-on-surface-variant">{{ importProgress.message || t('features.settings.backup.import.wait') }}</p>
                             <v-progress-linear :model-value="importProgress.current" :max="importProgress.total" class="mt-4" color="primary"></v-progress-linear>
                         </div>
 
@@ -223,7 +223,7 @@
                                 <v-icon class="mr-2">mdi-restart</v-icon>
                                 {{ t('features.settings.backup.import.restartNow') }}
                             </v-btn>
-                            <v-btn color="grey" variant="text" @click="resetImport">
+                            <v-btn color="on-surface-variant" variant="text" @click="resetImport">
                                 {{ t('core.common.close') }}
                             </v-btn>
                         </div>
@@ -244,7 +244,7 @@
                                 <v-icon class="mr-2">mdi-play</v-icon>
                                 {{ t('features.settings.backup.import.resumeUpload') }}
                             </v-btn>
-                            <v-btn color="grey-darken-1" variant="text" @click="resetImport">
+                            <v-btn color="on-surface-variant" variant="text" @click="resetImport">
                                 {{ t('features.settings.backup.import.retry') }}
                             </v-btn>
                         </div>
@@ -257,8 +257,8 @@
                         </div>
 
                         <div v-else-if="backupList.length === 0" class="text-center py-8">
-                            <v-icon size="64" color="grey" class="mb-4">mdi-folder-open-outline</v-icon>
-                            <p class="text-grey">{{ t('features.settings.backup.list.empty') }}</p>
+                            <v-icon size="64" color="on-surface-variant" class="mb-4">mdi-folder-open-outline</v-icon>
+                            <p class="text-on-surface-variant">{{ t('features.settings.backup.list.empty') }}</p>
                         </div>
 
                         <v-list v-else lines="two">
@@ -313,7 +313,7 @@
                         </div>
 
                         <!-- 提示信息 -->
-                        <p class="text-caption text-grey text-center mt-4">
+                        <p class="text-caption text-on-surface-variant text-center mt-4">
                             <v-icon size="small" class="mr-1">mdi-information-outline</v-icon>
                             {{ t('features.settings.backup.list.ftpHint') }}
                         </p>
@@ -323,7 +323,7 @@
 
             <v-card-actions class="px-6 py-4">
                 <v-spacer></v-spacer>
-                <v-btn color="grey" variant="text" @click="handleClose" :disabled="isProcessing">
+                <v-btn color="on-surface-variant" variant="text" @click="handleClose" :disabled="isProcessing">
                     {{ t('core.common.close') }}
                 </v-btn>
             </v-card-actions>
@@ -349,16 +349,16 @@
                     @keyup.enter="confirmRename"
                 >
                     <template v-slot:append-inner>
-                        <span class="text-grey">.zip</span>
+                        <span class="text-on-surface-variant">.zip</span>
                     </template>
                 </v-text-field>
-                <p class="text-caption text-grey mt-1">
+                <p class="text-caption text-on-surface-variant mt-1">
                     {{ t('features.settings.backup.list.renameHint') }}
                 </p>
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="grey" variant="text" @click="closeRenameDialog">
+                <v-btn color="on-surface-variant" variant="text" @click="closeRenameDialog">
                     {{ t('core.common.cancel') }}
                 </v-btn>
                 <v-btn

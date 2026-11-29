@@ -1,3 +1,10 @@
+//
+// Material Design 3 global component overrides
+//
+// Surfaces follow the M3 surface container roles, overlays use the inverse
+// roles and every interactive element keeps the M3 state layer feedback.
+//
+
 html {
   .bg-success {
     color: white !important;
@@ -10,31 +17,34 @@ html {
 
 .v-divider {
   opacity: 1;
-  border-color: rgba(var(--v-theme-borderLight), 0.36);
+  border-color: rgb(var(--v-theme-outline-variant));
 }
 
 .v-selection-control {
   flex: unset;
 }
 
+// Material 3 snackbars use the inverse surface role.
 .v-overlay.v-snackbar {
   --v-layout-left: 0px !important;
   --v-layout-right: 0px !important;
 
   .v-snackbar__wrapper {
-    min-height: 52px;
-    border-radius: 8px !important;
-    box-shadow: 0 10px 24px rgba(16, 24, 40, 0.16) !important;
+    min-height: 48px;
+    border-radius: var(--md-sys-shape-corner-extra-small) !important;
+    background-color: rgb(var(--v-theme-inverse-surface)) !important;
+    color: rgb(var(--v-theme-inverse-on-surface)) !important;
+    box-shadow: var(--md-sys-elevation-3) !important;
   }
 
   .v-snackbar__content {
-    padding: 14px 18px;
-    line-height: 1.35;
-    font-weight: 600;
+    padding: 14px 16px;
+    line-height: 1.4;
+    font-weight: 500;
   }
 
   .v-snackbar__actions {
-    margin-inline-end: 6px;
+    margin-inline-end: 4px;
   }
 
   .v-snackbar__actions .v-btn {
@@ -81,20 +91,18 @@ pre, code, .markdown pre, .markdown code, .release-notes pre, .release-notes cod
   color: var(--astrbot-code-color);
 }
 
-:root {
-  --astrbot-menu-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-}
-
+// Material 3 menus use the surface container role and the medium shape.
 .v-overlay.v-menu {
   .v-overlay__content {
-    border-radius: var(--astrbot-radius-menu);
+    border-radius: var(--md-sys-shape-corner-medium);
   }
 
   .v-overlay__content > .v-card,
   .v-overlay__content > .v-list {
     border: 0 !important;
     border-radius: inherit !important;
-    box-shadow: var(--astrbot-menu-shadow) !important;
+    background-color: rgb(var(--v-theme-surface-container)) !important;
+    box-shadow: var(--md-sys-elevation-2) !important;
   }
 
   .v-overlay__content .v-card,
@@ -103,10 +111,26 @@ pre, code, .markdown pre, .markdown code, .release-notes pre, .release-notes cod
   }
 }
 
-// Material dialog containers use extra-large corners; action buttons use full corners.
+// Material 3 tooltips use the inverse surface role and the extra small shape.
+.v-tooltip > .v-overlay__content {
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  background: rgb(var(--v-theme-inverse-surface));
+  color: rgb(var(--v-theme-inverse-on-surface));
+  font-size: var(--md-sys-typescale-body-small-size);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+
+// Material 3 chips use the small corner shape.
+.v-chip {
+  border-radius: var(--md-sys-shape-corner-small);
+  font-weight: 500;
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
+// Material 3 dialog containers use extra-large corners; action buttons use full corners.
 .v-dialog {
-  --astrbot-dialog-radius: var(--astrbot-radius-dialog);
-  --astrbot-dialog-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --astrbot-dialog-radius: var(--md-sys-shape-corner-extra-large);
+  --astrbot-dialog-shadow: var(--md-sys-elevation-3);
 
   > .v-overlay__content {
     > .v-card,
@@ -115,6 +139,7 @@ pre, code, .markdown pre, .markdown code, .release-notes pre, .release-notes cod
     > form > .v-sheet {
       border-radius: var(--astrbot-dialog-radius) !important;
       border: 0 !important;
+      background-color: rgb(var(--v-theme-surface-container-high)) !important;
       box-shadow: var(--astrbot-dialog-shadow) !important;
 
       > .v-card-title,
@@ -136,7 +161,7 @@ pre, code, .markdown pre, .markdown code, .release-notes pre, .release-notes cod
 
   .v-card-actions .v-btn,
   .dialog-action {
-    border-radius: var(--astrbot-radius-pill) !important;
+    border-radius: var(--md-sys-shape-corner-full) !important;
   }
 }
 
@@ -150,11 +175,6 @@ pre, code, .markdown pre, .markdown code, .release-notes pre, .release-notes cod
   // Override code text color for dark mode
   --astrbot-code-color: rgb(var(--v-theme-on-surface-variant));
 
-  // Soften flat primary buttons for dark mode
-  .v-btn--variant-flat.bg-primary {
-    background-color: rgba(var(--v-theme-primary), 0.85) !important;
-  }
-
   // Timeline dots: use a muted version
   .v-timeline-item .v-timeline-divider__dot .v-timeline-divider__inner-dot {
     opacity: 0.85;
@@ -162,13 +182,8 @@ pre, code, .markdown pre, .markdown code, .release-notes pre, .release-notes cod
 
   // Use a darker scrim for overlays and dialogs in dark mode.
   .v-overlay__scrim {
-    background-color: rgba(var(--v-theme-background), 0.72) !important;
+    background-color: rgba(var(--v-theme-scrim), 0.48) !important;
     opacity: 1 !important;
-  }
-
-  // Ensure dialog/card surfaces use the dark surface color
-  .v-overlay__content > .v-card {
-    background-color: rgb(var(--v-theme-surface)) !important;
   }
 
   // Links inside markdown - slightly muted

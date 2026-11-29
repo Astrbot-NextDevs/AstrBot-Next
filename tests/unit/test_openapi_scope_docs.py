@@ -32,7 +32,7 @@ def test_public_openapi_is_filtered_by_supported_scope() -> None:
     for methods in spec["paths"].values():
         for operation in methods.values():
             assert operation["x-astrbot-scope"] in PUBLIC_OPEN_API_SCOPES
-            assert "**Required scope:**" in operation["description"]
+            assert "**Scope:**" in operation["description"]
 
 
 def test_public_openapi_documents_sensitive_subscopes() -> None:
@@ -41,7 +41,7 @@ def test_public_openapi_documents_sensitive_subscopes() -> None:
     chat_send = spec["paths"]["/api/v1/chat"]["post"]
     assert chat_send["x-astrbot-sensitive-scopes"] == ["chat:admin"]
     assert chat_send["description"] == (
-        "**Required scope:** `chat`\n\n**Conditional sensitive scope:** `chat:admin`"
+        "**Scope:** `chat`\n\n**Sensitive scope:** `chat:admin`"
     )
 
     system_config_update = spec["paths"]["/api/v1/system-config"]["put"]

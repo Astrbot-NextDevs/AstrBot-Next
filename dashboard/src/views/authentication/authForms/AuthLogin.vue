@@ -1,13 +1,16 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { useAuthStore } from '@/stores/auth';
 import { useModuleI18n } from '@/i18n/composables';
+import { oauthApi, type OAuthProvider } from '@/api/v1';
 import AuthStageAccount from './stages/AuthStageAccount.vue';
 import AuthStageTotp from './stages/AuthStageTotp.vue';
 import AuthStageRecovery from './stages/AuthStageRecovery.vue';
 
 const { tm: t } = useModuleI18n('features/auth');
 const authStore = useAuthStore();
+const route = useRoute();
 
 const username = ref('');
 const password = ref('');
@@ -17,6 +20,37 @@ const recoveryCode = ref('');
 const loading = ref(false);
 const apiError = ref('');
 const stage = ref<'account' | 'totp' | 'recovery'>('account');
+const oauthProviders = ref<OAuthProvider[]>([]);
+
+const OAUTH_PROVIDER_ICONS: Record<string, string> = {
+  github: 'mdi-github',
+  google: 'mdi-google',
+  discord: 'mdi-discord',
+  oidc: 'mdi-shield-key-outline',
+};
+
+onMounted(async () => {
+  try {
+    const res = await oauthApi.providers();
+    oauthProviders.value = res.data?.data?.providers || [];
+  } catch {
+    // The password login stays available when the provider list is unavailable.
+    oauthProviders.value = [];
+  }
+});
+
+function providerIcon(providerId: string): string {
+  return OAUTH_PROVIDER_ICONS[providerId] || 'mdi-openid';
+}
+
+function startOAuth(provider: OAuthProvider) {
+  const target = new URL(provider.authorize_url, window.location.origin);
+  const redirect = String(route.query.redirect || '');
+  if (redirect) {
+    target.searchParams.set('redirect', redirect);
+  }
+  window.location.assign(target.toString());
+}
 
 function resetTotpStage() {
   totpCode.value = '';
@@ -110,6 +144,27 @@ async function submitRecoveryStage() {
       @submit="submitAccountStage"
     />
 
+    <div
+      v-if="stage === 'account' && oauthProviders.length"
+      class="oauth-section"
+    >
+      <v-divider class="my-6">
+        <span class="text-caption text-medium-emphasis">{{ t('oauth.divider') }}</span>
+      </v-divider>
+      <v-btn
+        v-for="provider in oauthProviders"
+        :key="provider.id"
+        class="oauth-btn mb-3"
+        block
+        variant="outlined"
+        size="large"
+        :prepend-icon="providerIcon(provider.id)"
+        @click="startOAuth(provider)"
+      >
+        {{ provider.label }}
+      </v-btn>
+    </div>
+
     <AuthStageTotp
       v-else-if="stage === 'totp'"
       :username="username"
@@ -142,6 +197,10 @@ async function submitRecoveryStage() {
 
 <style lang="scss">
 .login-form {
+  .default-hint {
+    color: rgba(var(--v-theme-on-surface), 0.6);
+  }
+
   .v-text-field .v-field--active input {
     font-weight: 500;
   }
@@ -190,19 +249,25 @@ async function submitRecoveryStage() {
   .login-btn {
     margin-top: 12px;
     height: 48px;
-    transition: all 0.3s ease;
+    transition: box-shadow var(--md-sys-motion-duration-short4)
+      var(--md-sys-motion-easing-standard);
     letter-spacing: 0.5px;
-    border-radius: 8px !important;
+    border-radius: var(--md-sys-shape-corner-full) !important;
+    box-shadow: var(--md-sys-elevation-0);
 
     &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(94, 53, 177, 0.2) !important;
+      box-shadow: var(--md-sys-elevation-1) !important;
     }
 
     .login-btn-text {
       font-size: 1.05rem;
       font-weight: 500;
     }
+  }
+
+  .oauth-btn {
+    border-radius: var(--md-sys-shape-corner-full) !important;
+    letter-spacing: 0.1px;
   }
 
   .error-container {

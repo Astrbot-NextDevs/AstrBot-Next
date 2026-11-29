@@ -1,3 +1,14 @@
+//
+// Material Design 3 navigation drawer
+//
+// The drawer is a surface that separates from the content with the outline
+// role instead of a hard shadow.
+//
+
+.v-navigation-drawer {
+  border-right: 1px solid rgb(var(--v-theme-outline-variant));
+}
+
 .v-navigation-drawer__scrim.fade-transition-leave-to {
   display: none;
 }

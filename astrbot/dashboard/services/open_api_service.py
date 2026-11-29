@@ -24,7 +24,6 @@ from astrbot.core.utils.datetime_utils import to_utc_isoformat
 from astrbot.dashboard.services.api_key_service import ApiKeyService
 from astrbot.dashboard.services.auth_service import (
     CHAT_ADMIN_SCOPE,
-    DEFAULT_OPEN_API_SCOPES,
 )
 from astrbot.dashboard.services.chat_service import (
     BotMessageAccumulator,
@@ -218,6 +217,9 @@ class OpenApiService:
     ) -> tuple[list[str] | None, str | None]:
         """Authenticate a WebSocket API key and return its effective scopes.
 
+        API key scopes are no longer enforced, so every active key is granted
+        the wildcard scope.
+
         Args:
             raw_key: API key supplied by the WebSocket client.
 
@@ -233,16 +235,8 @@ class OpenApiService:
         if not api_key:
             return None, "Invalid API key"
 
-        if isinstance(api_key.scopes, list):
-            scopes = api_key.scopes
-        else:
-            scopes = list(DEFAULT_OPEN_API_SCOPES)
-
-        if "*" not in scopes and "chat" not in scopes:
-            return None, "Insufficient API key scope"
-
         await self.db.touch_api_key(api_key.key_id)
-        return [str(scope) for scope in scopes], None
+        return ["*"], None
 
     @staticmethod
     async def send_chat_ws_error(

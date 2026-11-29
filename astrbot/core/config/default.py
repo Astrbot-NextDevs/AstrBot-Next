@@ -265,7 +265,7 @@ DEFAULT_CONFIG = {
         "disable_access_log": True,
         "trust_proxy_headers": False,
         "auth_rate_limit": {
-            "enable": True,
+            "enable": False,
             "average_interval": 1.0,
             "max_burst": 3,
         },
@@ -279,6 +279,51 @@ DEFAULT_CONFIG = {
             "cert_file": "",
             "key_file": "",
             "ca_certs": "",
+        },
+        "oauth": {
+            "enable": False,
+            "allow_any_account": False,
+            "providers": {
+                "github": {
+                    "enable": False,
+                    "client_id": "",
+                    "client_secret": "",
+                    "redirect_uri": "",
+                    "scopes": ["read:user", "user:email"],
+                    "allowed_users": [],
+                    "allowed_emails": [],
+                },
+                "google": {
+                    "enable": False,
+                    "client_id": "",
+                    "client_secret": "",
+                    "redirect_uri": "",
+                    "scopes": ["openid", "email", "profile"],
+                    "allowed_users": [],
+                    "allowed_emails": [],
+                },
+                "discord": {
+                    "enable": False,
+                    "client_id": "",
+                    "client_secret": "",
+                    "redirect_uri": "",
+                    "scopes": ["identify", "email"],
+                    "allowed_users": [],
+                    "allowed_emails": [],
+                },
+                "oidc": {
+                    "enable": False,
+                    "client_id": "",
+                    "client_secret": "",
+                    "redirect_uri": "",
+                    "authorize_url": "",
+                    "token_url": "",
+                    "profile_url": "",
+                    "scopes": ["openid", "email", "profile"],
+                    "allowed_users": [],
+                    "allowed_emails": [],
+                },
+            },
         },
     },
     "platform": [],
@@ -5062,7 +5107,7 @@ CONFIG_METADATA_3_SYSTEM = {
                     "dashboard.auth_rate_limit.enable": {
                         "description": "启用登录验证速率限制",
                         "type": "bool",
-                        "hint": "关闭后将不对登录、TOTP 等身份验证接口进行速率限制。",
+                        "hint": "默认关闭。开启后将对登录、TOTP 等身份验证接口进行速率限制。",
                     },
                     "dashboard.auth_rate_limit.average_interval": {
                         "description": "验证端点速率限制平均间隔(秒)",
@@ -5075,6 +5120,220 @@ CONFIG_METADATA_3_SYSTEM = {
                         "type": "int",
                         "hint": "允许的瞬时最大突发请求数。例如设置为 3 表示在短时间内最多连续处理 3 个请求。",
                         "condition": {"dashboard.auth_rate_limit.enable": True},
+                    },
+                    "dashboard.oauth.enable": {
+                        "description": "启用 OAuth 登录",
+                        "type": "bool",
+                        "hint": "开启后 WebUI 登录页会显示第三方账号登录按钮。",
+                    },
+                    "dashboard.oauth.allow_any_account": {
+                        "description": "允许任意账号通过 OAuth 登录",
+                        "type": "bool",
+                        "hint": "默认关闭。未配置账号白名单时，只有开启此项才能登录。",
+                        "condition": {"dashboard.oauth.enable": True},
+                    },
+                    "dashboard.oauth.providers.github.enable": {
+                        "description": "启用 GitHub 登录",
+                        "type": "bool",
+                        "hint": "开启后可用 GitHub 账号登录 WebUI。",
+                        "condition": {"dashboard.oauth.enable": True},
+                    },
+                    "dashboard.oauth.providers.github.client_id": {
+                        "description": "GitHub OAuth App Client ID",
+                        "type": "string",
+                        "hint": "回调地址填写 <WebUI 地址>/api/v1/auth/oauth/github/callback。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.github.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.github.client_secret": {
+                        "description": "GitHub OAuth App Client Secret",
+                        "type": "string",
+                        "hint": "GitHub OAuth App 的客户端密钥。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.github.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.github.allowed_users": {
+                        "description": "允许登录的 GitHub 用户名",
+                        "type": "list",
+                        "items": {"type": "string"},
+                        "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.github.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.github.allowed_emails": {
+                        "description": "允许登录的 GitHub 邮箱",
+                        "type": "list",
+                        "items": {"type": "string"},
+                        "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.github.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.google.enable": {
+                        "description": "启用 Google 登录",
+                        "type": "bool",
+                        "hint": "开启后可用 Google 账号登录 WebUI。",
+                        "condition": {"dashboard.oauth.enable": True},
+                    },
+                    "dashboard.oauth.providers.google.client_id": {
+                        "description": "Google OAuth Client ID",
+                        "type": "string",
+                        "hint": "回调地址填写 <WebUI 地址>/api/v1/auth/oauth/google/callback。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.google.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.google.client_secret": {
+                        "description": "Google OAuth Client Secret",
+                        "type": "string",
+                        "hint": "Google OAuth 客户端密钥。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.google.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.google.allowed_users": {
+                        "description": "允许登录的 Google 邮箱",
+                        "type": "list",
+                        "items": {"type": "string"},
+                        "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.google.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.google.allowed_emails": {
+                        "description": "允许登录的 Google 邮箱别名",
+                        "type": "list",
+                        "items": {"type": "string"},
+                        "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.google.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.discord.enable": {
+                        "description": "启用 Discord 登录",
+                        "type": "bool",
+                        "hint": "开启后可用 Discord 账号登录 WebUI。",
+                        "condition": {"dashboard.oauth.enable": True},
+                    },
+                    "dashboard.oauth.providers.discord.client_id": {
+                        "description": "Discord OAuth Client ID",
+                        "type": "string",
+                        "hint": "回调地址填写 <WebUI 地址>/api/v1/auth/oauth/discord/callback。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.discord.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.discord.client_secret": {
+                        "description": "Discord OAuth Client Secret",
+                        "type": "string",
+                        "hint": "Discord OAuth 客户端密钥。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.discord.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.discord.allowed_users": {
+                        "description": "允许登录的 Discord 用户名",
+                        "type": "list",
+                        "items": {"type": "string"},
+                        "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.discord.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.discord.allowed_emails": {
+                        "description": "允许登录的 Discord 邮箱",
+                        "type": "list",
+                        "items": {"type": "string"},
+                        "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.discord.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.oidc.enable": {
+                        "description": "启用 OpenID Connect 登录",
+                        "type": "bool",
+                        "hint": "开启后可用任意支持 OIDC 的身份提供方登录 WebUI。",
+                        "condition": {"dashboard.oauth.enable": True},
+                    },
+                    "dashboard.oauth.providers.oidc.client_id": {
+                        "description": "OIDC Client ID",
+                        "type": "string",
+                        "hint": "回调地址填写 <WebUI 地址>/api/v1/auth/oauth/oidc/callback。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.oidc.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.oidc.client_secret": {
+                        "description": "OIDC Client Secret",
+                        "type": "string",
+                        "hint": "OIDC 客户端密钥。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.oidc.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.oidc.authorize_url": {
+                        "description": "OIDC 授权端点",
+                        "type": "string",
+                        "hint": "例如 https://id.example.com/authorize。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.oidc.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.oidc.token_url": {
+                        "description": "OIDC 令牌端点",
+                        "type": "string",
+                        "hint": "例如 https://id.example.com/token。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.oidc.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.oidc.profile_url": {
+                        "description": "OIDC 用户信息端点",
+                        "type": "string",
+                        "hint": "例如 https://id.example.com/userinfo。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.oidc.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.oidc.allowed_users": {
+                        "description": "允许登录的 OIDC 用户名",
+                        "type": "list",
+                        "items": {"type": "string"},
+                        "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.oidc.enable": True,
+                        },
+                    },
+                    "dashboard.oauth.providers.oidc.allowed_emails": {
+                        "description": "允许登录的 OIDC 邮箱",
+                        "type": "list",
+                        "items": {"type": "string"},
+                        "hint": "留空表示该平台未设置白名单，需配合“允许任意账号”使用。",
+                        "condition": {
+                            "dashboard.oauth.enable": True,
+                            "dashboard.oauth.providers.oidc.enable": True,
+                        },
                     },
                     "dashboard.totp.enable": {
                         "description": "启用 WebUI TOTP 双因素认证",

@@ -57,14 +57,17 @@ const handleClick = (event) => {
 </script>
 
 <style scoped>
+/* Material Design 3 list item: the surface role with the outline border and
+   the 8% on-surface state layer. */
 .outlined-action-list-item {
   background: rgb(var(--v-theme-surface));
-  transition: background-color 0.16s ease;
+  transition: background-color var(--md-sys-motion-duration-short4)
+    var(--md-sys-motion-easing-standard);
 }
 
 .outlined-action-list-item:hover,
 .outlined-action-list-item:focus-within {
-  background: rgba(var(--v-theme-on-surface), 0.04);
+  background: rgba(var(--v-theme-on-surface), 0.08);
 }
 
 .outlined-action-list-item--clickable {
@@ -98,9 +101,10 @@ const handleClick = (event) => {
 }
 
 .outlined-action-list-item__title {
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: 500;
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  line-height: 24px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

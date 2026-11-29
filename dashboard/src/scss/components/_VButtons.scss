@@ -1,24 +1,117 @@
 //
-// Light Buttons
+// Material Design 3 buttons
+//
+// M3 buttons use the full corner shape, the label type scale and a focus
+// indicator drawn outside the control. Filled, elevated and tonal buttons
+// paint the matching M3 role, and standard icon buttons use the on-surface
+// variant role.
 //
 
 .v-btn {
-  &.bg-lightsecondary {
-    &:hover,
-    &:active,
-    &:focus {
-      background-color: rgb(var(--v-theme-secondary)) !important;
-      color: $white !important;
-    }
-  }
+  text-transform: none;
+  letter-spacing: $btn-letter-spacing;
+  font-weight: $btn-font-weight;
+  border-radius: var(--md-sys-shape-corner-full);
+  transition:
+    background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+    box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
 }
 
-.v-btn {
-  text-transform: capitalize;
-  letter-spacing: $btn-letter-spacing;
-  border-radius: var(--astrbot-radius-control);
+// The Material 3 default button is 40px tall.
+.v-btn--density-default:not(.v-btn--icon) {
+  min-height: 40px;
 }
+
+// Icon buttons keep their square footprint but use the full corner shape.
 .v-btn--icon.v-btn--density-default {
   width: calc(var(--v-btn-height) + 6px);
   height: calc(var(--v-btn-height) + 6px);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+// Material 3 focus indicator: a 3px ring drawn outside the control.
+.v-btn:focus-visible {
+  outline: 3px solid rgba(var(--v-theme-primary), 0.4);
+  outline-offset: 2px;
+}
+
+.v-btn:focus-visible::after {
+  opacity: 0;
+}
+
+// Material 3 filled button: the primary role with the on-primary label.
+.v-btn--variant-flat {
+  background-color: rgb(var(--v-theme-primary));
+  color: rgb(var(--v-theme-on-primary));
+}
+
+// Material 3 elevated button: the surface container role with elevation level 1.
+.v-btn--variant-elevated {
+  background-color: rgb(var(--v-theme-surface-container-low));
+  color: rgb(var(--v-theme-on-surface));
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+// Material 3 tonal button: the secondary container role by default.
+.v-btn--variant-tonal {
+  background-color: rgb(var(--v-theme-secondary-container));
+  color: rgb(var(--v-theme-on-secondary-container)) !important;
+}
+
+// A tonal button keeps the container role of an explicitly requested color.
+.v-btn--variant-tonal.text-primary {
+  background-color: rgb(var(--v-theme-primary-container));
+  color: rgb(var(--v-theme-on-primary-container)) !important;
+}
+
+.v-btn--variant-tonal.text-secondary {
+  background-color: rgb(var(--v-theme-secondary-container));
+  color: rgb(var(--v-theme-on-secondary-container)) !important;
+}
+
+.v-btn--variant-tonal.text-tertiary {
+  background-color: rgb(var(--v-theme-tertiary-container));
+  color: rgb(var(--v-theme-on-tertiary-container)) !important;
+}
+
+.v-btn--variant-tonal.text-error {
+  background-color: rgb(var(--v-theme-error-container));
+  color: rgb(var(--v-theme-on-error-container)) !important;
+}
+
+.v-btn--variant-tonal.text-success {
+  background-color: rgb(var(--v-theme-success-container));
+  color: rgb(var(--v-theme-on-success-container)) !important;
+}
+
+.v-btn--variant-tonal.text-info {
+  background-color: rgb(var(--v-theme-info-container));
+  color: rgb(var(--v-theme-on-info-container)) !important;
+}
+
+.v-btn--variant-tonal.text-warning {
+  background-color: rgb(var(--v-theme-warning-container));
+  color: rgb(var(--v-theme-on-warning-container)) !important;
+}
+
+// The container role replaces the tinted underlay of the tonal variant.
+.v-btn--variant-tonal .v-btn__underlay {
+  opacity: 0;
+}
+
+// Material 3 standard icon buttons use the on-surface variant role, unless
+// the button carries a semantic color.
+.v-btn--variant-text.v-btn--icon:not(
+    .text-error,
+    .text-warning,
+    .text-success,
+    .text-info,
+    .text-secondary
+  ) {
+  color: rgb(var(--v-theme-on-surface-variant)) !important;
+}
+
+// Outlined buttons use the outline role for their border.
+.v-btn--variant-outlined {
+  border-color: currentColor;
 }

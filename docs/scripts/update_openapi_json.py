@@ -134,13 +134,11 @@ def filter_public_openapi(spec: dict[str, Any]) -> dict[str, Any]:
                 continue
             operation = dict(operation)
             required_scope = operation["x-astrbot-scope"]
-            scope_description = f"**Required scope:** `{required_scope}`"
+            scope_description = f"**Scope:** `{required_scope}`"
             sensitive_scopes = operation.get("x-astrbot-sensitive-scopes", [])
             if sensitive_scopes:
                 formatted_scopes = ", ".join(f"`{scope}`" for scope in sensitive_scopes)
-                scope_description += (
-                    "\n\n**Conditional sensitive scope:** " + formatted_scopes
-                )
+                scope_description += "\n\n**Sensitive scope:** " + formatted_scopes
             description = str(operation.get("description", "")).strip()
             if scope_description not in description:
                 operation["description"] = "\n\n".join(
@@ -211,7 +209,8 @@ def render_scope_reference(spec: dict[str, Any], *, language: str) -> str:
         title = "API Scope 与接口对照"
         intro = (
             "本页由 `openspec/openapi-v1.yaml` 自动生成。"
-            "每个接口的基础权限来自 `x-astrbot-scope`；敏感操作还会列出需要显式授予的子权限。"
+            "每个接口所属的功能范围来自 `x-astrbot-scope`，敏感操作还会标注对应的敏感子权限。"
+            "API Key 已不再按 scope 限制访问范围，这里仅用于说明各接口的功能范围。"
         )
         method_header = "方法"
         endpoint_header = "接口"
@@ -224,8 +223,10 @@ def render_scope_reference(spec: dict[str, Any], *, language: str) -> str:
         title = "API Scope–Endpoint Reference"
         intro = (
             "This page is generated from `openspec/openapi-v1.yaml`. "
-            "Each endpoint's base permission comes from `x-astrbot-scope`; "
-            "sensitive operations also list the sub-scope that must be granted explicitly."
+            "Each endpoint's functional area comes from `x-astrbot-scope`; "
+            "sensitive operations also list the matching sensitive sub-scope. "
+            "API keys are no longer restricted by scope, so this reference only "
+            "describes what each endpoint does."
         )
         method_header = "Method"
         endpoint_header = "Endpoint"

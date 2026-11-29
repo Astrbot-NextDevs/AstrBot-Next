@@ -335,62 +335,13 @@
                                         {{ tm('apiKey.permanentWarning') }}
                                     </v-alert>
 
-                                    <div class="text-caption text-medium-emphasis mb-1">{{ tm('apiKey.scopes') }}</div>
-                                    <div class="api-key-scope-list mb-3">
-                                        <div
-                                            v-for="scope in availableScopes"
-                                            :key="scope.value"
-                                            class="api-key-scope-item"
-                                        >
-                                            <v-checkbox
-                                                v-model="newApiKeyScopes"
-                                                :value="scope.value"
-                                                density="compact"
-                                                hide-details
-                                                color="primary"
-                                            >
-                                                <template #label>
-                                                    <div class="api-key-scope-label">
-                                                        <code>{{ scope.label }}</code>
-                                                        <span>{{ tm(scope.descriptionKey) }}</span>
-                                                    </div>
-                                                </template>
-                                            </v-checkbox>
-                                            <div
-                                                v-if="scope.children?.length && newApiKeyScopes.includes(scope.value)"
-                                                class="api-key-subscope-list"
-                                            >
-                                                <div class="api-key-subscope-heading">
-                                                    {{ tm('apiKey.sensitiveSubscope') }}
-                                                </div>
-                                                <v-checkbox
-                                                    v-for="child in scope.children"
-                                                    :key="child.value"
-                                                    v-model="newApiKeyScopes"
-                                                    :value="child.value"
-                                                    density="compact"
-                                                    hide-details
-                                                    color="warning"
-                                                >
-                                                    <template #label>
-                                                        <div class="api-key-scope-label">
-                                                            <code>{{ child.label }}</code>
-                                                            <span>{{ tm(child.descriptionKey) }}</span>
-                                                        </div>
-                                                    </template>
-                                                </v-checkbox>
-                                            </div>
-                                        </div>
-                                    </div>
-
                                     <v-alert
-                                        v-if="newApiKeyScopes.includes('chat:admin')"
-                                        type="warning"
+                                        type="info"
                                         variant="tonal"
                                         density="compact"
                                         class="mb-3"
                                     >
-                                        {{ tm('apiKey.chatAdminWarning') }}
+                                        {{ tm('apiKey.fullAccessHint') }}
                                     </v-alert>
 
                                     <v-alert v-if="createdApiKeyPlaintext" type="warning" variant="tonal" class="mb-4">
@@ -408,7 +359,7 @@
                                             <thead>
                                                 <tr>
                                                     <th>{{ tm('apiKey.table.name') }}</th>
-                                                    <th>{{ tm('apiKey.table.scopes') }}</th>
+                                                    <th>{{ tm('apiKey.table.access') }}</th>
                                                     <th>{{ tm('apiKey.table.status') }}</th>
                                                     <th>{{ tm('apiKey.table.lastUsed') }}</th>
                                                     <th>{{ tm('apiKey.table.createdAt') }}</th>
@@ -423,7 +374,7 @@
                                                             <code>{{ item.key_prefix }}</code>
                                                         </div>
                                                     </td>
-                                                    <td>{{ (item.scopes || []).join(', ') }}</td>
+                                                    <td>{{ tm('apiKey.fullAccess') }}</td>
                                                     <td>
                                                         <v-chip
                                                             size="small"
@@ -530,6 +481,7 @@ import { copyToClipboard } from '@/utils/clipboard';
 import { useI18n, useModuleI18n } from '@/i18n/composables';
 import { useTheme } from 'vuetify';
 import { PurpleTheme } from '@/theme/LightTheme';
+import { applyCustomAccent } from '@/theme/customAccent';
 import { useCustomizerStore } from '@/stores/customizer';
 import { useToastStore } from '@/stores/toast';
 import { askForConfirmation, useConfirmDialog } from '@/utils/confirmDialog';
@@ -557,16 +509,7 @@ const resolveThemes = () => {
 };
 
 const applyThemeColors = (primary, secondary) => {
-    const themes = resolveThemes();
-    if (!themes) return;
-    ['PurpleTheme', 'PurpleThemeDark'].forEach((name) => {
-        const themeDef = themes[name];
-        if (!themeDef?.colors) return;
-        if (primary) themeDef.colors.primary = primary;
-        if (secondary) themeDef.colors.secondary = secondary;
-        if (primary && themeDef.colors.darkprimary) themeDef.colors.darkprimary = primary;
-        if (secondary && themeDef.colors.darksecondary) themeDef.colors.darksecondary = secondary;
-    });
+    applyCustomAccent(resolveThemes(), primary, secondary);
 };
 
 applyThemeColors(primaryColor.value, secondaryColor.value);
@@ -589,7 +532,6 @@ const apiKeys = ref([]);
 const apiKeyCreating = ref(false);
 const newApiKeyName = ref('');
 const newApiKeyExpiresInDays = ref(30);
-const newApiKeyScopes = ref(['bot', 'provider', 'im', 'chat', 'file']);
 const createdApiKeyPlaintext = ref('');
 const systemConfigData = ref({});
 const systemConfigMetadata = ref({});
@@ -617,46 +559,6 @@ const apiKeyExpiryOptions = computed(() => [
     { title: tm('apiKey.expiryOptions.day30'), value: 30 },
     { title: tm('apiKey.expiryOptions.day90'), value: 90 },
     { title: tm('apiKey.expiryOptions.permanent'), value: 'permanent' }
-]);
-
-const availableScopes = [
-    { value: 'bot', label: 'bot', descriptionKey: 'apiKey.scopeDescriptions.bot' },
-    { value: 'provider', label: 'provider', descriptionKey: 'apiKey.scopeDescriptions.provider' },
-    { value: 'persona', label: 'persona', descriptionKey: 'apiKey.scopeDescriptions.persona' },
-    { value: 'im', label: 'im', descriptionKey: 'apiKey.scopeDescriptions.im' },
-    {
-        value: 'config',
-        label: 'config',
-        descriptionKey: 'apiKey.scopeDescriptions.config',
-        children: [
-            {
-                value: 'config:edit_admin',
-                label: 'edit_admin',
-                descriptionKey: 'apiKey.scopeDescriptions.editAdmin'
-            }
-        ]
-    },
-    {
-        value: 'chat',
-        label: 'chat',
-        descriptionKey: 'apiKey.scopeDescriptions.chat',
-        children: [
-            {
-                value: 'chat:admin',
-                label: 'admin',
-                descriptionKey: 'apiKey.scopeDescriptions.chatAdmin'
-            }
-        ]
-    },
-    { value: 'data', label: 'data', descriptionKey: 'apiKey.scopeDescriptions.data' },
-    { value: 'file', label: 'file', descriptionKey: 'apiKey.scopeDescriptions.file' },
-    { value: 'plugin', label: 'plugin', descriptionKey: 'apiKey.scopeDescriptions.plugin' },
-    { value: 'mcp', label: 'mcp', descriptionKey: 'apiKey.scopeDescriptions.mcp' },
-    { value: 'skill', label: 'skill', descriptionKey: 'apiKey.scopeDescriptions.skill' }
-];
-const apiKeyScopeOrder = availableScopes.flatMap((scope) => [
-    scope.value,
-    ...(scope.children || []).map((child) => child.value)
 ]);
 
 const settingsNavItems = computed(() => [
@@ -710,10 +612,6 @@ const resourceItems = computed(() => [
         action: () => openExternalLink('https://github.com/AstrBotDevs/AstrBot')
     }
 ]);
-
-const configIncludedScopes = ['bot', 'provider'];
-const sensitiveApiKeyScopes = ['config:edit_admin', 'chat:admin'];
-const previousApiKeyScopes = ref([...newApiKeyScopes.value]);
 
 const systemConfigHasChanges = computed(() => (
     JSON.stringify(systemConfigData.value || {}) !== systemConfigLastSavedSnapshot.value
@@ -783,7 +681,32 @@ const systemConfigGroups = computed(() => {
             'dashboard.auth_rate_limit.enable',
             'dashboard.auth_rate_limit.average_interval',
             'dashboard.auth_rate_limit.max_burst',
-            'dashboard.totp.enable'
+            'dashboard.totp.enable',
+            'dashboard.oauth.enable',
+            'dashboard.oauth.allow_any_account',
+            'dashboard.oauth.providers.github.enable',
+            'dashboard.oauth.providers.github.client_id',
+            'dashboard.oauth.providers.github.client_secret',
+            'dashboard.oauth.providers.github.allowed_users',
+            'dashboard.oauth.providers.github.allowed_emails',
+            'dashboard.oauth.providers.google.enable',
+            'dashboard.oauth.providers.google.client_id',
+            'dashboard.oauth.providers.google.client_secret',
+            'dashboard.oauth.providers.google.allowed_users',
+            'dashboard.oauth.providers.google.allowed_emails',
+            'dashboard.oauth.providers.discord.enable',
+            'dashboard.oauth.providers.discord.client_id',
+            'dashboard.oauth.providers.discord.client_secret',
+            'dashboard.oauth.providers.discord.allowed_users',
+            'dashboard.oauth.providers.discord.allowed_emails',
+            'dashboard.oauth.providers.oidc.enable',
+            'dashboard.oauth.providers.oidc.client_id',
+            'dashboard.oauth.providers.oidc.client_secret',
+            'dashboard.oauth.providers.oidc.authorize_url',
+            'dashboard.oauth.providers.oidc.token_url',
+            'dashboard.oauth.providers.oidc.profile_url',
+            'dashboard.oauth.providers.oidc.allowed_users',
+            'dashboard.oauth.providers.oidc.allowed_emails'
         ]),
         createGroup('logs', [
             'log_level',
@@ -810,45 +733,6 @@ const networkSystemConfigGroups = computed(() => systemConfigGroups.value.filter
 const securitySystemConfigGroups = computed(() => systemConfigGroups.value.filter((group) => (
     group.key === 'webuiSecurity'
 )));
-
-watch(
-    newApiKeyScopes,
-    (scopes) => {
-        let nextScopes = scopes;
-        const selectedScopes = new Set(scopes);
-        if (selectedScopes.has('config')) {
-            const previousScopes = new Set(previousApiKeyScopes.value);
-            const includedScopeRemoved = configIncludedScopes.some(
-                (scope) => previousScopes.has(scope) && !selectedScopes.has(scope)
-            );
-
-            if (includedScopeRemoved) {
-                selectedScopes.delete('config');
-            } else {
-                for (const scope of configIncludedScopes) {
-                    selectedScopes.add(scope);
-                }
-            }
-        }
-        for (const scopeOption of availableScopes) {
-            if (!selectedScopes.has(scopeOption.value)) {
-                for (const child of scopeOption.children || []) {
-                    selectedScopes.delete(child.value);
-                }
-            }
-        }
-
-        nextScopes = apiKeyScopeOrder.filter((scope) => selectedScopes.has(scope));
-        if (
-            nextScopes.length !== scopes.length
-            || nextScopes.some((scope, index) => scope !== scopes[index])
-        ) {
-            newApiKeyScopes.value = nextScopes;
-        }
-        previousApiKeyScopes.value = [...nextScopes];
-    },
-    { deep: true, immediate: true }
-);
 
 const showToast = (message, color = 'success') => {
     toastStore.add({
@@ -1041,36 +925,17 @@ const copyCreatedApiKey = async () => {
 };
 
 const createApiKey = async () => {
-    const selectedScopeSet = new Set(newApiKeyScopes.value);
-    if (selectedScopeSet.has('config')) {
-        for (const scope of configIncludedScopes) {
-            selectedScopeSet.add(scope);
-        }
-    }
-    const selectedScopes = apiKeyScopeOrder.filter((scope) => selectedScopeSet.has(scope));
-
-    if (selectedScopes.length === 0) {
-        showToast(tm('apiKey.messages.scopeRequired'), 'warning');
+    if (!newApiKeyName.value) {
+        showToast(tm('apiKey.messages.nameRequired'), 'warning');
         return;
     }
-    const selectedSensitiveScopes = selectedScopes.filter((scope) => (
-        sensitiveApiKeyScopes.includes(scope)
-    ));
-    const confirmationMessage = selectedSensitiveScopes.length > 0
-        ? tm('apiKey.sensitiveCreateConfirm', {
-            scopes: selectedSensitiveScopes.join(', ')
-        })
-        : tm('apiKey.createConfirm', {
-            scopes: selectedScopes.join(', ')
-        });
-    if (!(await askForConfirmation(confirmationMessage, confirmDialog))) {
+    if (!(await askForConfirmation(tm('apiKey.createConfirm'), confirmDialog))) {
         return;
     }
     apiKeyCreating.value = true;
     try {
         const payload = {
-            name: newApiKeyName.value,
-            scopes: selectedScopes
+            name: newApiKeyName.value
         };
         if (newApiKeyExpiresInDays.value !== 'permanent') {
             payload.expires_in_days = Number(newApiKeyExpiresInDays.value);
@@ -1522,60 +1387,6 @@ onUnmounted(() => {
     min-height: 36px;
     padding: 0 14px;
     font-size: 0.84rem;
-}
-
-.api-key-scope-list {
-    overflow: hidden;
-    border: 1px solid var(--settings-border);
-    border-radius: var(--astrbot-radius-card);
-}
-
-.api-key-scope-item {
-    padding: 8px 14px;
-    border-bottom: 1px solid var(--settings-divider);
-}
-
-.api-key-scope-item:last-child {
-    border-bottom: 0;
-}
-
-.api-key-scope-item :deep(.v-selection-control) {
-    align-items: flex-start;
-}
-
-.api-key-scope-label {
-    display: grid;
-    gap: 2px;
-    padding: 3px 0;
-}
-
-.api-key-scope-label code {
-    width: fit-content;
-    color: rgb(var(--v-theme-on-surface));
-    font-weight: 650;
-}
-
-.api-key-scope-label span {
-    color: rgba(var(--v-theme-on-surface), 0.64);
-    font-size: 0.78rem;
-    line-height: 1.35;
-}
-
-.api-key-subscope-list {
-    margin: 4px 0 4px 34px;
-    padding: 10px 12px;
-    border-left: 3px solid rgb(var(--v-theme-warning));
-    border-radius: 0 8px 8px 0;
-    background: rgba(var(--v-theme-warning), 0.07);
-}
-
-.api-key-subscope-heading {
-    margin-bottom: 2px;
-    color: rgb(var(--v-theme-warning));
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
 }
 
 .api-key-plain {

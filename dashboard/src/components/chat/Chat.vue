@@ -31,7 +31,7 @@
         >
           <div
             v-if="!isSidebarCollapsed"
-            class="chat-sidebar-brand-title Outfit"
+            class="chat-sidebar-brand-title Roboto"
           >
             <ChatUILogo v-if="!pairedNavigation" class="chat-sidebar-brand-logo" />
             <span class="chat-sidebar-brand-copy">
@@ -2916,7 +2916,7 @@ async function stopCurrentSession() {
 }
 
 .welcome-title {
-  font-family: "Outfit", "Noto Sans", sans-serif;
+  font-family: var(--astrbot-font-family);
   font-size: 28px;
   font-weight: 800;
 }

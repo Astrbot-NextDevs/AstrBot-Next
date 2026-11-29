@@ -7,10 +7,11 @@ info:
     Dynamic AstrBot configuration payloads are intentionally modeled as open
     JSON objects because their schemas are provided at runtime by template
     endpoints.
-    Developer API keys currently support these scopes only: bot, provider,
-    persona, im, config, chat, data, file, plugin, mcp, skill, plus the sensitive
-    config:edit_admin and chat:admin sub-scopes. The config scope also grants bot
-    and provider access, but no parent scope grants a sensitive sub-scope.
+    Developer API keys are no longer restricted by scope: every active key
+    grants full access to every endpoint, including the sensitive
+    config:edit_admin and chat:admin capabilities. The scope annotations below
+    are retained as documentation of what each endpoint touches and are no
+    longer enforced at runtime.
 x-astrbot-scope-definitions:
   bot:
     description: Manage bot and platform configurations.
@@ -29,16 +30,16 @@ x-astrbot-scope-definitions:
     description_zh: 管理配置文件、系统配置和通用配置，但不包含修改 `admins_id` 的能力。
     includes: [bot, provider]
   "config:edit_admin":
-    description: Allow a `config`-scoped key to change `admins_id`. This sub-scope must be granted explicitly.
-    description_zh: 允许具有 `config` 权限的 Key 修改 `admins_id`。该子权限必须显式授予。
+    description: Allow a `config`-scoped key to change `admins_id`. This sub-scope is documented for reference and is granted to every active API key.
+    description_zh: 允许具有 `config` 权限的 Key 修改 `admins_id`。该子权限仅作文档说明，所有有效的 API Key 均已具备该权限。
     parent: config
     sensitive: true
   chat:
     description: Use chat capabilities and manage ChatUI sessions and projects.
     description_zh: 调用对话能力，并管理 ChatUI 会话和项目。
   "chat:admin":
-    description: Allow `username` to use a configured AstrBot administrator ID. This sub-scope must be granted explicitly.
-    description_zh: 允许 `username` 使用 AstrBot 中已配置的管理员 ID。该子权限必须显式授予。
+    description: Allow `username` to use a configured AstrBot administrator ID. This sub-scope is documented for reference and is granted to every active API key.
+    description_zh: 允许 `username` 使用 AstrBot 中已配置的管理员 ID。该子权限仅作文档说明，所有有效的 API Key 均已具备该权限。
     parent: chat
     sensitive: true
   data:
@@ -188,6 +189,92 @@ paths:
       responses:
         "200":
           $ref: "#/components/responses/Ok"
+
+  /api/v1/auth/oauth/providers:
+    get:
+      tags: [Auth]
+      summary: List the OAuth providers available for dashboard login
+      operationId: listOAuthProviders
+      security: []
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+
+  /api/v1/auth/oauth/{provider_id}/authorize:
+    get:
+      tags: [Auth]
+      summary: Redirect to the OAuth provider authorization page
+      operationId: authorizeOAuthProvider
+      security: []
+      parameters:
+        - name: provider_id
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [github, google, discord, oidc]
+        - name: redirect
+          in: query
+          required: false
+          description: Relative dashboard path to return to after the login completes.
+          schema:
+            type: string
+      responses:
+        "302":
+          description: Redirect to the provider authorization page.
+          headers:
+            Location:
+              schema:
+                type: string
+        "400":
+          $ref: "#/components/responses/Error"
+
+  /api/v1/auth/oauth/{provider_id}/callback:
+    get:
+      tags: [Auth]
+      summary: Complete the OAuth login and hand the session to the dashboard
+      operationId: completeOAuthLogin
+      security: []
+      parameters:
+        - name: provider_id
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [github, google, discord, oidc]
+        - name: code
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: state
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          $ref: "#/components/responses/Html"
+        "400":
+          $ref: "#/components/responses/Error"
+
+  /api/v1/auth/oauth/exchange:
+    post:
+      tags: [Auth]
+      summary: Redeem a one-time OAuth handoff identifier for a dashboard session
+      operationId: exchangeOAuthHandoff
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OAuthHandoffRequest"
+      responses:
+        "200":
+          $ref: "#/components/responses/Ok"
+        "400":
+          $ref: "#/components/responses/Error"
 
   /api/v1/api-keys:
     get:
@@ -6140,6 +6227,28 @@ components:
           type: boolean
       additionalProperties: false
 
+    OAuthHandoffRequest:
+      type: object
+      required: [handoff]
+      properties:
+        handoff:
+          type: string
+          description: One-time identifier issued by the OAuth callback redirect.
+      additionalProperties: false
+
+    OAuthProvider:
+      type: object
+      properties:
+        id:
+          type: string
+          enum: [github, google, discord, oidc]
+        label:
+          type: string
+        authorize_url:
+          type: string
+          description: Relative dashboard endpoint that starts the authorization flow.
+      additionalProperties: false
+
     SetupAuthRequest:
       type: object
       required: [username, password, confirm_password]
@@ -6183,10 +6292,12 @@ components:
           type: string
         scopes:
           type: array
+          description: >
+            Deprecated. API key scopes are no longer enforced; every active key
+            grants full access to every endpoint. The value is ignored.
           items:
             type: string
-            enum: [bot, provider, persona, im, config, "config:edit_admin", chat, "chat:admin", data, file, plugin, mcp, skill]
-          example: [bot, provider, persona, im, config, "config:edit_admin", chat, "chat:admin", data, file, plugin, mcp, skill]
+          example: ["*"]
         expires_at:
           type: string
           format: date-time

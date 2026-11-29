@@ -525,6 +525,22 @@ Please do not change the `password` value arbitrarily. It is an `md5` encoded pa
 - `jwt_secret`: JWT secret key. AstrBot generates this randomly at initialization. Do not modify unless you know what you are doing.
 - `host`: Address the AstrBot WebUI listens on. Default is `0.0.0.0`.
 - `port`: Port the AstrBot WebUI listens on. Default is `6185`.
+- `auth_rate_limit`: Rate limit for the authentication endpoints. Defaults to `{"enable": false}`, which means no limit. When enabled, `average_interval` sets the minimum average interval between two authentication requests in seconds, and `max_burst` sets the number of requests allowed in a short burst.
+- `oauth`: Third-party (OAuth) sign-in configuration. Defaults to `{"enable": false}`. See below for details.
+
+#### `dashboard.oauth`
+
+Sign-in to the WebUI through a third-party identity provider. The `github`, `google`, `discord`, and `oidc` providers are built in.
+
+- `enable`: Whether to enable OAuth sign-in. Default is `false`.
+- `allow_any_account`: Whether any account of a provider without an account allowlist may sign in. Default is `false`.
+- `providers.<provider>`: The configuration of each provider.
+  - `enable`: Whether to enable this provider. Default is `false`.
+  - `client_id` / `client_secret`: The credentials created in the identity provider's console.
+  - `redirect_uri`: The callback URL. When empty, `<WebUI address>/api/v1/auth/oauth/<provider ID>/callback` is used.
+  - `scopes`: The scopes requested during authorization. When empty, the provider's defaults are used.
+  - `allowed_users` / `allowed_emails`: The accounts that may sign in. When both are empty, `allow_any_account` must be enabled for sign-in to work.
+  - `oidc` additionally supports the `authorize_url`, `token_url`, and `profile_url` endpoints.
 
 ### `platform`
 

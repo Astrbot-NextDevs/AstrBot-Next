@@ -216,7 +216,7 @@ getCurrentVersion();
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="blue-darken-1" variant="text" @click="dialog = false">
+        <v-btn color="primary" variant="text" @click="dialog = false">
           {{ t('core.common.close') }}
         </v-btn>
       </v-card-actions>

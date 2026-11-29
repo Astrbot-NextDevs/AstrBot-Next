@@ -19,7 +19,7 @@ export const useAuthStore = defineStore("auth", {
   state: () => ({
     // @ts-ignore
     username: '',
-    returnUrl: null,
+    returnUrl: null as string | null,
   }),
   actions: {
     async finishAuthenticatedSession(data: any): Promise<void> {

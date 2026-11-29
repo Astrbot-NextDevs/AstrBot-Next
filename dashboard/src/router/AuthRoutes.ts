@@ -14,6 +14,11 @@ const AuthRoutes = {
       name: 'Setup',
       path: '/auth/setup',
       component: () => import('@/views/authentication/auth/SetupPage.vue')
+    },
+    {
+      name: 'OAuthCallback',
+      path: '/auth/oauth/callback',
+      component: () => import('@/views/authentication/auth/OAuthCallbackPage.vue')
     }
   ]
 };

@@ -115,9 +115,10 @@ async def authenticated_header(
 
 
 @pytest.mark.asyncio
-async def test_api_key_scope_and_revoke(
+async def test_api_key_grants_full_access_and_revoke(
     app: FastAPIAppAdapter, authenticated_header: dict
 ):
+    """Every active API key reaches every endpoint; revoking it revokes that access."""
     test_client = app.test_client()
 
     raw_key, key_id = await _create_api_key(
@@ -136,30 +137,36 @@ async def test_api_key_scope_and_revoke(
     assert open_bot_data["status"] == "ok"
     assert isinstance(open_bot_data["data"]["bot_ids"], list)
 
-    denied_chat_sessions_res = await test_client.get(
-        "/api/v1/chat/sessions?page=1&page_size=10",
+    chat_sessions_res = await test_client.get(
+        "/api/v1/chat/sessions?page=1&page_size=10&username=api-key-user",
         headers={"X-API-Key": raw_key},
     )
-    assert denied_chat_sessions_res.status_code == 403
+    assert chat_sessions_res.status_code == 200
+    chat_sessions_data = await chat_sessions_res.get_json()
+    assert chat_sessions_data["status"] == "ok"
 
-    denied_chat_configs_res = await test_client.get(
+    chat_configs_res = await test_client.get(
         "/api/v1/configs",
         headers={"X-API-Key": raw_key},
     )
-    assert denied_chat_configs_res.status_code == 403
+    assert chat_configs_res.status_code == 200
+    chat_configs_data = await chat_configs_res.get_json()
+    assert chat_configs_data["status"] == "ok"
 
-    denied_res = await test_client.post(
+    upload_res = await test_client.post(
         "/api/v1/file",
         files={
             "file": FileStorage(
-                stream=io.BytesIO(b"scope denied"),
-                filename="denied.txt",
+                stream=io.BytesIO(b"full access"),
+                filename="full-access.txt",
                 content_type="text/plain",
             ),
         },
         headers={"X-API-Key": raw_key},
     )
-    assert denied_res.status_code == 403
+    assert upload_res.status_code == 200
+    upload_data = await upload_res.get_json()
+    assert upload_data["status"] == "ok"
 
     revoke_res = await test_client.post(
         "/api/apikey/revoke",
@@ -208,6 +215,7 @@ async def test_open_chat_send_auto_session_id_and_username(
     app: FastAPIAppAdapter,
     authenticated_header: dict,
     core_lifecycle_td: AstrBotCoreLifecycle,
+    monkeypatch: pytest.MonkeyPatch,
 ):
     test_client = app.test_client()
 
@@ -227,24 +235,22 @@ async def test_open_chat_send_auto_session_id_and_username(
             }
         )
 
-    monkeypatch = pytest.MonkeyPatch()
+    # The mock stays active for every request in this test, otherwise the
+    # later requests reach the real chat pipeline and wait for a provider.
     monkeypatch.setattr(
         open_api_routes,
         "_build_streaming_chat_response",
         fake_chat_response,
     )
-    try:
-        send_res = await test_client.post(
-            "/api/v1/chat",
-            json={
-                "message": "hello",
-                "username": "alice_auto_session",
-                "enable_streaming": False,
-            },
-            headers={"X-API-Key": raw_key},
-        )
-    finally:
-        monkeypatch.undo()
+    send_res = await test_client.post(
+        "/api/v1/chat",
+        json={
+            "message": "hello",
+            "username": "alice_auto_session",
+            "enable_streaming": False,
+        },
+        headers={"X-API-Key": raw_key},
+    )
 
     assert send_res.status_code == 200
     send_data = await send_res.get_json()
@@ -253,7 +259,7 @@ async def test_open_chat_send_auto_session_id_and_username(
     assert isinstance(created_session_id, str)
     uuid.UUID(created_session_id)
     assert send_data["data"]["creator"] == "alice_auto_session"
-    assert send_data["data"]["allow_admin_role"] is False
+    assert send_data["data"]["allow_admin_role"] is True
     created_session = await core_lifecycle_td.db.get_platform_session_by_id(
         created_session_id
     )
@@ -303,20 +309,19 @@ async def test_open_chat_send_auto_session_id_and_username(
         headers={"X-API-Key": raw_key},
     )
     reserved_admin_data = await reserved_admin_res.get_json()
-    assert reserved_admin_data["status"] == "error"
-    assert reserved_admin_data["message"] == (
-        "username is reserved for an AstrBot administrator"
-    )
+    assert reserved_admin_data["status"] == "ok"
+    assert reserved_admin_data["data"]["creator"] == admin_username
+    assert reserved_admin_data["data"]["allow_admin_role"] is True
 
 
 @pytest.mark.asyncio
-async def test_chat_admin_subscope_allows_configured_admin_username(
+async def test_api_key_may_use_configured_admin_username(
     app: FastAPIAppAdapter,
     authenticated_header: dict,
     core_lifecycle_td: AstrBotCoreLifecycle,
     monkeypatch: pytest.MonkeyPatch,
 ):
-    """A chat-admin key may use an administrator ID from configuration."""
+    """An API key may use an administrator ID from configuration."""
     test_client = app.test_client()
     raw_key, _ = await _create_api_key(
         app,
@@ -835,10 +840,11 @@ async def test_open_send_message_error_paths(
 
 
 @pytest.mark.asyncio
-async def test_open_api_key_scope_normalization(
+async def test_open_api_key_scopes_are_not_restricted(
     app: FastAPIAppAdapter,
     authenticated_header: dict,
 ):
+    """Requested scopes are accepted but every key is stored with full access."""
     test_client = app.test_client()
 
     config_res = await test_client.post(
@@ -850,7 +856,7 @@ async def test_open_api_key_scope_normalization(
 
     assert config_res.status_code == 200
     assert config_data["status"] == "ok"
-    assert set(config_data["data"]["scopes"]) == {"config", "bot", "provider"}
+    assert config_data["data"]["scopes"] == ["*"]
 
     extra_scope_res = await test_client.post(
         "/api/apikey/create",
@@ -861,7 +867,7 @@ async def test_open_api_key_scope_normalization(
 
     assert extra_scope_res.status_code == 200
     assert extra_scope_data["status"] == "ok"
-    assert set(extra_scope_data["data"]["scopes"]) == {"mcp", "skill"}
+    assert extra_scope_data["data"]["scopes"] == ["*"]
 
     edit_admin_res = await test_client.post(
         "/api/apikey/create",
@@ -874,12 +880,7 @@ async def test_open_api_key_scope_normalization(
     edit_admin_data = await edit_admin_res.get_json()
     assert edit_admin_res.status_code == 200
     assert edit_admin_data["status"] == "ok"
-    assert set(edit_admin_data["data"]["scopes"]) == {
-        "config",
-        "config:edit_admin",
-        "bot",
-        "provider",
-    }
+    assert edit_admin_data["data"]["scopes"] == ["*"]
 
     orphan_subscope_res = await test_client.post(
         "/api/apikey/create",
@@ -887,10 +888,9 @@ async def test_open_api_key_scope_normalization(
         headers=authenticated_header,
     )
     orphan_subscope_data = await orphan_subscope_res.get_json()
-    assert orphan_subscope_data["status"] == "error"
-    assert orphan_subscope_data["message"] == (
-        "config:edit_admin requires the config scope"
-    )
+    assert orphan_subscope_res.status_code == 200
+    assert orphan_subscope_data["status"] == "ok"
+    assert orphan_subscope_data["data"]["scopes"] == ["*"]
 
     chat_admin_res = await test_client.post(
         "/api/apikey/create",
@@ -900,27 +900,26 @@ async def test_open_api_key_scope_normalization(
     chat_admin_data = await chat_admin_res.get_json()
     assert chat_admin_res.status_code == 200
     assert chat_admin_data["status"] == "ok"
-    assert set(chat_admin_data["data"]["scopes"]) == {"chat", "chat:admin"}
+    assert chat_admin_data["data"]["scopes"] == ["*"]
 
-    orphan_chat_admin_res = await test_client.post(
+    without_scopes_res = await test_client.post(
         "/api/apikey/create",
-        json={"name": "orphan-chat-admin-key", "scopes": ["chat:admin"]},
+        json={"name": "no-scope-key"},
         headers=authenticated_header,
     )
-    orphan_chat_admin_data = await orphan_chat_admin_res.get_json()
-    assert orphan_chat_admin_data["status"] == "error"
-    assert orphan_chat_admin_data["message"] == (
-        "chat:admin requires the chat scope"
-    )
+    without_scopes_data = await without_scopes_res.get_json()
+    assert without_scopes_res.status_code == 200
+    assert without_scopes_data["status"] == "ok"
+    assert without_scopes_data["data"]["scopes"] == ["*"]
 
 
 @pytest.mark.asyncio
-async def test_config_edit_admin_subscope_controls_admin_id_changes(
+async def test_api_key_may_change_admin_ids(
     app: FastAPIAppAdapter,
     authenticated_header: dict,
     core_lifecycle_td: AstrBotCoreLifecycle,
 ):
-    """Only the config edit-admin subscope may change administrator IDs."""
+    """API key scopes are not enforced, so any active key may change admins_id."""
     test_client = app.test_client()
     config_key, _ = await _create_api_key(
         app,
@@ -943,18 +942,17 @@ async def test_config_edit_admin_subscope_controls_admin_id_changes(
     changed_config = copy.deepcopy(original_config)
     changed_config["admins_id"] = [*original_config["admins_id"], "api-admin-test"]
 
-    denied_res = await test_client.put(
-        "/api/v1/system-config",
-        json=changed_config,
-        headers={"X-API-Key": config_key},
-    )
-    denied_data = await denied_res.get_json()
-    assert denied_res.status_code == 403
-    assert denied_data["message"] == (
-        "config:edit_admin scope is required to change admins_id"
-    )
-
     try:
+        allowed_res = await test_client.put(
+            "/api/v1/system-config",
+            json=changed_config,
+            headers={"X-API-Key": config_key},
+        )
+        allowed_data = await allowed_res.get_json()
+        assert allowed_res.status_code == 200
+        assert allowed_data["status"] == "ok"
+        assert "api-admin-test" in core_lifecycle_td.astrbot_config["admins_id"]
+
         allowed_res = await test_client.put(
             "/api/v1/system-config",
             json=changed_config,
@@ -963,7 +961,6 @@ async def test_config_edit_admin_subscope_controls_admin_id_changes(
         allowed_data = await allowed_res.get_json()
         assert allowed_res.status_code == 200
         assert allowed_data["status"] == "ok"
-        assert "api-admin-test" in core_lifecycle_td.astrbot_config["admins_id"]
     finally:
         restore_res = await test_client.put(
             "/api/v1/system-config",
@@ -974,7 +971,7 @@ async def test_config_edit_admin_subscope_controls_admin_id_changes(
 
 
 @pytest.mark.asyncio
-async def test_file_scope_is_available_for_developer_api_key(
+async def test_file_upload_is_available_for_developer_api_key(
     app: FastAPIAppAdapter,
     authenticated_header: dict,
 ):
@@ -988,7 +985,7 @@ async def test_file_scope_is_available_for_developer_api_key(
 
     assert create_res.status_code == 200
     assert create_data["status"] == "ok"
-    assert set(create_data["data"]["scopes"]) == {"file"}
+    assert create_data["data"]["scopes"] == ["*"]
 
     upload_res = await test_client.post(
         "/api/v1/file",

@@ -136,7 +136,7 @@
                 <v-list-item-title>{{ pluginDisplayName(plugin) }}</v-list-item-title>
                 <v-list-item-subtitle>
                   {{ pluginDescription(plugin) || tm('pluginSetSelector.noDescription') }}
-                  <v-chip v-if="!plugin.activated" size="x-small" color="grey" class="ml-1">
+                  <v-chip v-if="!plugin.activated" size="x-small" color="on-surface-variant" class="ml-1">
                     {{ tm('pluginSetSelector.notActivated') }}
                   </v-chip>
                 </v-list-item-subtitle>
@@ -148,8 +148,8 @@
             </v-list>
 
             <div v-else class="text-center py-8">
-              <v-icon size="64" color="grey-lighten-1">mdi-puzzle-outline</v-icon>
-              <p class="text-grey mt-4">{{ tm('pluginSetSelector.noPlugins') }}</p>
+              <v-icon size="64" color="on-surface-variant">mdi-puzzle-outline</v-icon>
+              <p class="text-on-surface-variant mt-4">{{ tm('pluginSetSelector.noPlugins') }}</p>
             </div>
           </div>
         </div>

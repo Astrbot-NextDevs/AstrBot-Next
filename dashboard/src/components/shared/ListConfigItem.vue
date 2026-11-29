@@ -21,7 +21,7 @@
         <v-chip v-for="item in displayItems" :key="item" size="x-small" label color="primary">
           {{ secret && !secretVisible ? '••••••••' : (item.length > 20 ? item.slice(0, 20) + '...' : item) }}
         </v-chip>
-        <v-chip v-if="modelValue.length > maxDisplayItems" size="x-small" label color="grey-lighten-1">
+        <v-chip v-if="modelValue.length > maxDisplayItems" size="x-small" label color="on-surface-variant">
           +{{ modelValue.length - maxDisplayItems }}
         </v-chip>
       </div>
@@ -127,8 +127,8 @@
         </v-list>
         
         <div v-else class="text-center py-8">
-          <v-icon size="64" color="grey-lighten-1">mdi-format-list-bulleted</v-icon>
-          <p class="text-grey mt-4">{{ t('core.common.list.noItemsHint') }}</p>
+          <v-icon size="64" color="on-surface-variant">mdi-format-list-bulleted</v-icon>
+          <p class="text-on-surface-variant mt-4">{{ t('core.common.list.noItemsHint') }}</p>
         </div>
       </v-card-text>
 

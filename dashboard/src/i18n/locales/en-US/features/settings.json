@@ -280,26 +280,9 @@
       "permanent": "Permanent"
     },
     "permanentWarning": "Permanent API keys are high risk. Store them securely and use only when necessary.",
-    "scopes": "Scopes",
-    "sensitiveSubscope": "Sensitive sub-scope",
-    "chatAdminWarning": "chat:admin lets this API key use configured administrator IDs and perform administrator actions. Grant it only to fully trusted callers.",
-    "createConfirm": "Create an API key with the following scopes?\n\n{scopes}",
-    "sensitiveCreateConfirm": "You are about to create an API key with these high-risk scopes:\n\n{scopes}\n\nThe holder may gain administrator capabilities. Continue?",
-    "scopeDescriptions": {
-      "bot": "Read and manage bot and platform configurations.",
-      "provider": "Read and manage model providers.",
-      "persona": "Read and manage personas.",
-      "im": "Access instant messaging APIs.",
-      "config": "Read and manage system and profile configuration; includes bot and provider.",
-      "editAdmin": "Allow admins_id changes, which may grant administrator privileges.",
-      "chat": "Create sessions, send messages, and manage ChatUI projects.",
-      "chatAdmin": "Allow username to use configured administrator IDs and receive their administrator privileges.",
-      "data": "Access statistics and runtime data.",
-      "file": "Upload and access API files.",
-      "plugin": "Read and manage plugins.",
-      "mcp": "Read and manage MCP servers.",
-      "skill": "Read and manage skills."
-    },
+    "fullAccess": "Full access",
+    "fullAccessHint": "API keys are not restricted by scope. Every key grants full access to all Open API endpoints.",
+    "createConfirm": "Create an API key with full access to all Open API endpoints?",
     "create": "Create API Key",
     "revoke": "Revoke",
     "delete": "Delete",
@@ -314,15 +297,14 @@
     "table": {
       "name": "Name",
       "prefix": "Prefix",
-      "scopes": "Scopes",
       "status": "Status",
       "lastUsed": "Last Used",
       "createdAt": "Created At",
-      "actions": "Actions"
+      "actions": "Actions",
+      "access": "Access"
     },
     "messages": {
       "loadFailed": "Failed to load API keys",
-      "scopeRequired": "Please select at least one scope",
       "createSuccess": "API key created",
       "createFailed": "Failed to create API key",
       "revokeSuccess": "API key revoked",
@@ -330,7 +312,8 @@
       "deleteSuccess": "API key deleted",
       "deleteFailed": "Failed to delete API key",
       "copySuccess": "API key copied",
-      "copyFailed": "Failed to copy API key"
+      "copyFailed": "Failed to copy API key",
+      "nameRequired": "Please enter a key name"
     }
   }
 }

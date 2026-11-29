@@ -6,7 +6,7 @@ html {
 }
 
 .top-header {
-  border-bottom: 1px solid rgba(var(--v-theme-borderLight), 0.5);
+  border-bottom: 1px solid rgb(var(--v-theme-outline-variant));
 }
 .spacer {
   padding: 100px 0;
@@ -53,7 +53,10 @@ $sizes: (
   position: fixed;
   top: 25%;
   right: 10px;
-  border-radius: 50% 50% 4px;
+  border-radius: var(--md-sys-shape-corner-extra-large)
+    var(--md-sys-shape-corner-extra-large)
+    var(--md-sys-shape-corner-extra-small)
+    var(--md-sys-shape-corner-extra-small);
   .icon {
     animation: progress-circular-rotate 1.4s linear infinite;
     transform-origin: center center;
@@ -79,7 +82,7 @@ $sizes: (
 // font family
 
 body {
-  .Outfit {
+  .Roboto {
     font-family: $body-font-family !important;
   }
 }

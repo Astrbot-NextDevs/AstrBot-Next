@@ -57,7 +57,7 @@ function onSubmit() {
     ></v-text-field>
 
     <div class="mt-2">
-      <small style="color: grey">{{ t("defaultHint") }}</small>
+      <small class="default-hint">{{ t("defaultHint") }}</small>
     </div>
 
     <v-btn

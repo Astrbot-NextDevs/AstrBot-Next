@@ -5,6 +5,7 @@ import { router } from './router';
 import vuetify from './plugins/vuetify';
 import confirmPlugin from './plugins/confirmPlugin';
 import { setupI18n } from './i18n/composables';
+import { applyCustomAccent } from './theme/customAccent';
 import '@/scss/style.scss';
 
 import print from 'vue3-print-nb';
@@ -41,15 +42,11 @@ function setupThemeSync(pinia: ReturnType<typeof createPinia>) {
     const storedPrimary = localStorage.getItem('themePrimary');
     const storedSecondary = localStorage.getItem('themeSecondary');
     if (storedPrimary || storedSecondary) {
-      const themes = vuetify.theme.themes.value;
-      ['PurpleTheme', 'PurpleThemeDark'].forEach((name) => {
-        const theme = themes[name];
-        if (!theme?.colors) return;
-        if (storedPrimary) theme.colors.primary = storedPrimary;
-        if (storedSecondary) theme.colors.secondary = storedSecondary;
-        if (storedPrimary && theme.colors.darkprimary) theme.colors.darkprimary = storedPrimary;
-        if (storedSecondary && theme.colors.darksecondary) theme.colors.darksecondary = storedSecondary;
-      });
+      applyCustomAccent(
+        vuetify.theme.themes.value,
+        storedPrimary,
+        storedSecondary
+      );
     }
 
     // 4. 全局唯一 matchMedia 监听器：仅在 system 模式下响应系统切换
@@ -64,7 +61,9 @@ function setupThemeSync(pinia: ReturnType<typeof createPinia>) {
 
     // 5. Sync the desktop window's appearance with the app theme, so the native
     //    vibrancy material matches the sidebar/header in both light and dark mode.
+    //    The document theme hook lets plain CSS react to the active color scheme.
     const syncDesktopWindowTheme = () => {
+      document.documentElement.dataset.theme = customizer.uiTheme;
       const setWindowTheme = window.astrbotDesktop?.setWindowTheme;
       if (typeof setWindowTheme !== 'function') return;
       setWindowTheme(customizer.uiTheme === 'PurpleThemeDark' ? 'dark' : 'light');
