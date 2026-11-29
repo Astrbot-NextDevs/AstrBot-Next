@@ -1039,6 +1039,54 @@ async def test_astrbot_updater_prefers_hosted_core_package(
     assert calls == ["https://cdn.example/core/v99.0.0/source.zip"]
 
 
+def test_astrbot_updater_uses_the_fork_release_source(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("ASTRBOT_RELEASE_API", raising=False)
+
+    updater = AstrBotUpdater()
+
+    assert updater._release_api == (
+        "https://api.github.com/repos/Astrbot-NextDevs/AstrBot-Next/releases"
+    )
+    assert (
+        updater._repository_url == "https://github.com/Astrbot-NextDevs/AstrBot-Next"
+    )
+
+
+def test_astrbot_updater_release_api_can_be_overridden(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ASTRBOT_RELEASE_API", "https://mirror.example/releases")
+
+    assert AstrBotUpdater()._release_api == "https://mirror.example/releases"
+
+
+def test_astrbot_updater_disables_the_upstream_hosted_core_package(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("ASTRBOT_CORE_PACKAGE_BASE_URL", raising=False)
+
+    updater = AstrBotUpdater()
+
+    assert updater._core_package_base_url == ""
+    assert updater._build_core_package_url("v27.0.1-beta.1") is None
+
+
+@pytest.mark.asyncio
+async def test_check_update_returns_none_when_the_release_source_is_empty(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    updater = AstrBotUpdater()
+
+    async def fake_fetch_release_info(url: str, latest: bool = True):  # noqa: ARG001
+        return []
+
+    monkeypatch.setattr(updater, "_fetch_release_info", fake_fetch_release_info)
+
+    assert await updater.check_update() is None
+
+
 @pytest.mark.asyncio
 async def test_astrbot_updater_falls_back_when_hosted_core_package_fails(
     monkeypatch: pytest.MonkeyPatch,
@@ -1136,7 +1184,7 @@ async def test_astrbot_updater_falls_back_when_hosted_core_package_is_not_zip(
 
 
 @pytest.mark.asyncio
-async def test_download_dashboard_falls_back_when_hosted_package_is_not_zip(
+async def test_download_dashboard_falls_back_when_release_asset_is_not_zip(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
@@ -1151,10 +1199,7 @@ async def test_download_dashboard_falls_back_when_hosted_package_is_not_zip(
     ) -> None:
         calls.append(url)
         parsed = urlparse(url)
-        if (
-            parsed.scheme == "https"
-            and parsed.hostname == "astrbot-registry.soulter.top"
-        ):
+        if parsed.hostname == "github.com":
             Path(path).write_bytes(b"not a zip")
             return
         with zipfile.ZipFile(path, "w") as archive:
@@ -1171,8 +1216,9 @@ async def test_download_dashboard_falls_back_when_hosted_package_is_not_zip(
 
     assert zipfile.is_zipfile(zip_path)
     assert calls == [
+        "https://github.com/Astrbot-NextDevs/AstrBot-Next/releases/download/"
+        "v99.0.0/AstrBot-v99.0.0-dashboard.zip",
         "https://astrbot-registry.soulter.top/download/astrbot-dashboard/v99.0.0/dist.zip",
-        "https://github.com/AstrBotDevs/AstrBot/releases/download/v99.0.0/AstrBot-v99.0.0-dashboard.zip",
     ]
 
 

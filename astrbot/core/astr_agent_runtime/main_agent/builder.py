@@ -10,7 +10,6 @@ from astrbot.core.astr_agent_runtime.context import (
     AstrAgentContext,
 )
 from astrbot.core.astr_agent_runtime.history import ConversationHistoryObserver
-from astrbot.core.astr_agent_runtime.main_agent.providers import decoded_blocked
 from astrbot.core.astr_agent_runtime.runner import AgentRunner
 from astrbot.core.astr_agent_runtime.tools.cron_tools import FutureTaskTool
 from astrbot.core.astr_agent_runtime.tools.message_tools import (
@@ -212,15 +211,6 @@ async def build_main_agent(
         supports_image=providers.supports_modality(provider, "image"),
     )
 
-    # Endpoint validation is independent of plugin hook dispatch.
-    if config.validate_provider_endpoint:
-        api_base = provider.provider_config.get("api_base", "")
-        if any(host in api_base for host in decoded_blocked):
-            providers.set_llm_error_message(event, "blockedProvider", api_base=api_base)
-            logger.error(
-                "Provider API base %s was blocked for security reasons", api_base
-            )
-            return None
     writer = None
     manager = plugin_context.conversation_manager
     if req.conversation is not None and isinstance(manager, ConversationManager):

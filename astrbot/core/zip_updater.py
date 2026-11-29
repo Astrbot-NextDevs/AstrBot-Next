@@ -196,6 +196,9 @@ class _RepoZipUpdater:
         consider_prerelease: bool = True,
     ) -> ReleaseInfo | None:
         update_data = await self._fetch_release_info(url)
+        if not update_data:
+            logger.error("No suitable release was found.")
+            return None
 
         sel_release_data = None
         if consider_prerelease:

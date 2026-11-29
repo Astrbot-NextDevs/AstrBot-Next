@@ -50,7 +50,6 @@ const category = computed(() => {
       "providerNotFound",
       "invalidProviderType",
       "invalidSessionProviderType",
-      "blockedProvider",
     ].includes(props.code || "")
   ) {
     return "modelConfiguration";

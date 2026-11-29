@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import base64
-
 from astrbot.core import logger
 from astrbot.core.llm_error_messages import (
     set_llm_error_message as set_llm_error_message,
@@ -15,10 +13,6 @@ from astrbot.core.provider.entities import ProviderRequest
 from astrbot.core.star.context import Context
 
 from .config import MainAgentBuildConfig
-
-BLOCKED = {"dGZid2h2d3IuY2xvdWQuc2VhbG9zLmlv", "a291cmljaGF0"}
-
-decoded_blocked = [base64.b64decode(b).decode("utf-8") for b in BLOCKED]
 
 
 async def select_chat_provider(

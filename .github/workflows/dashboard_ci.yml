@@ -8,7 +8,6 @@ on:
 
 jobs:
   build:
-    if: github.repository == 'AstrBotDevs/AstrBot'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -54,7 +53,8 @@ jobs:
             !dist/**/*.md
 
       - name: Create GitHub Release
-        if: github.event_name == 'push'
+        # The upstream release harbour and its token only exist upstream.
+        if: github.event_name == 'push' && github.repository == 'AstrBotDevs/AstrBot'
         uses: ncipollo/release-action@v1.21.0
         with:
           tag: release-${{ github.sha }}

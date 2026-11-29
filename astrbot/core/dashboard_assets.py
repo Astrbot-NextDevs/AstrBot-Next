@@ -316,8 +316,8 @@ async def _download_package(
 
     if len(version) != 40:
         hosted_url = (
-            "https://astrbot-registry.soulter.top/download/"
-            f"astrbot-dashboard/{version}/dist.zip"
+            "https://github.com/Astrbot-NextDevs/AstrBot-Next/releases/download/"
+            f"{version}/AstrBot-{version}-dashboard.zip"
         )
         logger.info("Downloading AstrBot WebUI from %s", hosted_url)
         try:
@@ -332,12 +332,12 @@ async def _download_package(
                 raise RuntimeError("Downloaded Dashboard package is not a valid ZIP")
         except Exception as exc:
             logger.warning(
-                "Hosted Dashboard package failed: %s. Falling back to GitHub.",
+                "Dashboard package failed: %s. Falling back to the release registry.",
                 exc,
             )
             fallback_url = (
-                "https://github.com/AstrBotDevs/AstrBot/releases/download/"
-                f"{version}/AstrBot-{version}-dashboard.zip"
+                "https://astrbot-registry.soulter.top/download/"
+                f"astrbot-dashboard/{version}/dist.zip"
             )
             if proxy:
                 fallback_url = f"{proxy.rstrip('/')}/{fallback_url}"

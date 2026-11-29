@@ -108,7 +108,9 @@ def main() -> int:
     print("\n== 2. Material Design 3 assets ==")
     status, _, raw = request(base, "/")
     html = raw.decode("utf-8", "replace")
-    failures += not report("login page is served", status == 200 and "<div id=\"app\">" in html)
+    failures += not report(
+        "login page is served", status == 200 and '<div id="app">' in html
+    )
     failures += not report("Roboto is loaded", "Roboto" in html)
 
     css_href = ""
@@ -155,7 +157,11 @@ def main() -> int:
 
     print("\n== 3. Unrestricted Open API access ==")
     status, _, raw = request(
-        base, "/api/v1/api-keys", method="POST", body={"name": "smoke-test"}, token=token
+        base,
+        "/api/v1/api-keys",
+        method="POST",
+        body={"name": "smoke-test"},
+        token=token,
     )
     key_payload = json_body(raw).get("data", {})
     raw_key = key_payload.get("api_key")
@@ -249,7 +255,9 @@ def main() -> int:
         f"HTTP {status}",
     )
 
-    print(f"\n{'ALL CHECKS PASSED' if failures == 0 else f'{failures} CHECK(S) FAILED'}")
+    print(
+        f"\n{'ALL CHECKS PASSED' if failures == 0 else f'{failures} CHECK(S) FAILED'}"
+    )
     return 1 if failures else 0
 
 

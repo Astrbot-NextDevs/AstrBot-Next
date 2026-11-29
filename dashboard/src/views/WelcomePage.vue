@@ -177,7 +177,7 @@ const metrics = computed(() => [
   };
 }));
 const resources = [
-  { key: 'github', icon: 'mdi-github', href: 'https://github.com/AstrBotDevs/AstrBot/' },
+  { key: 'github', icon: 'mdi-github', href: 'https://github.com/Astrbot-NextDevs/AstrBot-Next/' },
   { key: 'docs', icon: 'mdi-file-document-outline', href: 'https://docs.astrbot.app' },
   { key: 'afdian', icon: 'mdi-heart-outline', href: 'https://afdian.com/a/astrbot_team' },
 ];
