@@ -25,6 +25,7 @@
       "openai": "OpenAI API と互換性のあるすべてのモデルプロバイダーにも対応しています。",
       "kimi_code": "Kimi Code の会話モデルを設定します。",
       "vllm_rerank": "Jina AI、Cohere、PPIO などのプロバイダーにも対応しています。",
+      "kourichat": "Kouri Ai は低コストで高性能な大規模言語モデル配信に特化したプラットフォームです。使用しているすべてのチャネルは公式のものです。",
       "default": ""
     },
     "decisionHints": {

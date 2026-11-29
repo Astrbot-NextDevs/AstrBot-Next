@@ -164,7 +164,7 @@ const groups = computed(() => {
     'OpenAI Compatible', 'OpenAI Responses', 'Google Gemini', 'Anthropic',
     'DeepSeek', 'DeepSeek Responses', 'Moonshot', 'Kimi Coding Plan',
     'MiniMax', 'MiniMax Token Plan', 'Zhipu', 'Xiaomi', 'Xiaomi Token Plan',
-    'xAI', 'LongCat'
+    'xAI', 'LongCat', 'KouriChat', 'KouriChat Responses'
   ]
   const labels = {
     'Google Gemini': 'Gemini Compatible',

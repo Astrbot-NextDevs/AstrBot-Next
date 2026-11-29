@@ -64,6 +64,24 @@ def test_responses_provider_templates_are_independent_and_stateless():
     assert "xai_native_search" not in templates["xAI"]
 
 
+def test_kourichat_provider_templates_target_the_kouri_ai_endpoints():
+    templates = CONFIG_METADATA_2["provider_group"]["metadata"]["provider"][
+        "config_template"
+    ]
+
+    chat = templates["KouriChat"]
+    assert chat["provider"] == "kourichat"
+    assert chat["type"] == "openai_chat_completion"
+    assert chat["provider_type"] == "chat_completion"
+    assert chat["api_base"] == "https://api.kourichat.com/v1"
+
+    responses = templates["KouriChat Responses"]
+    assert responses["provider"] == "kourichat"
+    assert responses["type"] == "openai_responses"
+    assert responses["provider_type"] == "chat_completion"
+    assert responses["api_base"] == "https://api.kourichat.com/v1"
+
+
 def test_convert_chat_history_preserves_response_items_and_function_calls():
     provider = _make_provider()
     reasoning_item = {

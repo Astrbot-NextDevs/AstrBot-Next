@@ -73,6 +73,9 @@
                     :sponsor="selectedSponsor"
                     :tm="tm"
                   />
+                  <p v-if="providerDescription" class="provider-config-description">
+                    {{ providerDescription }}
+                  </p>
                 </div>
 
                 <div class="provider-config-actions">
@@ -337,6 +340,7 @@ import ProviderSourceSubtitle from '@/components/provider/ProviderSourceSubtitle
 import ProviderSourcesPanel from '@/components/provider/ProviderSourcesPanel.vue'
 import { useProviderModelConfigDialog } from '@/composables/useProviderModelConfigDialog'
 import { useProviderSources } from '@/composables/useProviderSources'
+import { getProviderDescription } from '@/utils/providerUtils'
 
 const props = defineProps({
   embedded: { type: Boolean, default: false },
@@ -405,6 +409,11 @@ const {
   defaultTab: props.defaultTab,
   tm,
   showMessage
+})
+
+const providerDescription = computed(() => {
+  if (!selectedProviderSource.value) return ''
+  return getProviderDescription(selectedProviderSource.value, tm)
 })
 
 const decisionHintKeys = {
@@ -912,6 +921,14 @@ async function testSingleProvider(provider) {
   margin-top: 6px;
   color: rgba(var(--v-theme-on-surface), 0.62);
   font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.provider-config-description {
+  margin-top: 6px;
+  color: rgba(var(--v-theme-on-surface), 0.72);
+  font-size: 12px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }

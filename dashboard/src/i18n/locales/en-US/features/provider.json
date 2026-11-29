@@ -25,6 +25,7 @@
       "openai": "Supports all OpenAI API-style providers.",
       "kimi_code": "Dedicated Kimi CodingPlan / Kimi Code integration using a custom Anthropic API adapter.",
       "vllm_rerank": "Also supports Jina AI, Cohere, PPIO and other providers.",
+      "kourichat": "Kouri Ai is a platform focused on low-cost, high-performance large model distribution. Every channel it uses comes from official sources.",
       "default": ""
     },
     "decisionHints": {

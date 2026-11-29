@@ -157,6 +157,7 @@ Conecta AstrBot a tu plataforma de chat favorita.
 | [CompShare](https://www.compshare.cn/?ytag=GPU_YY-gh_astrbot&referral_code=FV7DcGowN4hB5UuXKgpE74) | Servicios LLM |
 | [302.AI](https://share.302.ai/rr1M3l) | Servicios LLM |
 | [TokenPony](https://www.tokenpony.cn/3YPyf) | Servicios LLM |
+| [KouriChat](https://api.kourichat.com/) | Servicios LLM (API Gateway, soporta todos los modelos) |
 | [SiliconFlow](https://docs.siliconflow.cn/cn/usercases/use-siliconcloud-in-astrbot) | Servicios LLM |
 | [PPIO Cloud](https://ppio.com/user/register?invited_by=AIOONE) | Servicios LLM |
 | ModelScope | Servicios LLM |
