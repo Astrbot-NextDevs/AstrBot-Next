@@ -141,7 +141,7 @@ outline: deep
 
 调用对话能力，并管理 ChatUI 会话和项目。
 
-- **敏感子权限 `chat:admin`:** 允许 `username` 使用 AstrBot 中已配置的管理员 ID。该子权限仅作文档说明，所有有效的 API Key 均已具备该权限。
+- **敏感子权限 `chat:admin`:** 允许 `username` 使用 AstrBot-Next 中已配置的管理员 ID。该子权限仅作文档说明，所有有效的 API Key 均已具备该权限。
 
 | 方法 | 接口 | 条件性敏感子权限 |
 | --- | --- | --- |
