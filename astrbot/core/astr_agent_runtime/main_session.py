@@ -51,7 +51,6 @@ class MainAgentSession(NativeAgentSession):
             if turn.input.streaming is not None
             else config.streaming_response,
             call_request_hook=True,
-            validate_provider_endpoint=True,
         )
 
     async def _prepare_turn(

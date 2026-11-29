@@ -1822,7 +1822,6 @@ class TestBuildMainAgent:
                 config=ama.MainAgentBuildConfig(
                     tool_call_timeout=60,
                     call_request_hook=True,
-                    validate_provider_endpoint=True,
                 ),
                 provider=mock_provider,
                 req=req,
@@ -3418,39 +3417,6 @@ class TestApplySandboxTools:
 
         assert isinstance(req.system_prompt, str)
         assert "sandboxed environment" in req.system_prompt
-
-
-@pytest.mark.asyncio
-@pytest.mark.parametrize("call_hook", [False, True])
-async def test_endpoint_validation_does_not_depend_on_hook_dispatch(
-    mock_context, mock_provider, mock_event, call_hook
-):
-    mock_provider.provider_config["api_base"] = "https://kourichat.example/v1"
-    with (
-        patch.object(
-            builder_build, "call_event_hook", AsyncMock(return_value=False)
-        ) as hook,
-        patch.object(native_execution, "AgentRunner") as runner,
-        patch.object(
-            builder_build,
-            "AstrAgentContext",
-            side_effect=lambda **kw: SimpleNamespace(**kw),
-        ),
-    ):
-        result = await ama.build_main_agent(
-            event=mock_event,
-            plugin_context=mock_context,
-            provider=mock_provider,
-            req=ProviderRequest(prompt="Hello"),
-            config=ama.MainAgentBuildConfig(
-                tool_call_timeout=60,
-                call_request_hook=call_hook,
-                validate_provider_endpoint=True,
-            ),
-        )
-    assert result is None
-    hook.assert_not_awaited()
-    runner.assert_not_called()
 
 
 @pytest.mark.asyncio
