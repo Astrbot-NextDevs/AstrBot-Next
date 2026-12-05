@@ -31,6 +31,7 @@ import {
   type ConversationMessagesReplaceRequest,
   type ConversationPatchRequest,
   type CreateApiKeyRequest,
+  type CreateAccountRequest,
   type CronJobPatchRequest,
   type CronJobRequest,
   type DynamicConfig,
@@ -54,6 +55,7 @@ import {
   type SessionGroupRequest,
   type SessionRuleRequest,
   type UmoListRequest,
+  type ManageAccountRequest,
   type SuccessEnvelope,
   type T2iTemplateRequest,
   type TotpSetupRequest,
@@ -662,6 +664,43 @@ export const authApi = {
       openApiV1.updateAuthAccount({ body: payload }),
       () => httpClient.post<ApiEnvelope<OpenConfig>>('/api/auth/account/edit', payload),
     );
+  },
+  me() {
+    return typed<DashboardAccountInfo>(openApiV1.getAuthMe());
+  },
+};
+
+export interface DashboardAccountInfo {
+  username: string;
+  role: string;
+  scopes: string[];
+  custom_scopes: string[] | null;
+  enabled: boolean;
+  is_default: boolean;
+  last_login_at: string | null;
+  created_at: string | null;
+}
+
+export interface DashboardAccountList {
+  accounts: DashboardAccountInfo[];
+  roles: { role: string; scopes: string[] }[];
+  scopes: string[];
+}
+
+export const accountApi = {
+  list() {
+    return typed<DashboardAccountList>(openApiV1.listAccounts());
+  },
+  create(payload: CreateAccountRequest) {
+    return typed<DashboardAccountInfo>(openApiV1.createAccount({ body: payload }));
+  },
+  update(username: string, payload: ManageAccountRequest) {
+    return typed<DashboardAccountInfo>(
+      openApiV1.updateAccount({ path: { username }, body: payload }),
+    );
+  },
+  remove(username: string) {
+    return typed<OpenConfig>(openApiV1.deleteAccount({ path: { username } }));
   },
 };
 

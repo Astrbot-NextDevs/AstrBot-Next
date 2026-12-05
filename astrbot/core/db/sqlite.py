@@ -26,6 +26,7 @@ from astrbot.core.db.po import (
     ConversationEvent,
     ConversationV3,
     CronJob,
+    DashboardAccount,
     Persona,
     PersonaFolder,
     PlatformMessageHistory,
@@ -1403,6 +1404,105 @@ class SQLiteDatabase(BaseDatabase):
                     ),
                 )
                 return result.rowcount > 0
+
+    async def list_dashboard_accounts(self) -> list[DashboardAccount]:
+        """List every dashboard login account."""
+        async with self.get_db() as session:
+            session: AsyncSession
+            result = await session.execute(
+                select(DashboardAccount).order_by(desc(DashboardAccount.created_at))
+            )
+            return list(result.scalars().all())
+
+    async def get_dashboard_account(self, username: str) -> DashboardAccount | None:
+        """Get a dashboard account by username."""
+        async with self.get_db() as session:
+            session: AsyncSession
+            result = await session.execute(
+                select(DashboardAccount).where(DashboardAccount.username == username)
+            )
+            return result.scalar_one_or_none()
+
+    async def create_dashboard_account(
+        self,
+        username: str,
+        password_hash: str,
+        role: str,
+        scopes: list[str] | None = None,
+        enabled: bool = True,
+    ) -> DashboardAccount:
+        """Create a dashboard login account."""
+        async with self.get_db() as session:
+            session: AsyncSession
+            async with session.begin():
+                account = DashboardAccount(
+                    username=username,
+                    password_hash=password_hash,
+                    role=role,
+                    scopes=scopes,
+                    enabled=enabled,
+                )
+                session.add(account)
+                await session.flush()
+                await session.refresh(account)
+                return account
+
+    async def update_dashboard_account(
+        self,
+        username: str,
+        *,
+        password_hash: str | None = None,
+        role: str | None = None,
+        scopes: list[str] | None = None,
+        scopes_provided: bool = False,
+        enabled: bool | None = None,
+    ) -> DashboardAccount | None:
+        """Update a dashboard login account and return the new state."""
+        async with self.get_db() as session:
+            session: AsyncSession
+            async with session.begin():
+                values: dict = {}
+                if password_hash is not None:
+                    values["password_hash"] = password_hash
+                if role is not None:
+                    values["role"] = role
+                if scopes_provided:
+                    values["scopes"] = scopes
+                if enabled is not None:
+                    values["enabled"] = enabled
+                if not values:
+                    return await self.get_dashboard_account(username)
+                result = await session.execute(
+                    update(DashboardAccount)
+                    .where(DashboardAccount.username == username)
+                    .values(**values)
+                )
+                if T.cast(CursorResult, result).rowcount == 0:
+                    return None
+        return await self.get_dashboard_account(username)
+
+    async def delete_dashboard_account(self, username: str) -> bool:
+        """Delete a dashboard login account."""
+        async with self.get_db() as session:
+            session: AsyncSession
+            async with session.begin():
+                result = await session.execute(
+                    delete(DashboardAccount).where(
+                        DashboardAccount.username == username
+                    )
+                )
+                return result.rowcount > 0
+
+    async def touch_dashboard_account_login(self, username: str) -> None:
+        """Update last_login_at of a dashboard account."""
+        async with self.get_db() as session:
+            session: AsyncSession
+            async with session.begin():
+                await session.execute(
+                    update(DashboardAccount)
+                    .where(DashboardAccount.username == username)
+                    .values(last_login_at=datetime.now(timezone.utc))
+                )
 
     async def insert_persona(
         self,

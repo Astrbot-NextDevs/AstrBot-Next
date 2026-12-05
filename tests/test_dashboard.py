@@ -3991,3 +3991,137 @@ async def test_skill_file_browser_and_editor_security(
     binary_data = await binary_response.get_json()
     assert binary_data["status"] == "error"
     assert binary_data["message"] == "File is not valid UTF-8 text"
+
+
+@pytest.mark.asyncio
+async def test_root_account_manages_the_dashboard_accounts(
+    app: FastAPIAppAdapter,
+    core_lifecycle_td: AstrBotCoreLifecycle,
+):
+    """The default account may create, update and delete the other accounts."""
+    test_client = app.test_client()
+    current_username = core_lifecycle_td.astrbot_config["dashboard"]["username"]
+    current_password = _resolve_dashboard_password(core_lifecycle_td)
+
+    login_response = await test_client.post(
+        "/api/auth/login",
+        json={"username": current_username, "password": current_password},
+    )
+    login_data = await login_response.get_json()
+    assert login_data["status"] == "ok"
+    assert login_data["data"]["role"] == "root"
+    headers = {"Authorization": f"Bearer {login_data['data']['token']}"}
+
+    me_response = await test_client.get("/api/v1/auth/me", headers=headers)
+    me_data = await me_response.get_json()
+    assert me_data["status"] == "ok"
+    assert me_data["data"]["username"] == current_username
+    assert me_data["data"]["is_default"] is True
+
+    create_response = await test_client.post(
+        "/api/v1/accounts",
+        headers=headers,
+        json={
+            "username": "api-created-member",
+            "password": "MemberPass123",
+            "role": "member",
+        },
+    )
+    create_data = await create_response.get_json()
+    assert create_data["status"] == "ok"
+    assert create_data["data"]["role"] == "member"
+    assert create_data["data"]["scopes"] == ["chat", "data", "persona"]
+
+    list_response = await test_client.get("/api/v1/accounts", headers=headers)
+    list_data = await list_response.get_json()
+    assert list_data["status"] == "ok"
+    usernames = [item["username"] for item in list_data["data"]["accounts"]]
+    assert "api-created-member" in usernames
+    assert "account" in list_data["data"]["scopes"]
+
+    update_response = await test_client.put(
+        "/api/v1/accounts/api-created-member",
+        headers=headers,
+        json={"role": "admin", "scopes": ["chat"]},
+    )
+    update_data = await update_response.get_json()
+    assert update_data["status"] == "ok"
+    assert update_data["data"]["role"] == "admin"
+    assert update_data["data"]["scopes"] == ["chat"]
+
+    delete_response = await test_client.delete(
+        "/api/v1/accounts/api-created-member",
+        headers=headers,
+    )
+    delete_data = await delete_response.get_json()
+    assert delete_data["status"] == "ok"
+
+    list_again = await test_client.get("/api/v1/accounts", headers=headers)
+    list_again_data = await list_again.get_json()
+    assert (
+        "api-created-member"
+        not in [item["username"] for item in list_again_data["data"]["accounts"]]
+    )
+
+
+@pytest.mark.asyncio
+async def test_member_account_cannot_manage_the_accounts(
+    app: FastAPIAppAdapter,
+    core_lifecycle_td: AstrBotCoreLifecycle,
+):
+    """A member account is refused by the account management endpoints."""
+    test_client = app.test_client()
+    current_username = core_lifecycle_td.astrbot_config["dashboard"]["username"]
+    current_password = _resolve_dashboard_password(core_lifecycle_td)
+
+    login_response = await test_client.post(
+        "/api/auth/login",
+        json={"username": current_username, "password": current_password},
+    )
+    login_data = await login_response.get_json()
+    headers = {"Authorization": f"Bearer {login_data['data']['token']}"}
+
+    create_response = await test_client.post(
+        "/api/v1/accounts",
+        headers=headers,
+        json={
+            "username": "api-limited-member",
+            "password": "MemberPass123",
+            "role": "member",
+        },
+    )
+    create_data = await create_response.get_json()
+    assert create_data["status"] == "ok"
+
+    try:
+        member_login = await test_client.post(
+            "/api/auth/login",
+            json={"username": "api-limited-member", "password": "MemberPass123"},
+        )
+        member_login_data = await member_login.get_json()
+        assert member_login_data["status"] == "ok"
+        member_headers = {
+            "Authorization": f"Bearer {member_login_data['data']['token']}"
+        }
+
+        list_response = await test_client.get("/api/v1/accounts", headers=member_headers)
+        assert list_response.status_code == 403
+
+        # The member may still use the scopes its role grants.
+        chat_response = await test_client.get(
+            "/api/v1/chat/sessions",
+            headers=member_headers,
+        )
+        assert chat_response.status_code == 200
+
+        # The configuration scope belongs to the administrators only.
+        config_response = await test_client.get(
+            "/api/v1/config-profiles",
+            headers=member_headers,
+        )
+        assert config_response.status_code == 403
+    finally:
+        await test_client.delete(
+            "/api/v1/accounts/api-limited-member",
+            headers=headers,
+        )

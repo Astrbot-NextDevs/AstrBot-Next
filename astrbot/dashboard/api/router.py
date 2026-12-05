@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 from fastapi.routing import APIRoute
 
+from .accounts import router as accounts_router
 from .agent_configs import router as agent_configs_router
 from .api_keys import router as api_keys_router
 from .auth import ScopeDependency
@@ -40,6 +41,7 @@ def build_api_router() -> APIRouter:
     child_routers = (
         auth_router,
         oauth_router,
+        accounts_router,
         backups_router,
         config_profiles_router,
         api_keys_router,

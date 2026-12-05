@@ -90,6 +90,19 @@ class _FakeDbContext:
         return None
 
 
+class FakeDashboardAccount:
+    """Stand-in for a dashboard account row used by the fake database."""
+
+    def __init__(self, username: str) -> None:
+        self.username = username
+        self.password_hash = ""
+        self.role = "root"
+        self.scopes = None
+        self.enabled = True
+        self.last_login_at = None
+        self.created_at = None
+
+
 class FakeDb:
     def __init__(self) -> None:
         self.api_keys: dict[str, FakeApiKey] = {}
@@ -102,6 +115,33 @@ class FakeDb:
 
     async def touch_api_key(self, key_id: str) -> None:
         self.touched_key_ids.append(key_id)
+
+    async def get_dashboard_account(self, username: str) -> FakeDashboardAccount:
+        # The fake database grants every session the root role so that the
+        # synthetic tokens of the tests keep working.
+        return FakeDashboardAccount(username)
+
+    async def list_dashboard_accounts(self) -> list[FakeDashboardAccount]:
+        return []
+
+    async def create_dashboard_account(
+        self,
+        username: str,
+        password_hash: str,
+        role: str,
+        scopes: list[str] | None = None,
+        enabled: bool = True,
+    ) -> FakeDashboardAccount:
+        return FakeDashboardAccount(username)
+
+    async def update_dashboard_account(self, username: str, **_kwargs):
+        return FakeDashboardAccount(username)
+
+    async def delete_dashboard_account(self, username: str) -> bool:
+        return True
+
+    async def touch_dashboard_account_login(self, username: str) -> None:
+        return None
 
     async def get_attachment_by_id(self, _attachment_id: str):
         return None

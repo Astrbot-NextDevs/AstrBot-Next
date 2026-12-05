@@ -181,7 +181,13 @@ async def oauth_callback(
     except OAuthServiceError as exc:
         raise ApiError(str(exc), status_code=400) from exc
 
-    token = auth_service.generate_jwt(identity["username"], auth_source="oauth")
+    token = auth_service.generate_jwt(
+        await auth_service.resolve_oauth_account(
+            identity.get("provider_username", ""),
+            identity["username"],
+        ),
+        auth_source="oauth",
+    )
     handoff = service.create_handoff(
         {
             "token": token,

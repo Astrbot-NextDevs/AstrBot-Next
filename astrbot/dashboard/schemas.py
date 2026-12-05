@@ -72,6 +72,21 @@ class AccountUpdateRequest(OpenModel):
     new_username: str | None = None
 
 
+class AccountCreateRequest(OpenModel):
+    username: str
+    password: str
+    role: str = "member"
+    scopes: list[str] | None = None
+    enabled: bool = True
+
+
+class AccountManageUpdateRequest(OpenModel):
+    password: str | None = None
+    role: str | None = None
+    scopes: list[str] | None = None
+    enabled: bool | None = None
+
+
 class BackupUploadInitRequest(OpenModel):
     filename: str | None = None
     total_size: int | None = None

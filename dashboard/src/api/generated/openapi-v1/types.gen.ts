@@ -269,6 +269,35 @@ export type ConversationRef = {
     cid: string;
 };
 
+export type CreateAccountRequest = {
+    /**
+     * Username of the new account.
+     */
+    username: string;
+    /**
+     * Password of the new account.
+     */
+    password: string;
+    /**
+     * Role of the new account. The `root` role is reserved for the default account.
+     */
+    role?: 'member' | 'admin';
+    /**
+     * Explicit permission list of the account. When it is omitted the account follows the permissions of its role.
+     *
+     */
+    scopes?: Array<(string)>;
+    /**
+     * Whether the account may sign in.
+     */
+    enabled?: boolean;
+};
+
+/**
+ * Role of the new account. The `root` role is reserved for the default account.
+ */
+export type role = 'member' | 'admin';
+
 export type CreateApiKeyRequest = {
     name: string;
     /**
@@ -388,6 +417,31 @@ export type LoginRequest = {
     trust_device_flag?: boolean;
 };
 
+export type ManageAccountRequest = {
+    /**
+     * New password of the account.
+     */
+    password?: string;
+    /**
+     * New role of the account.
+     */
+    role?: 'member' | 'admin' | 'root';
+    /**
+     * Explicit permission list of the account. When it is omitted the account keeps following the permissions of its role.
+     *
+     */
+    scopes?: Array<(string)>;
+    /**
+     * Whether the account may sign in.
+     */
+    enabled?: boolean;
+};
+
+/**
+ * New role of the account.
+ */
+export type role2 = 'member' | 'admin' | 'root';
+
 export type McpServerConfig = {
     name: string;
     enabled?: boolean;
@@ -452,6 +506,8 @@ export type OAuthProvider = {
 };
 
 export type id = 'github' | 'google' | 'discord' | 'oidc';
+
+export type ParameterAccountUsername = string;
 
 export type ParameterAttachmentId = string;
 
@@ -888,6 +944,10 @@ export type UpdateAuthAccountResponse = (SuccessEnvelope);
 
 export type UpdateAuthAccountError = unknown;
 
+export type GetAuthMeResponse = (SuccessEnvelope);
+
+export type GetAuthMeError = unknown;
+
 export type ListOAuthProvidersResponse = (SuccessEnvelope);
 
 export type ListOAuthProvidersError = unknown;
@@ -925,6 +985,39 @@ export type ExchangeOAuthHandoffData = {
 export type ExchangeOAuthHandoffResponse = (SuccessEnvelope);
 
 export type ExchangeOAuthHandoffError = (ErrorEnvelope);
+
+export type ListAccountsResponse = (SuccessEnvelope);
+
+export type ListAccountsError = (ErrorEnvelope);
+
+export type CreateAccountData = {
+    body: CreateAccountRequest;
+};
+
+export type CreateAccountResponse = (SuccessEnvelope);
+
+export type CreateAccountError = (ErrorEnvelope);
+
+export type UpdateAccountData = {
+    body: ManageAccountRequest;
+    path: {
+        username: string;
+    };
+};
+
+export type UpdateAccountResponse = (SuccessEnvelope);
+
+export type UpdateAccountError = (ErrorEnvelope);
+
+export type DeleteAccountData = {
+    path: {
+        username: string;
+    };
+};
+
+export type DeleteAccountResponse = (SuccessEnvelope);
+
+export type DeleteAccountError = (ErrorEnvelope);
 
 export type ListApiKeysResponse = (SuccessEnvelope);
 
