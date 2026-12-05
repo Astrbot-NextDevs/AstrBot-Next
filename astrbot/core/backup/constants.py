@@ -16,6 +16,7 @@ from astrbot.core.db.po import (
     ConversationEvent,
     ConversationV3,
     CronJob,
+    DashboardAccount,
     DashboardTrustedDevice,
     InteractiveViewActionRecord,
     InteractiveViewRecord,
@@ -75,6 +76,7 @@ MAIN_DB_MODELS: dict[str, type[SQLModel]] = {
     "umo_aliases": UmoAlias,
     "umo_senders": UmoSender,
     "api_keys": ApiKey,
+    "dashboard_accounts": DashboardAccount,
 }
 
 # Device trust must be re-established after restore, never copied from a backup.

@@ -12,6 +12,7 @@ from astrbot.core.core_lifecycle import AstrBotCoreLifecycle
 from astrbot.core.db import BaseDatabase
 from astrbot.core.log import LogManager
 from astrbot.dashboard.responses import ApiError, error
+from astrbot.dashboard.services.account_service import AccountService
 from astrbot.dashboard.services.agent_config_service import AgentConfigService
 from astrbot.dashboard.services.api_key_service import ApiKeyService
 from astrbot.dashboard.services.auth_service import AuthService
@@ -112,6 +113,7 @@ def create_dashboard_asgi_app(
     )
     chat_service = ChatService(db, core_lifecycle)
     app.state.services = SimpleNamespace(
+        accounts=AccountService(db, core_lifecycle.astrbot_config),
         config_profiles=ConfigProfileService(core_lifecycle, db, runtime=stats.runtime),
         config_display=ConfigDisplayService(core_lifecycle),
         config_files=ConfigFileService(core_lifecycle),

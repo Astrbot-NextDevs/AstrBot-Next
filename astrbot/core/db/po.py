@@ -610,6 +610,21 @@ class DashboardTrustedDevice(TimestampMixin, SQLModel, table=True):
     )
 
 
+class DashboardAccount(TimestampMixin, SQLModel, table=True):
+    """Dashboard login account with a role and an optional custom scope list."""
+
+    __tablename__: str = "dashboard_accounts"
+
+    username: str = Field(primary_key=True, max_length=255, nullable=False, index=True)
+    password_hash: str = Field(max_length=255, nullable=False, default="")
+    role: str = Field(max_length=32, nullable=False, default="member")
+    scopes: list | None = Field(default=None, sa_type=JSON)
+    enabled: bool = Field(default=True, nullable=False)
+    last_login_at: datetime | None = Field(
+        default=None, sa_type=DateTime(timezone=False)
+    )
+
+
 class ChatUIProject(TimestampMixin, SQLModel, table=True):
     """This class represents projects for organizing ChatUI conversations.
 

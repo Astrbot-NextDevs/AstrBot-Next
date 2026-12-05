@@ -6,6 +6,10 @@ import jwt
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 
+from astrbot.core.utils.dashboard_accounts import (
+    effective_scopes,
+    has_scope,
+)
 from astrbot.core.workspace import API_KEY_USERNAME_PREFIX
 from astrbot.dashboard.responses import ApiError
 from astrbot.dashboard.schemas import (
@@ -40,6 +44,7 @@ class AuthContext:
     scopes: list[str]
     api_key_id: str | None = None
     via: str = "jwt"
+    role: str = ""
 
 
 @dataclass(frozen=True)
@@ -102,7 +107,28 @@ def _extract_dashboard_jwt(request: Request) -> str | None:
 
 
 async def require_dashboard_user(request: Request) -> str:
+    """Require a signed-in dashboard session.
+
+    An API key never opens a dashboard session, so the endpoints that use
+    this dependency stay unreachable for the developers.
+
+    Args:
+        request: Current FastAPI request.
+
+    Returns:
+        The username of the signed-in account.
+
+    Raises:
+        ApiError: When the caller is unknown, disabled or unauthenticated.
+    """
     if username := _get_dashboard_state_username(request):
+        # The request middleware already validated the token, but the account
+        # still has to exist and be enabled.
+        account = await _resolve_dashboard_account(request, username)
+        if account is None:
+            raise ApiError("Token 无效", status_code=401)
+        if not account.enabled:
+            raise ApiError("该账户已被禁用", status_code=403)
         return username
 
     token = _extract_dashboard_jwt(request)
@@ -123,6 +149,12 @@ async def require_dashboard_user(request: Request) -> str:
     username = payload.get("username")
     if not isinstance(username, str) or not username.strip():
         raise ApiError("Token 无效", status_code=401)
+
+    account = await _resolve_dashboard_account(request, username)
+    if account is None:
+        raise ApiError("Token 无效", status_code=401)
+    if not account.enabled:
+        raise ApiError("该账户已被禁用", status_code=403)
     return username
 
 
@@ -161,10 +193,43 @@ async def _require_api_key_scope(
     )
 
 
-async def require_scope(request: Request, scope: str) -> AuthContext:
+async def _resolve_dashboard_account(request: Request, username: str):
+    """Return the account behind a dashboard session.
+
+    The account table is filled on demand, so a fresh installation still works
+    before the default account was mirrored into the table.
+
+    Args:
+        request: Current FastAPI request.
+        username: Username carried by the session token.
+
+    Returns:
+        The account record, or None when the username is unknown.
+    """
+    account = await request.app.state.db.get_dashboard_account(username)
+    if account is not None:
+        return account
+
+    await request.app.state.services.auth.ensure_default_account()
+    return await request.app.state.db.get_dashboard_account(username)
+
+
+async def _resolve_auth_context(request: Request, scope: str | None) -> AuthContext:
+    """Resolve the caller of a request and check the required scope.
+
+    Args:
+        request: Current FastAPI request.
+        scope: Scope the endpoint requires, or None when any account may call it.
+
+    Returns:
+        Authentication context for the authorized caller.
+
+    Raises:
+        ApiError: When the caller is unknown, disabled or lacks the scope.
+    """
     raw_key = _extract_raw_api_key(request)
     if raw_key:
-        return await _require_api_key_scope(request, raw_key, scope)
+        return await _require_api_key_scope(request, raw_key, scope or "system")
 
     token = _extract_dashboard_jwt(request)
     if not token:
@@ -181,7 +246,7 @@ async def require_scope(request: Request, scope: str) -> AuthContext:
         auth_header = request.headers.get("Authorization", "").strip()
         if auth_header.startswith("Bearer "):
             try:
-                return await _require_api_key_scope(request, token, scope)
+                return await _require_api_key_scope(request, token, scope or "system")
             except ApiError as api_key_exc:
                 raise api_key_exc from exc
         raise ApiError("Invalid token", status_code=401) from exc
@@ -189,7 +254,47 @@ async def require_scope(request: Request, scope: str) -> AuthContext:
     username = payload.get("username")
     if not isinstance(username, str) or not username.strip():
         raise ApiError("Invalid token", status_code=401)
-    return AuthContext(username=username, scopes=["*"], via="jwt")
+
+    account = await _resolve_dashboard_account(request, username)
+    if account is None:
+        raise ApiError("Invalid token", status_code=401)
+    if not account.enabled:
+        raise ApiError("该账户已被禁用", status_code=403)
+
+    scopes = effective_scopes(account.role, account.scopes)
+    if scope is not None and not has_scope(scopes, scope):
+        raise ApiError("权限不足", status_code=403)
+    return AuthContext(
+        username=username,
+        scopes=scopes,
+        role=account.role,
+        via="jwt",
+    )
+
+
+async def require_scope(request: Request, scope: str) -> AuthContext:
+    """Require a dashboard session or API key that owns the given scope.
+
+    Args:
+        request: Current FastAPI request.
+        scope: Scope the endpoint requires.
+
+    Returns:
+        Authentication context for the authorized caller.
+    """
+    return await _resolve_auth_context(request, scope)
+
+
+async def require_authenticated(request: Request) -> AuthContext:
+    """Require any authenticated dashboard session.
+
+    Args:
+        request: Current FastAPI request.
+
+    Returns:
+        Authentication context for the signed-in caller.
+    """
+    return await _resolve_auth_context(request, None)
 
 
 def get_auth_service(request: Request) -> AuthService:
@@ -372,10 +477,11 @@ async def _update_account(
     request: Request,
     payload: AccountUpdateRequest,
     service: AuthService,
+    username: str,
 ):
     return _auth_service_response(
         request,
-        await service.edit_account(_payload(payload)),
+        await service.edit_account(_payload(payload), username=username),
     )
 
 
@@ -506,21 +612,36 @@ async def dashboard_totp_recovery(
     return await _totp_recovery(request, service)
 
 
+@router.get("/auth/me")
+async def current_account(
+    auth: AuthContext = Depends(require_authenticated),
+    service: AuthService = Depends(get_auth_service),
+):
+    """Return the account behind the current dashboard session."""
+    account = await service.account_info(auth.username)
+    if not account:
+        raise ApiError("账户不存在", status_code=404)
+    return JSONResponse(
+        {"status": "ok", "message": None, "data": account},
+        status_code=200,
+    )
+
+
 @router.patch("/auth/account")
 async def update_account(
     request: Request,
     payload: AccountUpdateRequest,
-    _auth: AuthContext = Depends(require_system_scope),
+    auth: AuthContext = Depends(require_authenticated),
     service: AuthService = Depends(get_auth_service),
 ):
-    return await _update_account(request, payload, service)
+    return await _update_account(request, payload, service, auth.username)
 
 
 @legacy_router.post("/account/edit")
 async def dashboard_update_account(
     request: Request,
     payload: AccountUpdateRequest,
-    _username: str = Depends(require_dashboard_user),
+    username: str = Depends(require_dashboard_user),
     service: AuthService = Depends(get_auth_service),
 ):
-    return await _update_account(request, payload, service)
+    return await _update_account(request, payload, service, username)

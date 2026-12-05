@@ -18,10 +18,15 @@ from astrbot.core.desktop_runtime import (
     verify_desktop_session_secret,
 )
 from astrbot.core.utils.auth_password import (
+    hash_dashboard_password,
     is_default_dashboard_password,
     is_md5_dashboard_password,
     validate_dashboard_password,
     verify_dashboard_password,
+)
+from astrbot.core.utils.dashboard_accounts import (
+    ROLE_ROOT,
+    effective_scopes,
 )
 from astrbot.core.utils.totp import (
     TOTP_TRUSTED_DEVICE_COOKIE_NAME as _TOTP_TRUSTED_DEVICE_COOKIE_NAME,
@@ -122,6 +127,121 @@ class AuthService:
             }
         )
 
+    async def ensure_default_account(self):
+        """Create the default root account from the stored dashboard configuration.
+
+        The dashboard originally supported a single account that lived in the
+        configuration file. The account is mirrored into the account table on
+        first use so that the remaining accounts can be managed next to it.
+
+        Returns:
+            The default account, or None when no username is configured.
+        """
+        username = str(self.config["dashboard"].get("username", "") or "").strip()
+        if not username:
+            return None
+
+        storage_upgraded = await is_password_storage_upgraded(self.db, self.config)
+        password_hash = get_dashboard_password_hash(
+            self.config, upgraded=storage_upgraded
+        )
+
+        account = await self.db.get_dashboard_account(username)
+        if account:
+            # The configuration stays the source of truth for the default
+            # account, so the mirrored hash follows it.
+            if password_hash and account.password_hash != password_hash:
+                await self.db.update_dashboard_account(
+                    username,
+                    password_hash=password_hash,
+                )
+                account = await self.db.get_dashboard_account(username)
+            return account
+
+        if not password_hash:
+            return None
+
+        return await self.db.create_dashboard_account(
+            username=username,
+            password_hash=password_hash,
+            role=ROLE_ROOT,
+            scopes=None,
+        )
+
+    async def default_account_username(self) -> str:
+        """Return the username of the default account."""
+        return str(self.config["dashboard"].get("username", "") or "").strip()
+
+    async def account_password_hash(self, account) -> str:
+        """Return the password hash that authenticates an account.
+
+        The default account keeps its credentials in the dashboard
+        configuration, so the configuration stays the source of truth for it.
+        Every other account is authenticated against its own stored hash.
+
+        Args:
+            account: The account to authenticate.
+
+        Returns:
+            The password hash of the account.
+        """
+        if account.username == await self.default_account_username():
+            storage_upgraded = await is_password_storage_upgraded(self.db, self.config)
+            return get_dashboard_password_hash(self.config, upgraded=storage_upgraded)
+        return account.password_hash
+
+    async def account_info(self, username: str) -> dict | None:
+        """Return the public information of an account.
+
+        Args:
+            username: Username of the account.
+
+        Returns:
+            A mapping describing the account, or None when it does not exist.
+        """
+        account = await self.db.get_dashboard_account(username)
+        if not account:
+            return None
+        return {
+            "username": account.username,
+            "role": account.role,
+            "scopes": effective_scopes(account.role, account.scopes),
+            "custom_scopes": account.scopes,
+            "enabled": account.enabled,
+            "is_default": account.username == await self.default_account_username(),
+            "last_login_at": (
+                account.last_login_at.isoformat() if account.last_login_at else None
+            ),
+            "created_at": account.created_at.isoformat()
+            if account.created_at
+            else None,
+        }
+
+    async def resolve_oauth_account(
+        self,
+        provider_username: str,
+        fallback_username: str,
+    ) -> str:
+        """Map an OAuth identity to the dashboard account it signs in with.
+
+        An identity that matches the username of an enabled account signs in
+        as that account. Every other identity falls back to the default
+        account, which keeps the single-account behaviour of earlier releases.
+
+        Args:
+            provider_username: Account name reported by the OAuth provider.
+            fallback_username: Username of the default account.
+
+        Returns:
+            The username of the account to sign in with.
+        """
+        candidate = str(provider_username or "").strip()
+        if candidate:
+            account = await self.db.get_dashboard_account(candidate)
+            if account and account.enabled:
+                return account.username
+        return fallback_username
+
     async def desktop_session(
         self,
         provided_secret: str | None,
@@ -134,12 +254,20 @@ class AuthService:
         if not verify_desktop_session_secret(provided_secret, client_host):
             return self.error("Invalid desktop session", status_code=401)
 
+        await self.ensure_default_account()
         username = self.config["dashboard"]["username"]
         token = self.generate_jwt(username, auth_source="desktop")
+        account = await self.db.get_dashboard_account(username)
         return AuthServiceResult(
             data={
                 "token": token,
                 "username": username,
+                "role": account.role if account else ROLE_ROOT,
+                "scopes": (
+                    effective_scopes(account.role, account.scopes)
+                    if account
+                    else effective_scopes(ROLE_ROOT, None)
+                ),
                 "change_pwd_hint": False,
                 "md5_pwd_hint": False,
                 "password_upgrade_required": False,
@@ -243,12 +371,15 @@ class AuthService:
         await set_password_storage_upgraded(self.db, self.config, True)
         await set_password_change_required(self.db, self.config, False)
         self.config.save_config()
+        await self.store_default_account(username, new_password)
 
         token = self.generate_jwt(username)
         return AuthServiceResult(
             data={
                 "token": token,
                 "username": username,
+                "role": ROLE_ROOT,
+                "scopes": effective_scopes(ROLE_ROOT, None),
                 "change_pwd_hint": False,
                 "md5_pwd_hint": False,
                 "password_upgrade_required": False,
@@ -257,15 +388,36 @@ class AuthService:
             jwt_token=token,
         )
 
+    async def store_default_account(self, username: str, raw_password: str) -> None:
+        """Persist the default account with the given credentials.
+
+        Args:
+            username: Username of the default account.
+            raw_password: Plaintext password of the default account.
+        """
+        password_hash = hash_dashboard_password(raw_password)
+        account = await self.db.get_dashboard_account(username)
+        if account:
+            await self.db.update_dashboard_account(
+                username,
+                password_hash=password_hash,
+                role=ROLE_ROOT,
+            )
+            return
+        await self.db.create_dashboard_account(
+            username=username,
+            password_hash=password_hash,
+            role=ROLE_ROOT,
+            scopes=None,
+        )
+
     async def login(
         self,
         post_data: object,
         *,
         trusted_device_cookie_token: str,
     ) -> AuthServiceResult:
-        username = self.config["dashboard"]["username"]
-        storage_upgraded = await is_password_storage_upgraded(self.db, self.config)
-        password = get_dashboard_password_hash(self.config, upgraded=storage_upgraded)
+        await self.ensure_default_account()
 
         req_username = (
             post_data.get("username") if isinstance(post_data, dict) else None
@@ -282,17 +434,30 @@ class AuthService:
         if not isinstance(req_username, str) or not isinstance(req_password, str):
             return self.error("Invalid request payload")
 
-        login_verified = req_username == username and verify_dashboard_password(
-            password,
+        account = await self.db.get_dashboard_account(req_username)
+        default_username = await self.default_account_username()
+        is_default_account = (
+            account is not None and account.username == default_username
+        )
+
+        if account is not None and not account.enabled:
+            return self.error("该账户已被禁用", status_code=403)
+
+        password_hash = (
+            await self.account_password_hash(account) if account is not None else ""
+        )
+        login_verified = account is not None and verify_dashboard_password(
+            password_hash,
             req_password,
         )
 
         if not login_verified:
             await asyncio.sleep(3)
-            if req_password == "astrbot":
-                return self.error(DEFAULT_PASSWORD_LOGIN_FAILURE_MESSAGE)
-            if is_md5_dashboard_password(password):
-                return self.error(MD5_PASSWORD_LOGIN_FAILURE_MESSAGE)
+            if is_default_account:
+                if req_password == "astrbot":
+                    return self.error(DEFAULT_PASSWORD_LOGIN_FAILURE_MESSAGE)
+                if is_md5_dashboard_password(password_hash):
+                    return self.error(MD5_PASSWORD_LOGIN_FAILURE_MESSAGE)
             return self.error("用户名或密码错误", status_code=401)
 
         totp_verified = False
@@ -330,27 +495,34 @@ class AuthService:
                     return self.error("恢复码无效", status_code=401)
 
         change_pwd_hint = False
-        md5_pwd_hint = is_md5_dashboard_password(password)
+        md5_pwd_hint = False
+        storage_upgraded = await is_password_storage_upgraded(self.db, self.config)
         password_change_required = await is_password_change_required(
             self.db,
             self.config,
         )
-        if (
-            storage_upgraded
-            and username == "astrbot"
-            and is_default_dashboard_password(password)
-            and not self.demo_mode
-        ):
-            change_pwd_hint = True
-            md5_pwd_hint = True
-            logger.warning("为了保证安全，请尽快修改默认密码。")
-        if password_change_required and not self.demo_mode:
-            change_pwd_hint = True
-        token = self.generate_jwt(username)
+        if is_default_account:
+            md5_pwd_hint = is_md5_dashboard_password(password_hash)
+            if (
+                storage_upgraded
+                and default_username == "astrbot"
+                and is_default_dashboard_password(account.password_hash)
+                and not self.demo_mode
+            ):
+                change_pwd_hint = True
+                md5_pwd_hint = True
+                logger.warning("为了保证安全，请尽快修改默认密码。")
+            if password_change_required and not self.demo_mode:
+                change_pwd_hint = True
+
+        await self.db.touch_dashboard_account_login(account.username)
+        token = self.generate_jwt(account.username)
         result = AuthServiceResult(
             data={
                 "token": token,
-                "username": username,
+                "username": account.username,
+                "role": account.role,
+                "scopes": effective_scopes(account.role, account.scopes),
                 "change_pwd_hint": change_pwd_hint,
                 "md5_pwd_hint": md5_pwd_hint,
                 "password_upgrade_required": not storage_upgraded,
@@ -365,29 +537,50 @@ class AuthService:
             )
         return result
 
-    async def edit_account(self, post_data: object) -> AuthServiceResult:
+    async def edit_account(
+        self, post_data: object, *, username: str
+    ) -> AuthServiceResult:
+        """Update the credentials of the signed-in account.
+
+        Args:
+            post_data: Payload holding the current and the new credentials.
+            username: Username of the signed-in account.
+
+        Returns:
+            The result of the update.
+        """
         if self.demo_mode:
             return self.error("You are not permitted to do this operation in demo mode")
-
-        storage_upgraded = await is_password_storage_upgraded(self.db, self.config)
-        password = get_dashboard_password_hash(self.config, upgraded=storage_upgraded)
         if not isinstance(post_data, dict):
             return self.error("Invalid request payload")
+
+        account = await self.db.get_dashboard_account(username)
+        if not account:
+            return self.error("账户不存在", status_code=404)
 
         req_password = post_data.get("password")
         if not isinstance(req_password, str):
             return self.error("Invalid request payload")
 
-        if not verify_dashboard_password(password, req_password):
+        if not verify_dashboard_password(
+            await self.account_password_hash(account), req_password
+        ):
             return self.error("原密码错误")
 
         new_pwd = post_data.get("new_password", None)
         new_username = post_data.get("new_username", None)
+        default_username = await self.default_account_username()
+        is_default_account = account.username == default_username
+        storage_upgraded = await is_password_storage_upgraded(self.db, self.config)
         password_change_required = await is_password_change_required(
             self.db,
             self.config,
         )
-        if (not storage_upgraded or password_change_required) and not new_pwd:
+        if (
+            is_default_account
+            and (not storage_upgraded or password_change_required)
+            and not new_pwd
+        ):
             return self.error("请设置新密码以完成安全升级")
         if not new_pwd and not new_username:
             return self.error("新用户名和新密码不能同时为空")
@@ -397,7 +590,11 @@ class AuthService:
             if not isinstance(new_username, str) or len(new_username.strip()) < 3:
                 return self.error("用户名长度至少3位")
             username_to_save = new_username.strip()
+            if username_to_save != account.username:
+                if await self.db.get_dashboard_account(username_to_save):
+                    return self.error("该用户名已被占用")
 
+        password_hash = None
         if new_pwd:
             if not isinstance(new_pwd, str):
                 return self.error("新密码无效")
@@ -408,15 +605,34 @@ class AuthService:
                 validate_dashboard_password(new_pwd)
             except ValueError as exc:
                 return self.error(str(exc))
-            set_dashboard_password_hashes(self.config, new_pwd)
-            await set_password_storage_upgraded(self.db, self.config, True)
-            await set_password_change_required(self.db, self.config, False)
-            if is_totp_enabled(self.config):
-                await revoke_user_trusted_devices(self.db)
-        if username_to_save:
-            self.config["dashboard"]["username"] = username_to_save
+            password_hash = hash_dashboard_password(new_pwd)
+            if is_default_account:
+                set_dashboard_password_hashes(self.config, new_pwd)
+                await set_password_storage_upgraded(self.db, self.config, True)
+                await set_password_change_required(self.db, self.config, False)
+                if is_totp_enabled(self.config):
+                    await revoke_user_trusted_devices(self.db)
 
-        self.config.save_config()
+        if username_to_save and username_to_save != account.username:
+            await self.db.delete_dashboard_account(account.username)
+            account = await self.db.create_dashboard_account(
+                username=username_to_save,
+                password_hash=password_hash or account.password_hash,
+                role=account.role,
+                scopes=account.scopes,
+                enabled=account.enabled,
+            )
+
+        if password_hash:
+            await self.db.update_dashboard_account(
+                account.username,
+                password_hash=password_hash,
+            )
+
+        if is_default_account:
+            if username_to_save:
+                self.config["dashboard"]["username"] = username_to_save
+            self.config.save_config()
 
         return AuthServiceResult(message="Updated account successfully")
 

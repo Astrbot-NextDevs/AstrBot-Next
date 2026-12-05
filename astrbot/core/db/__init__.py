@@ -17,6 +17,7 @@ from astrbot.core.db.po import (
     CommandConflict,
     ConversationRead,
     CronJob,
+    DashboardAccount,
     Persona,
     PersonaFolder,
     PlatformMessageHistory,
@@ -445,6 +446,52 @@ class BaseDatabase(abc.ABC):
     @abc.abstractmethod
     async def touch_api_key(self, key_id: str) -> None:
         """Update last_used_at of an API key."""
+        ...
+
+    @abc.abstractmethod
+    async def list_dashboard_accounts(self) -> list[DashboardAccount]:
+        """List every dashboard login account."""
+        ...
+
+    @abc.abstractmethod
+    async def get_dashboard_account(self, username: str) -> DashboardAccount | None:
+        """Get a dashboard account by username."""
+        ...
+
+    @abc.abstractmethod
+    async def create_dashboard_account(
+        self,
+        username: str,
+        password_hash: str,
+        role: str,
+        scopes: list[str] | None = None,
+        enabled: bool = True,
+    ) -> DashboardAccount:
+        """Create a dashboard login account."""
+        ...
+
+    @abc.abstractmethod
+    async def update_dashboard_account(
+        self,
+        username: str,
+        *,
+        password_hash: str | None = None,
+        role: str | None = None,
+        scopes: list[str] | None = None,
+        scopes_provided: bool = False,
+        enabled: bool | None = None,
+    ) -> DashboardAccount | None:
+        """Update a dashboard login account and return the new state."""
+        ...
+
+    @abc.abstractmethod
+    async def delete_dashboard_account(self, username: str) -> bool:
+        """Delete a dashboard login account."""
+        ...
+
+    @abc.abstractmethod
+    async def touch_dashboard_account_login(self, username: str) -> None:
+        """Update last_login_at of a dashboard account."""
         ...
 
     @abc.abstractmethod
