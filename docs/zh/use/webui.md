@@ -104,13 +104,14 @@ AstrBot WebUI支持基于 TOTP（Time-based One-Time Password）的双因素认�
 2. 打开“启用 WebUI TOTP 双因素认证”开关，WebUI将显示二维码。
 3. 使用任意支持 TOTP 的验证器应用（如 Google Authenticator 等）扫描二维码。
 4. 输入验证器应用生成的 6 位验证码完成验证。
-5. 系统会生成恢复码，用于丢失验证器设备后的登录。请务必妥善保存。
+5. 系统会生成恢复码，请在继续前妥善保存。
 
 如需更换 TOTP 密钥，可在 TOTP 管理弹窗中操作，更换时需要先验证当前的 TOTP 验证码。
 
 ### 恢复码相关
 
-- 恢复码仅可使用一次。使用恢复码登录后，双因素认证会被自动关闭，需要重新设置。
+- 恢复码仅可使用一次。
+- WebUI 登录界面不再提供恢复码登录入口。
 - 在 TOTP 管理弹窗中可以重新生成恢复码。
 - 若恢复码丢失，将无法通过常规途径恢复账户访问权限，需要手动编辑 `data/cmd_config.json`，将 `dashboard.totp.enable` 设为 `false` 并手动清空 `dashboard.totp.secret` 和 `dashboard.totp.recovery_code_hash` 以关闭双因素认证。
 
