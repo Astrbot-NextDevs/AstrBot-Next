@@ -25,6 +25,9 @@
     "openapi": {
       "title": "OpenAPI"
     },
+    "accounts": {
+      "title": "Accounts"
+    },
     "resources": {
       "title": "About"
     }
@@ -314,6 +317,62 @@
       "copySuccess": "API key copied",
       "copyFailed": "Failed to copy API key",
       "nameRequired": "Please enter a key name"
+    }
+  },
+  "account": {
+    "manageTitle": "Sign-in accounts and permissions",
+    "subtitle": "Manage the WebUI sign-in accounts and assign roles and custom permissions.",
+    "hint": "The default account always owns the root role and can neither be disabled nor deleted. Pick a role when creating an account; enable custom permissions to select the reachable features one by one.",
+    "username": "Username",
+    "password": "Password",
+    "passwordHint": "At least 8 characters with an uppercase letter, a lowercase letter and a digit.",
+    "passwordKeep": "Leave empty to keep the current password",
+    "role": "Role",
+    "permissions": "Permissions",
+    "allPermissions": "All permissions",
+    "customScopes": "Custom permissions",
+    "customScopesHint": "When disabled the account follows the default permissions of its role. Enable it to pick the permissions one by one.",
+    "enabled": "Allow sign-in",
+    "enabledHint": "When disabled the account cannot sign in.",
+    "isDefault": "Default",
+    "statusTitle": "Status",
+    "lastLogin": "Last sign-in",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "create": "Add account",
+    "save": "Save",
+    "cancel": "Cancel",
+    "empty": "No accounts",
+    "roles": {
+      "member": "Member",
+      "admin": "Administrator",
+      "root": "Super administrator"
+    },
+    "scopes": {
+      "account": "Account management",
+      "bot": "Bots",
+      "chat": "Chat",
+      "config": "Configuration",
+      "data": "Data and logs",
+      "file": "Files",
+      "im": "Message sending",
+      "mcp": "MCP",
+      "persona": "Personas",
+      "plugin": "Plugins",
+      "provider": "Model providers",
+      "skill": "Skills",
+      "system": "System"
+    },
+    "status": {
+      "active": "Active",
+      "disabled": "Disabled"
+    },
+    "messages": {
+      "loadFailed": "Failed to load the accounts",
+      "saveFailed": "Failed to save the account",
+      "deleteFailed": "Failed to delete the account",
+      "deleteConfirm": "Delete the account {username}?"
     }
   }
 }

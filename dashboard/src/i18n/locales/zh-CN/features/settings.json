@@ -25,6 +25,9 @@
     "openapi": {
       "title": "OpenAPI"
     },
+    "accounts": {
+      "title": "账号"
+    },
     "resources": {
       "title": "关于"
     }
@@ -314,6 +317,62 @@
       "copySuccess": "已复制 API Key",
       "copyFailed": "复制 API Key 失败",
       "nameRequired": "请填写 Key 名称"
+    }
+  },
+  "account": {
+    "manageTitle": "登录账户与权限",
+    "subtitle": "管理 WebUI 登录账户，分配角色与自定义权限。",
+    "hint": "默认账户始终拥有 root 角色，不能被禁用或删除。新建账户时选择角色即可；开启“自定义权限”后可逐项勾选该账户可访问的功能范围。",
+    "username": "用户名",
+    "password": "密码",
+    "passwordHint": "至少 8 位，包含大小写字母和数字。",
+    "passwordKeep": "留空表示不修改密码",
+    "role": "角色",
+    "permissions": "权限",
+    "allPermissions": "全部权限",
+    "customScopes": "自定义权限",
+    "customScopesHint": "关闭时账户跟随角色的默认权限；打开后可逐项选择。",
+    "enabled": "允许登录",
+    "enabledHint": "关闭后该账户无法登录。",
+    "isDefault": "默认账户",
+    "statusTitle": "状态",
+    "lastLogin": "最后登录",
+    "actions": "操作",
+    "edit": "编辑",
+    "delete": "删除",
+    "create": "新增账户",
+    "save": "保存",
+    "cancel": "取消",
+    "empty": "暂无账户",
+    "roles": {
+      "member": "成员",
+      "admin": "管理员",
+      "root": "超级管理员"
+    },
+    "scopes": {
+      "account": "账号管理",
+      "bot": "机器人",
+      "chat": "对话",
+      "config": "配置",
+      "data": "数据与日志",
+      "file": "文件",
+      "im": "消息发送",
+      "mcp": "MCP",
+      "persona": "人格设定",
+      "plugin": "插件",
+      "provider": "模型提供商",
+      "skill": "技能",
+      "system": "系统"
+    },
+    "status": {
+      "active": "正常",
+      "disabled": "已禁用"
+    },
+    "messages": {
+      "loadFailed": "获取账户列表失败",
+      "saveFailed": "保存账户失败",
+      "deleteFailed": "删除账户失败",
+      "deleteConfirm": "确定要删除账户 {username} 吗？"
     }
   }
 }

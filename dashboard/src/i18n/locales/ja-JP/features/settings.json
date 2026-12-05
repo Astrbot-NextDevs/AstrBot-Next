@@ -25,6 +25,9 @@
     "openapi": {
       "title": "OpenAPI"
     },
+    "accounts": {
+      "title": "アカウント"
+    },
     "resources": {
       "title": "概要"
     }
@@ -314,6 +317,62 @@
       "copySuccess": "API キーをコピーしました",
       "copyFailed": "API キーのコピーに失敗しました",
       "nameRequired": "キー名を入力してください"
+    }
+  },
+  "account": {
+    "manageTitle": "ログインアカウントと権限",
+    "subtitle": "WebUI のログインアカウントを管理し、ロールと権限を割り当てます。",
+    "hint": "既定のアカウントは常に root ロールを持ち、無効化や削除はできません。アカウント作成時はロールを選択してください。「カスタム権限」を有効にすると、アクセスできる機能を個別に選べます。",
+    "username": "ユーザー名",
+    "password": "パスワード",
+    "passwordHint": "8 文字以上、大文字・小文字・数字を含める必要があります。",
+    "passwordKeep": "空欄のままにするとパスワードを変更しません",
+    "role": "ロール",
+    "permissions": "権限",
+    "allPermissions": "すべての権限",
+    "customScopes": "カスタム権限",
+    "customScopesHint": "オフのときはロールの既定権限に従います。オンにすると権限を個別に選択できます。",
+    "enabled": "ログインを許可",
+    "enabledHint": "オフのときはこのアカウントでログインできません。",
+    "isDefault": "既定",
+    "statusTitle": "状態",
+    "lastLogin": "最終ログイン",
+    "actions": "操作",
+    "edit": "編集",
+    "delete": "削除",
+    "create": "アカウントを追加",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "empty": "アカウントがありません",
+    "roles": {
+      "member": "メンバー",
+      "admin": "管理者",
+      "root": "スーパー管理者"
+    },
+    "scopes": {
+      "account": "アカウント管理",
+      "bot": "ボット",
+      "chat": "チャット",
+      "config": "設定",
+      "data": "データとログ",
+      "file": "ファイル",
+      "im": "メッセージ送信",
+      "mcp": "MCP",
+      "persona": "ペルソナ",
+      "plugin": "プラグイン",
+      "provider": "モデルプロバイダー",
+      "skill": "スキル",
+      "system": "システム"
+    },
+    "status": {
+      "active": "有効",
+      "disabled": "無効"
+    },
+    "messages": {
+      "loadFailed": "アカウント一覧の取得に失敗しました",
+      "saveFailed": "アカウントの保存に失敗しました",
+      "deleteFailed": "アカウントの削除に失敗しました",
+      "deleteConfirm": "アカウント {username} を削除しますか？"
     }
   }
 }

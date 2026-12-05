@@ -19,6 +19,7 @@ These paths use the current default sidebar with a fixed menu order. Extension i
 | Trace | Data & Logs → Trace |
 | Config → Normal Config | Config → Select a profile |
 | Config → System Config | System Settings → General, Appearance, Network, or Security, depending on the setting |
+| System Settings → General → Account / Accounts | System Settings → Accounts, to manage the sign-in accounts, roles, and permissions |
 | Commands / Command Management | Extensions → Handlers → Command |
 | Standalone MCP / Skills entries | Extensions → MCP Servers / Skills |
 | System Settings → General → Cache → Export diagnostics | System Settings → Maintenance → Diagnostics → Export diagnostics |
@@ -52,6 +53,30 @@ After starting AstrBot, you can access the admin panel by visiting `http://local
 ## Login
 
 For first-time login, AstrBot generates a random initial password and prints it in startup logs. Please read the startup log line containing the WebUI credential and use that password to log in (username is usually `astrbot`).
+
+## Multiple Accounts and Permissions
+
+The WebUI supports several sign-in accounts. The account used for the first sign-in is the **default account**. Its username stays as it was during the installation and it always owns the `root` role.
+
+| Role | Default permissions |
+| --- | --- |
+| `member` | Chat, conversation history and logs, personas |
+| `admin` | Everything except the account management |
+| `root` | Everything. Only the default account owns this role, and it can neither be demoted, disabled, nor deleted |
+
+### Managing the accounts
+
+1. Open `System Settings → Accounts` at the bottom of the sidebar and find `Sign-in accounts and permissions`.
+2. Click `Add account`, fill in the username and password, and pick a role.
+3. For finer control, enable `Custom permissions` and select the reachable features one by one. When it is disabled, the account follows the default permissions of its role.
+4. The `Allow sign-in` switch blocks an account from signing in without deleting it.
+
+Only accounts with the `root` role see and manage this page. An administrator can adjust the role and the permissions of the other accounts, but cannot hand out the `root` role again.
+
+> [!NOTE]
+> > - When signing in through OAuth, an identity whose username matches an enabled account signs in as that account. Every other identity signs in as the default account.
+> > - Two-factor authentication (TOTP) and the OAuth switches are global settings and apply to every account.
+> > - The password of the default account lives in the configuration file, so changing it outside the dashboard works as well.
 
 ## Third-Party Login (OAuth)
 
@@ -170,6 +195,7 @@ The page title and section navigation stay fixed while only the settings pane on
 - `Security`: WebUI HTTPS, login rate limits, and TOTP.
 - `Maintenance`: backup, restore, diagnostic export, and restart.
 - `OpenAPI`: developer access keys.
+- `Accounts`: sign-in accounts, roles, and permissions (visible to `root` accounts only).
 
 System configuration changes save automatically. Check for a successful save message and restart AstrBot if the page indicates that a restart is required.
 

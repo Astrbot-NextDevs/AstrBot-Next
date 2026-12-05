@@ -422,6 +422,24 @@
                     </div>
                 </section>
 
+                <section id="settings-accounts" class="settings-section" v-show="activeSettingsSection === 'accounts'">
+                    <div class="settings-section__heading">
+                        <div class="settings-section__title">{{ tm('sections.accounts.title') }}</div>
+                    </div>
+                    <div class="settings-section__content">
+                        <div class="settings-list-card">
+                            <div class="settings-item settings-item--stack">
+                                <div class="settings-item__label">
+                                    <div class="settings-item__title">{{ tm('account.manageTitle') }}</div>
+                                    <div class="settings-item__subtitle">{{ tm('account.subtitle') }}</div>
+                                </div>
+
+                                <AccountManagementPanel ref="accountPanel" />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
                 <section id="settings-resources" class="settings-section" v-show="activeSettingsSection === 'resources'">
                     <div class="settings-section__heading">
                         <div class="settings-section__title">{{ tm('sections.resources.title') }}</div>
@@ -466,7 +484,8 @@
 
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
-import { apiKeyApi, systemConfigApi } from '@/api/v1';
+import { apiKeyApi, authApi, systemConfigApi } from '@/api/v1';
+import AccountManagementPanel from '@/components/shared/AccountManagementPanel.vue';
 import AstrBotConfigV4 from '@/components/shared/AstrBotConfigV4.vue';
 import WaitingForRestart from '@/components/shared/WaitingForRestart.vue';
 import ProxySelector from '@/components/shared/ProxySelector.vue';
@@ -552,6 +571,8 @@ const serverClockTickMs = ref(null);
 const serverClockTimer = ref(null);
 const activeSettingsSection = ref('general');
 const changelogDialog = ref(false);
+const accountPanel = ref(null);
+const currentAccount = ref(null);
 
 const apiKeyExpiryOptions = computed(() => [
     { title: tm('apiKey.expiryOptions.day1'), value: 1 },
@@ -561,15 +582,22 @@ const apiKeyExpiryOptions = computed(() => [
     { title: tm('apiKey.expiryOptions.permanent'), value: 'permanent' }
 ]);
 
-const settingsNavItems = computed(() => [
-    { id: 'general', label: tm('sections.general.title'), icon: 'mdi mdi-tune-variant' },
-    { id: 'appearance', label: tm('sections.appearance.title'), icon: 'mdi mdi-palette-outline' },
-    { id: 'network', label: tm('sections.network.title'), icon: 'mdi mdi-lan-connect' },
-    { id: 'security', label: tm('sections.security.title'), icon: 'mdi mdi-shield-lock-outline' },
-    { id: 'maintenance', label: tm('sections.maintenance.title'), icon: 'mdi mdi-tools' },
-    { id: 'openapi', label: tm('sections.openapi.title'), icon: 'mdi mdi-api' },
-    { id: 'resources', label: tm('sections.resources.title'), icon: 'mdi mdi-information-outline', dividerBefore: true }
-]);
+const settingsNavItems = computed(() => {
+    const items = [
+        { id: 'general', label: tm('sections.general.title'), icon: 'mdi mdi-tune-variant' },
+        { id: 'appearance', label: tm('sections.appearance.title'), icon: 'mdi mdi-palette-outline' },
+        { id: 'network', label: tm('sections.network.title'), icon: 'mdi mdi-lan-connect' },
+        { id: 'security', label: tm('sections.security.title'), icon: 'mdi mdi-shield-lock-outline' },
+        { id: 'maintenance', label: tm('sections.maintenance.title'), icon: 'mdi mdi-tools' },
+        { id: 'openapi', label: tm('sections.openapi.title'), icon: 'mdi mdi-api' }
+    ];
+    // Only the root account may manage the other accounts.
+    if (currentAccount.value?.role === 'root') {
+        items.push({ id: 'accounts', label: tm('sections.accounts.title'), icon: 'mdi mdi-account-group-outline' });
+    }
+    items.push({ id: 'resources', label: tm('sections.resources.title'), icon: 'mdi mdi-information-outline', dividerBefore: true });
+    return items;
+});
 
 const openExternalLink = (url) => {
     if (typeof window === 'undefined') return;
@@ -914,6 +942,17 @@ const loadApiKeys = async () => {
     }
 };
 
+const loadCurrentAccount = async () => {
+    try {
+        const res = await authApi.me();
+        if (res.data.status === 'ok') {
+            currentAccount.value = res.data.data;
+        }
+    } catch (e) {
+        // The account information is only used to reveal the management panel.
+    }
+};
+
 const copyCreatedApiKey = async () => {
     if (!createdApiKeyPlaintext.value) return;
     const ok = await copyToClipboard(createdApiKeyPlaintext.value);
@@ -1011,7 +1050,7 @@ const resetThemeColors = () => {
 };
 
 onMounted(async () => {
-    await Promise.all([loadApiKeys(), loadSystemConfig()]);
+    await Promise.all([loadApiKeys(), loadSystemConfig(), loadCurrentAccount()]);
     serverClockTimer.value = window.setInterval(() => {
         serverClockTickMs.value = performance.now();
     }, 1000);
@@ -1026,6 +1065,8 @@ onMounted(async () => {
         activeSettingsSection.value = 'maintenance';
     } else if (hash.includes('settings-openapi')) {
         activeSettingsSection.value = 'openapi';
+    } else if (hash.includes('settings-accounts')) {
+        activeSettingsSection.value = 'accounts';
     } else if (hash.includes('settings-resources')) {
         activeSettingsSection.value = 'resources';
     }
