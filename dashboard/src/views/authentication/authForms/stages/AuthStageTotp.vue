@@ -15,7 +15,6 @@ const emit = defineEmits<{
   (e: 'update:trustDevice', value: boolean): void;
   (e: 'submit'): void;
   (e: 'back'): void;
-  (e: 'useRecovery'): void;
 }>();
 
 function onSubmit() {
@@ -54,10 +53,6 @@ function onSubmit() {
       hide-details
       @update:model-value="(value: boolean | null) => emit('update:trustDevice', !!value)"
     ></v-checkbox>
-
-    <v-btn variant="text" size="small" color="primary" :disabled="props.loading" @click="emit('useRecovery')">
-      {{ t('recovery.useRecoveryCode') }}
-    </v-btn>
   </div>
 
   <v-btn
