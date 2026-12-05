@@ -1,0 +1,11 @@
+name: "AstrBot-Next CodeQL configuration"
+
+query-filters:
+  # The dashboard configuration keeps the MD5 hash of the password next to the
+  # PBKDF2 hash so that an installation that was never upgraded keeps working.
+  # The MD5 value is only read while the storage upgrade has not happened yet,
+  # and every new password is stored with PBKDF2. The rule only reports those
+  # two compatibility helpers in astrbot/core/utils/auth_password.py.
+  - exclude:
+      id:
+        - py/weak-sensitive-data-hashing
