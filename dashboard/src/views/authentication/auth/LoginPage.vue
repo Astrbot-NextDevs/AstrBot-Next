@@ -23,7 +23,7 @@ type VersionItem = { key: string; label: string; value: string };
 type VersionWarning = { key: string; title: string; message: string };
 
 const logoTitle = computed(() => {
-  if (authLoginRef.value?.stage === 'totp' || authLoginRef.value?.stage === 'recovery') {
+  if (authLoginRef.value?.stage === 'totp') {
     return t('logo.totpTitle');
   }
   return t('logo.title');
@@ -224,7 +224,7 @@ onMounted(async () => {
           </div>
         </div>
         <div class="ml-2" style="font-size: 26px;">{{ logoTitle }}</div>
-        <div v-if="authLoginRef?.stage !== 'totp' && authLoginRef?.stage !== 'recovery'" class="mt-2 ml-2 login-subtitle">{{ t('logo.subtitle') }}</div>
+        <div v-if="authLoginRef?.stage !== 'totp'" class="mt-2 ml-2 login-subtitle">{{ t('logo.subtitle') }}</div>
       </v-card-title>
       <v-card-text>
         <AuthLogin ref="authLoginRef" />
