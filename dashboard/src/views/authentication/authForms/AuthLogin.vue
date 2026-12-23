@@ -6,7 +6,6 @@ import { useModuleI18n } from '@/i18n/composables';
 import { oauthApi, type OAuthProvider } from '@/api/v1';
 import AuthStageAccount from './stages/AuthStageAccount.vue';
 import AuthStageTotp from './stages/AuthStageTotp.vue';
-import AuthStageRecovery from './stages/AuthStageRecovery.vue';
 
 const { tm: t } = useModuleI18n('features/auth');
 const authStore = useAuthStore();
@@ -16,10 +15,9 @@ const username = ref('');
 const password = ref('');
 const totpCode = ref('');
 const trustTotpDevice = ref(false);
-const recoveryCode = ref('');
 const loading = ref(false);
 const apiError = ref('');
-const stage = ref<'account' | 'totp' | 'recovery'>('account');
+const stage = ref<'account' | 'totp'>('account');
 const oauthProviders = ref<OAuthProvider[]>([]);
 
 const OAUTH_PROVIDER_ICONS: Record<string, string> = {
@@ -68,12 +66,6 @@ function goToTotpStage() {
   apiError.value = '';
 }
 
-function goToRecoveryStage() {
-  stage.value = 'recovery';
-  apiError.value = '';
-  recoveryCode.value = '';
-}
-
 async function submitAccountStage() {
   if (!username.value || !password.value) {
     return;
@@ -115,21 +107,6 @@ async function submitTotpStage() {
 }
 
 defineExpose({ stage });
-
-async function submitRecoveryStage() {
-  if (!recoveryCode.value) {
-    return;
-  }
-  loading.value = true;
-  apiError.value = '';
-  try {
-    await authStore.login(username.value, password.value, recoveryCode.value);
-  } catch (err) {
-    apiError.value = String(err || '') || 'Recovery login failed';
-  } finally {
-    loading.value = false;
-  }
-}
 </script>
 
 <template>
@@ -175,16 +152,6 @@ async function submitRecoveryStage() {
       @update:trust-device="(value) => (trustTotpDevice = value)"
       @submit="submitTotpStage"
       @back="goToAccountStage"
-      @use-recovery="goToRecoveryStage"
-    />
-
-    <AuthStageRecovery
-      v-else
-      :code="recoveryCode"
-      :loading="loading"
-      @update:code="(value) => (recoveryCode = value)"
-      @submit="submitRecoveryStage"
-      @back="goToTotpStage"
     />
 
     <div v-if="apiError" class="mt-4 error-container">
